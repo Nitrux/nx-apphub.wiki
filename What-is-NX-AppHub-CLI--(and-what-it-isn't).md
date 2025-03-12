@@ -28,5 +28,5 @@ NX AppHub CLI provides a flexible, efficient, and reproducible way to manage app
 - **A sandboxing framework**. Unlike Flatpak, which provides an entire environment with runtime management and sandboxing, NX AppHub CLI is a simpler approach that focuses on building AppImages and adding package management-like functionality. It does not enforce sandboxing but relies on the distribution, providing security frameworks like AppArmor or SELinux.
 - **A closed ecosystem**. While NX AppHub CLI primarily relies on curated applications, it also allows users to build applications manually.
 - **A tool for multiple distributions**. NX AppHub CLI is designed specifically for Nitrux and does not aim for cross-distro compatibility, even if that's the stated goal of AppImages.
-- *A container, virtual machine, Live USB creator, Linux distribution, desktop environment, or "proprietary software."*
+- **A container, virtual machine, Live USB creator, Linux distribution, desktop environment, or "proprietary software."**
   - _**Note**: We don't know why anyone would think that, but one can never know, so let's clarify that._
