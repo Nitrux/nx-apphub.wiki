@@ -50,7 +50,7 @@ apprunconf:
 |---------|--------|-------------------------------------------|
 | distro  | string | Debian or Ubuntu                          |
 | release | string | The version release (e.g., stable, focal) |
-| arch    | string | Architecture (amd64, arm64, i386)         |
+| arch    | string | Architecture (amd64, arm64)         |
 
 🔹 `apprunconf` (AppRun Configuration)
 
