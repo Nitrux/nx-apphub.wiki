@@ -2,6 +2,8 @@
 
 NX AppHub CLI builds the AppImages using YAML files. The syntax used by NX AppHub is below; each section and field is detailed for easier understanding.
 
+## Syntax description
+
 ```
 buildinfo:
   name: example-app
@@ -59,7 +61,7 @@ apprunconf:
 | exec       | string | Path to the executable inside the AppImage                                     |
 | envvars    | object | Key-value pairs of additional environment variables to set inside the AppImage |
 
-### How to Use This YAML File
+### How to use this YAML file
 
 Save the YAML file (e.g., example-app.yaml).
 
@@ -73,7 +75,7 @@ nx-apphub-cli build example-app.yaml
 
 3. Find the output AppImage in the specified location.
 
-### Customizing for Different Applications
+### Customizing for different applications
 
 - Change `name, binarypath, deps, and distrorepo` according to the package you want to build.
 - If the .deb package has missing dependencies, add them under deps:.
