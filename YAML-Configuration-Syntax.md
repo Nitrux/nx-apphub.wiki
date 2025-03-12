@@ -77,6 +77,6 @@ nx-apphub-cli build example-app.yaml
 
 ### Customizing for different applications
 
-- Change `name, binarypath, deps, and distrorepo` according to the package you want to build.
+- Change `name`, `binarypath`, `deps`, and `distrorepo` according to the package you want to build.
 - If the .deb package has missing dependencies, add them under `deps:`.
 - If the binary is not launching, check `apprunconf` and ensure it points to the right path.
