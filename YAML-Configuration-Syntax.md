@@ -48,7 +48,7 @@ apprunconf:
 
 | Field   | Type   | Description                               |
 |---------|--------|-------------------------------------------|
-| distro  | string | Debian or Ubuntu                          |
+| distro  | string | Debian, Ubuntu, Devuan, KDE Neon          |
 | release | string | The version release (e.g., stable, focal) |
 | arch    | string | Architecture (amd64, arm64)         |
 
