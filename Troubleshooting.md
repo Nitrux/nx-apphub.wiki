@@ -43,18 +43,15 @@ Use tools like `apt search` or explore package mirrors manually.
 
 ## 3. Runtime Missing Libraries
 
-`appdir-lint.py` is a tool scans an extracted AppImage directory (like `squashfs-root/)` and:
+NX AppHub CLI includes a linter that scans an extracted AppImage directory (like `squashfs-root/)` and:
 
-* Detects missing shared libraries (i.e., those that would break the app at runtime).* 
-* Suggests Debian package names that provide those libraries.* 
-* Outputs ready-to-copy YAML lines for the `deps:` list in your app's YAML file.
+* Detects missing shared libraries (i.e., those that would break the app at runtime).
 
 It will:
 
 * Normalize the path to detect `squashfs-root`
 * Walk through all ELF binaries and `.so` files
 * Find any libraries reported by `ldd as => not found`
-* Try to find a matching `.deb` package using Ubuntu, Debian, or Devuan Contents indexes
 
 ### 3.1 Problem: AppImage launches with missing `.so` errors
 
@@ -68,12 +65,10 @@ error while loading shared libraries: libXYZ.so: cannot open shared object file:
     * Missing runtime shared libraries inside the AppImage.
 
 * Solution:
-    * Run the AppImage through `appdir-lint.py` to detect missing .so files. Add the corresponding packages to your YAML file's `deps` list.
-        * Extract an AppImage
-        * Run the tool
+    * Run `nx-apphub-cli` using the `--appdir-lint` option in the `build` command to find the missing shared libraries.
 
 ```
-python3 appdir-lint.py squashfs-root/ --distro debian --release testing --component main
+nx-apphub-cli build app.yml --appdir-lint squashfs-root/
 ```
 
 ## 4. YAML Validation & Schema Errors
