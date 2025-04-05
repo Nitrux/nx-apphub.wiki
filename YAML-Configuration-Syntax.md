@@ -42,7 +42,6 @@ The `buildinfo` section defines metadata and configuration for building the AppI
 | `desktoppath` | string  | Path to the .desktop file inside the .deb package                |
 | `distrorepo`  | list or object | Either a flat list of repositories or an object with `base` and optional `ppas` fields |
 | `deps`        | list    | List of .deb dependencies (as strings or objects with name and repo)                |
-| `usewrapper`  | boolean | Whether to use an AppImage wrapper for extra integration         |
 
 ### 1.1.2 Repository Information
 
