@@ -55,10 +55,10 @@ error while loading shared libraries: libXYZ.so: cannot open shared object file:
     * Missing runtime shared libraries inside the AppImage.
 
 * Solution:
-    * Run the AppImage through `check_missing_libs.py` to detect missing .so files. Add the corresponding packages to your YAML file's `deps` list.
+    * Run the AppImage through `appdir-lint.py` to detect missing .so files. Add the corresponding packages to your YAML file's `deps` list.
 
 ```
-python3 check_missing_libs.py --appdir squashfs-root/
+python3 appdir-lint.py squashfs-root/ --distro debian --release testing --component main
 ```
 
 ## 4. YAML Validation & Schema Errors
