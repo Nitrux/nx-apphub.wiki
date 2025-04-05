@@ -5,7 +5,7 @@
     * [What NX AppHub CLI is](https://github.com/Nitrux/nx-apphub/wiki/What-is-NX-AppHub-CLI--(and-what-it-isn't)#what-nx-apphub-cli-is)
     * [What NX AppHub CLI is not](https://github.com/Nitrux/nx-apphub/wiki/What-is-NX-AppHub-CLI--(and-what-it-isn't)#what-nx-apphub-cli-is-not)
 * [YAML Configuration Syntax](https://github.com/Nitrux/nx-apphub/wiki/YAML-Configuration-Syntax)
-    * [Introduction1](https://github.com/Nitrux/nx-apphub/wiki/YAML-Configuration-Syntax#1-syntax-description)
+    * [Introduction](https://github.com/Nitrux/nx-apphub/wiki/YAML-Configuration-Syntax#1-syntax-description)
     * [1. Syntax description](https://github.com/Nitrux/nx-apphub/wiki/YAML-Configuration-Syntax#1-syntax-description)
         * [1.1 Core Package Information](https://github.com/Nitrux/nx-apphub/wiki/YAML-Configuration-Syntax#11-core-package-information)
             * [1.1.1 Supported keys for buildinfo ](https://github.com/Nitrux/nx-apphub/wiki/YAML-Configuration-Syntax#111-supported-keys-for-buildinfo)
