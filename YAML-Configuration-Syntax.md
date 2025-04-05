@@ -107,7 +107,7 @@ NX AppHub CLI supports using Launchpad PPAs as additional package sources.
 
 To use a PPA, define it in the `ppas` section of `distrorepo`, and assign it an `id`. Then reference that `id` in the `repo` field for any dependency on the `deps` list.
 
-Note: PPAs are only supported when `distro: ubuntu` is specified.
+> Note: PPAs are only supported when `distro: ubuntu` is specified.
 
 ```
   distrorepo:
