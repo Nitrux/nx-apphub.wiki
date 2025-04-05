@@ -1,16 +1,82 @@
 # Introduction
 
-NX AppHub CLI builds the AppImages using YAML files. The syntax used by NX AppHub is below; each section and field is detailed for easier understanding.
+NX AppHub CLI builds the AppImages using YAML files. 
 
-## Syntax description
+The syntax used by NX AppHub is below; we detail each section and key for easier understanding.
+
+## 1. Syntax description
 
 ```
-buildinfo:
-  name: example-app
-  version: latest
-  binarypath: /usr/bin/example
-  desktoppath: /usr/share/applications/example.desktop
-  iconpath: /usr/share/icons/hicolor/256x256/apps/example.png
+YAML structure (high-level)
+
+.
+├── buildinfo
+│   ├── name
+│   ├── version
+│   ├── binarypath
+│   ├── distrorepo
+│   │   ├── base
+│   │   └── ppas
+│   └── deps
+└── apprunconf
+    ├── exec
+    ├── setpath
+    ├── setlibpath
+    ├── envvars
+    └── prebuild_commands
+```
+
+## 1.1 Core Package Information
+
+🔹`buildinfo`
+
+The `buildinfo` section defines metadata and configuration for building the AppImage. This includes the application name, version, executable path, repositories, dependencies, and other relevant settings.
+
+### 1.1.1 Supported keys for `buildinfo`
+
+| Key       | Type    | Description                                                      |
+|-------------|---------|------------------------------------------------------------------|
+| `name`        | string  | Name of the application                                          |
+| `version`     | string  | Version of the package (latest for newest)                       |
+| `binarypath`  | string  | Path to the app binary inside the .deb package                   |
+| `desktoppath` | string  | Path to the .desktop file inside the .deb package                |
+| `distrorepo`  | list or object | Either a flat list of repositories or an object with `base` and optional `ppas` fields |
+| `deps`        | list    | List of .deb dependencies (as strings or objects with name and repo)                |
+| `usewrapper`  | boolean | Whether to use an AppImage wrapper for extra integration         |
+
+### 1.1.2 Repository Information
+
+🔹`distrorepo` 
+
+The `distrorepo` key defines the list of package repositories used to retrieve dependencies for building the AppImage.
+
+It supports a flat list of repository entries or a structured format with separate base and ppas keys.
+
+Each entry specifies the target Linux distribution, its release codename, architecture, and (optionally) component(s) such as main or universe.
+
+#### 1.1.2.1 Supported keys for `distrorepo` in YAML list format.
+
+| Key       | Type   | Description                                            |
+|------------|--------|--------------------------------------------------------|
+| `distro`  | string | Name of the distribution (`debian`, `ubuntu`, etc.)   |
+| `release` | string | Distribution codename (`oracular`, `sid`, `stable`)   |
+| `arch`    | string | Target architecture (e.g., `amd64`)                   |
+| `components` | list  | Optional list of APT components like `main`, `universe`, etc. |
+
+NX AppHub CLI supports specifying a single or multiple repositories in this section.
+
+#### 1.1.2.2 Example #1 - Single repository
+
+```
+  distrorepo:
+    - distro: debian
+      release: testing
+      arch: amd64
+```
+
+#### 1.1.2.3 Example #2 - Multiple repositories
+
+```
   distrorepo:
     - distro: debian
       release: stable
@@ -18,65 +84,79 @@ buildinfo:
     - distro: ubuntu
       release: oracular
       arch: amd64
-  deps:
-    - libexample1
-    - libexample2
-  usewrapper: true
+      components: [main, universe]
+```
 
+#### 1.1.2.4 Supported keys for `distrorepo` in YAML object format.
+
+| Key    | Type   | Description                                                                 |
+|--------|--------|-----------------------------------------------------------------------------|
+| `id`   | string | A unique identifier for the PPA, referenced in `deps.repo`                 |
+| `ppa`  | string | The Launchpad PPA identifier in the format `user/ppa-name`                 |
+| `distro` | string | Must be `ubuntu` when using a Launchpad PPA                                |
+| `release` | string | Ubuntu codename (e.g., `oracular`, `jammy`)                              |
+| `arch` | string | Architecture of the PPA binaries (e.g., `amd64`)                            |
+
+NX AppHub CLI supports using Launchpad PPAs as additional package sources.
+
+To use a PPA, define it in the `ppas` section of `distrorepo`, and assign it an `id`. Then reference that `id` in the `repo` field for any dependency on the `deps` list.
+
+Note: PPAs are only supported when `distro: ubuntu` is specified.
+
+```
+  distrorepo:
+    base:
+      - distro: ubuntu
+        release: oracular
+        arch: amd64
+        components: [main, universe]
+    ppas:
+      - id: ppa-id
+        ppa: inkscape.dev/stable
+        distro: ubuntu
+        release: oracular
+        arch: amd64
+  deps:
+    - name: package
+      repo: ppa-id
+```
+
+### 1.1.3 AppRun Configuration
+
+🔹 `apprunconf`
+
+The `apprunconf` section defines how the AppImage runtime environment is configured when the application is launched.
+
+It controls the execution path, environment variables, binary and library paths, and optional pre-execution commands to set up the environment correctly.
+
+| Key      | Type   | Description                                                                    |
+|------------|--------|--------------------------------------------------------------------------------|
+| `setpath`    | string | Set PATH environment variable inside the AppImage                              |
+| `setlibpath` | string | Set LD_LIBRARY_PATH for shared libraries                                       |
+| `exec`       | string | Path to the executable inside the AppImage                                     |
+| `envvars`    | object | Key-value pairs of additional environment variables to set inside the AppImage |
+| `prebuild_commands`    | list | Shell commands to execute during the AppImage build process after dependencies are extracted but before packaging. Useful for symlinks, cleanup, or pre-configuration. |
+
+#### 1.1.3.1 Example #1 - AppRun configuration
+
+```
 apprunconf:
   setpath: "/usr/bin"
   setlibpath: "/usr/lib"
-  exec: "/usr/bin/example"
+  exec: "/usr/bin/inkscape"
   envvars:
     ENV_VAR: "VALUE"
+  prebuild_commands:
+    - echo "hello world"
 ```
 
-🔹`buildinfo` (Core Package Information)
-
-| Field       | Type    | Description                                                      |
-|-------------|---------|------------------------------------------------------------------|
-| name        | string  | Name of the application                                          |
-| version     | string  | Version of the package (latest for newest)                       |
-| binarypath  | string  | Path to the app binary inside the .deb package                   |
-| desktoppath | string  | Path to the .desktop file inside the .deb package                |
-| iconpath    | string  | Path to the application icon inside the .deb package             |
-| distrorepo  | list    | Defines which Debian/Ubuntu repositories to pull .deb files from |
-| deps        | list    | List of additional .deb dependencies to install                  |
-| usewrapper  | boolean | Whether to use an AppImage wrapper for extra integration         |
-
-🔹`distrorepo` (Debian/Ubuntu Repository Information)
-
-| Field   | Type   | Description                               |
-|---------|--------|-------------------------------------------|
-| distro  | string | Debian, Ubuntu, Devuan, KDE Neon          |
-| release | string | The version release (e.g., stable, focal) |
-| arch    | string | Architecture (amd64, arm64)         |
-
-🔹 `apprunconf` (AppRun Configuration)
-
-| Field      | Type   | Description                                                                    |
-|------------|--------|--------------------------------------------------------------------------------|
-| setpath    | string | Set PATH environment variable inside the AppImage                              |
-| setlibpath | string | Set LD_LIBRARY_PATH for shared libraries                                       |
-| exec       | string | Path to the executable inside the AppImage                                     |
-| envvars    | object | Key-value pairs of additional environment variables to set inside the AppImage |
-
-### How to use this YAML file
+### 1.2 Building an AppImage to validate a YAML file
 
 Save the YAML file (e.g., example-app.yaml).
 
-1. Run nx-apphub-cli with it:
-
+1. Run `nx-apphub-cli` with the build command and input the path to the YAML file:
 ```
 nx-apphub-cli build example-app.yaml
 ```
-
-2. Wait for the AppImage to be built.
-
+2. Wait for `nx-apphub-cli` to build the AppImage.
 3. Find the output AppImage in the specified location.
-
-### Customizing for different applications
-
-- Change `name`, `binarypath`, `deps`, and `distrorepo` according to the package you want to build.
-- If the .deb package has missing dependencies, add them under `deps:`.
-- If the binary is not launching, check `apprunconf` and ensure it points to the right path.
