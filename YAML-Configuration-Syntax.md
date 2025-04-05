@@ -53,7 +53,7 @@ It supports a flat list of repository entries or a structured format with separa
 
 Each entry specifies the target Linux distribution, its release codename, architecture, and (optionally) component(s) such as main or universe.
 
-#### 1.1.2.1 Supported keys for `distrorepo` in YAML list format.
+#### 1.1.2.1 Supported keys for `distrorepo` in YAML list format
 
 | Key       | Type   | Description                                            |
 |------------|--------|--------------------------------------------------------|
@@ -92,7 +92,7 @@ NX AppHub CLI supports specifying a single or multiple repositories in this sect
     - libexample2
 ```
 
-#### 1.1.2.4 Supported keys for `distrorepo` in YAML object format.
+#### 1.1.2.4 Supported keys for `distrorepo` in YAML object format
 
 | Key    | Type   | Description                                                                 |
 |--------|--------|-----------------------------------------------------------------------------|
@@ -108,7 +108,7 @@ To use a PPA, define it in the `ppas` section of `distrorepo`, and assign it an 
 
 > Note: PPAs are only supported when `distro: ubuntu` is specified.
 
-#### 1.1.2.4 Example #3 - Base repository and PPA repository
+#### 1.1.2.5 Example #3 - Base repository and PPA repository
 
 ```
   distrorepo:
