@@ -43,6 +43,19 @@ Use tools like `apt search` or explore package mirrors manually.
 
 ## 3. Runtime Missing Libraries
 
+`appdir-lint.py` is a tool scans an extracted AppImage directory (like `squashfs-root/)` and:
+
+* Detects missing shared libraries (i.e., those that would break the app at runtime).* 
+* Suggests Debian package names that provide those libraries.* 
+* Outputs ready-to-copy YAML lines for the `deps:` list in your app's YAML file.
+
+It will:
+
+* Normalize the path to detect `squashfs-root`
+* Walk through all ELF binaries and `.so` files
+* Find any libraries reported by `ldd as => not found`
+* Try to find a matching `.deb` package using Ubuntu, Debian, or Devuan Contents indexes
+
 ### 3.1 Problem: AppImage launches with missing `.so` errors
 
 * Symptom:
@@ -56,6 +69,8 @@ error while loading shared libraries: libXYZ.so: cannot open shared object file:
 
 * Solution:
     * Run the AppImage through `appdir-lint.py` to detect missing .so files. Add the corresponding packages to your YAML file's `deps` list.
+        * Extract an AppImage
+        * Run the tool
 
 ```
 python3 appdir-lint.py squashfs-root/ --distro debian --release testing --component main
