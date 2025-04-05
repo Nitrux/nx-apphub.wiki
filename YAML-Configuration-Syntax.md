@@ -123,8 +123,10 @@ Note: PPAs are only supported when `distro: ubuntu` is specified.
         release: oracular
         arch: amd64
   deps:
-    - name: package
+    - name: package-from-ppa
       repo: ppa-id
+    - libexample1
+    - libexample2
 ```
 
 ### 1.1.3 AppRun Configuration
