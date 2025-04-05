@@ -6,7 +6,7 @@ Each application is self-contained and built on demand, giving users full visibi
 
 ### Key Features:
 
-* Build AppImages locally from curated or custom YAML definitions — no containers or prebuilt binaries required.
+* Build AppImages locally from curated or custom YAML definitions — no containers or compiling required.
 * No root needed — installs apps in your user directory without touching the base system.
 * Git-based app repository with simple sync/reset functionality.
 * Optional integrity checks to detect missing shared libraries.
