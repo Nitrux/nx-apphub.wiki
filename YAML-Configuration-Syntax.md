@@ -108,6 +108,8 @@ To use a PPA, define it in the `ppas` section of `distrorepo`, and assign it an 
 
 > Note: PPAs are only supported when `distro: ubuntu` is specified.
 
+#### 1.1.2.4 Example #3 - Base repository and PPA repository
+
 ```
   distrorepo:
     base:
