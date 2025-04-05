@@ -1,20 +1,19 @@
 # Overview
 
-NX AppHub CLI simplifies application management in Nitrux using AppImages as the primary application format. 
+NX AppHub CLI is a lightweight, user-focused application manager built for Nitrux. It fetches YAML-based app definitions from a curated Git repository, builds the required AppImages locally using .deb packages, and handles installation, updates, and removal — all without touching your system files or requiring APT or dpkg.
 
-Instead of relying on traditional package managers, it fetches application definitions from a Git repository and builds AppImages locally.
+Each application is self-contained and built on demand, giving users full visibility and control over what’s included. NX AppHub CLI also supports manual builds, so you can define and install your own applications, not just those curated in the official repo.
 
-With built-in backup and restore functionality, NX AppHub CLI ensures that applications remain portable, self-contained, and easy to manage.
+### Key Features:
 
-The tool follows a minimal and repository-driven approach, meaning that curated applications are available, ensuring quality control and consistency.
+* Build AppImages locally from curated or custom YAML definitions — no containers or prebuilt binaries required.
+* No root needed — installs apps in your user directory without touching the base system.
+* Git-based app repository with simple sync/reset functionality.
+* Optional integrity checks to detect missing shared libraries.
+* Supports updates, rollbacks, and manual builds for full control.
+* Cleans up after itself to keep your system tidy.
 
-**Key Features**:
-
-- Manage applications with ease and without root permissions.
-- Git-based repository to fetch curated application definitions.
-- Backup and restore mechanisms to maintain application integrity.
-
-NX AppHub CLI provides a flexible, efficient, and reproducible way to manage applications, making it an essential tool for Nitrux users who prefer self-contained AppImage-based application management.
+NX AppHub CLI isn’t a traditional package manager or an AppImage runtime — it’s a purpose-built tool to make managing AppImages on Nitrux fast, clean, and reliable.
 
 ***
 
@@ -24,15 +23,13 @@ NX AppHub CLI provides a flexible, efficient, and reproducible way to manage app
   * These definitions are YAML files, one per app.
   * The CLI fetches these to `~/.local/share/nx-apphub-cli/apps/`.
   * No actual `.deb` or `.AppImage` files are stored in Git — it builds them locally.
-- **A fully automated AppImage builder** that handles the entire process of fetching Debian packages from the specified repositories in the YAML definition to construct AppImages.
-- **A flexible tool that prioritizes simplicity**, enabling users to manage applications without complex configurations. It includes a backup-aware system that maintains application integrity, safe rollbacks, and manual builds from user-provided YAML definitions.
+- **A fully automated AppImage builder** that takes care of the entire process — from fetching Debian packages via metadata defined in YAML files, to assembling complete AppImages locally, without requiring manual intervention.
+- **A simple, flexible tool that prioritizes ease of use over complexity**. It supports manual builds from user-provided YAML definitions, includes built-in backup handling for safe rollbacks, and maintains application integrity without complicated configuration.
 
 ## 2. What isn't NX AppHub CLI?
 
-- **A traditional package manager**. It parses and downloads `.deb` packages directly using APT-style metadata and mirrors, bypassing traditional tools and not requiring APT or `dpkg` to function.
-- **An AppImage integration daemon**. Unlike Flatpak, which provides an entire environment with runtime management, sandboxing, and desktop integration, NX AppHub CLI is a simpler approach to building AppImages and adding package management-like functionality.
-- **A closed or proprietary ecosystem**. While NX AppHub CLI primarily relies on curated applications, it also allows users to build applications manually. 
-  * We have licensed this utility and its YAML files under a 100% FOSS license.
-- **A utility for multiple distributions**. NX AppHub CLI is designed specifically for Nitrux and does not aim for cross-distro compatibility, even if that's the stated goal of AppImages. PRs are welcome, though.
-- **A container, container runtime, container engine, virtual machine hypervisor, Live USB creator, Linux distribution, desktop environment, or "proprietary software."**
+- **A traditional package manager**. It parses and downloads `.deb` packages directly using APT-style metadata and mirrors, bypassing traditional tools and not requiring APT or `dpkg` to function; it's best thought of as: “A builder and installer for portable applications — more like Homebrew meets AppImage — not apt for AppImages."
+- **An AppImage integration environment**. Unlike Flatpak, which includes runtime management, sandboxing, and full desktop integration, NX AppHub CLI focuses solely on building and managing AppImages with a lightweight, straightforward approach — without imposing a full runtime or environment.
+- **A closed or proprietary ecosystem or a cross-distro utility**. While NX AppHub CLI is designed specifically for Nitrux and doesn't aim for compatibility with other distributions (even if AppImages themselves do), it remains fully open-source. Users can manually build applications from their own YAML definitions, and we licensed both the utility and its curated app definitions under a 100% FOSS license. PRs are welcome.
+- **Not a container, runtime, VM hypervisor, Live USB creator, Linux distro, desktop environment, emulator, abstraction layer, or — for the record — proprietary software."**
 > **Note**: We don't know why anyone would think that, but one can never know, so let's clarify that.
