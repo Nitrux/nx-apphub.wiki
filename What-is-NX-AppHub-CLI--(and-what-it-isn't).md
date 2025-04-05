@@ -10,7 +10,7 @@ The tool follows a minimal and repository-driven approach, meaning that curated 
 
 **Key Features**:
 
-- Manage applications with ease without root permissions.
+- Manage applications with ease and without root permissions.
 - Git-based repository to fetch curated application definitions.
 - Backup and restore mechanisms to maintain application integrity.
 
