@@ -72,6 +72,9 @@ NX AppHub CLI supports specifying a single or multiple repositories in this sect
     - distro: debian
       release: testing
       arch: amd64
+  deps:
+    - libexample1
+    - libexample2
 ```
 
 #### 1.1.2.3 Example #2 - Multiple repositories
@@ -85,6 +88,9 @@ NX AppHub CLI supports specifying a single or multiple repositories in this sect
       release: oracular
       arch: amd64
       components: [main, universe]
+  deps:
+    - libexample1
+    - libexample2
 ```
 
 #### 1.1.2.4 Supported keys for `distrorepo` in YAML object format.
