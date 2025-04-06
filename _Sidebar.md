@@ -31,4 +31,4 @@
         * [3. Runtime Missing Libraries](https://github.com/Nitrux/nx-apphub/wiki/Troubleshooting#3-runtime-missing-libraries)
             * [3.1 Problem: AppImage launches with missing .so errors](https://github.com/Nitrux/nx-apphub/wiki/Troubleshooting#31-problem-appimage-launches-with-missing-so-errors)
         * [4. YAML Validation & Schema Errors](https://github.com/Nitrux/nx-apphub/wiki/Troubleshooting#4-yaml-validation--schema-errors)
-            * [4.1 Error: 'distrorepo' must be a list or object](https://github.com/Nitrux/nx-apphub/wiki/Troubleshooting#41-error-distrorepo-must-be-a-list-or-object)
+            * [4.1 Error: distrorepo must be a list or object](https://github.com/Nitrux/nx-apphub/wiki/Troubleshooting#41-error-distrorepo-must-be-a-list-or-object)
