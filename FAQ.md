@@ -12,7 +12,7 @@ In contrast, any AppImage manually built or downloaded from elsewhere isn't cons
 
 Technically, yes — AppBoxes are AppImages under the hood. However, there are key differences:
 
-* AppBoxes are built using `nx-apphub-cli` using curated YAML specs — not manually assembled or downloaded from third-party sources.
+* AppBoxes are built using `nx-apphub-cli` using curated YAML specs — not manually assembled.
 * AppBoxes are built using prebuilt packages (e.g., Debian packages), not from source code — AppBoxes are assembled by extracting and staging `.deb` files into an AppDir.
 * AppBoxes do not embed AppImage update metadata — they don't support AppImageUpdate since we do not embed update URLs in the files. Instead, updates are handled explicitly by the CLI.
 * AppBoxes are integrated with Nitrux's app lifecycle management — they're tracked and managed consistently via the `nx-apphub-cli` commands.
