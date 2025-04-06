@@ -159,7 +159,36 @@ apprunconf:
     - echo "hello world"
 ```
 
-### 1.2 Building an AppImage to validate a YAML file
+### 1.2 Generating a template YAML to build an AppImage
+
+The generate command creates a YAML template for building an AppImage for a package. This saves time by automatically filling in the package name, version, dependencies, and repository information.
+
+| Key      | Type   | Description                                                                    |
+|------------|--------|--------------------------------------------------------------------------------|
+| `--package`    | string | The name of the package (e.g., `mc`, `inkscape`)                              |
+| `--distro` | string | The base distribution (e.g., `debian`, `ubuntu`, `devuan`, `kde-neon`)          |
+| `--release`       | string | The release codename (e.g., `testing`, `oracular`, `sid`)           |
+| `--arch`    | string | The CPU architecture (e.g., `amd64`, `arm64`) |
+| `--components`    | list | Space-separated list of APT components (e.g., `main`, `non-free`,  `universe`, etc.) |
+| `--output`    | string | Output filename for the YAML file (default: `app.yml`)  |
+
+#### 1.2.1 Example #1 - Basic syntax to generate template YAML
+
+```
+nx-apphub-cli generate \
+  --package <package-name> \
+  --distro <distro> \
+  --release <codename> \
+  --arch <arch> \
+  --components <component1> <component2> ... \
+  --output <file>
+```
+
+1. Open the generated file (e.g., `app.yml`) in a text editor.
+2. Replace the `binarypath` and `exec` values with the actual path to the app's executable (e.g., `/usr/bin/mc`).
+3. Optionally fill in environment variables or pre-build commands.
+
+### 1.3 Building an AppImage to validate a YAML file
 
 Save the YAML file (e.g., example-app.yaml).
 
