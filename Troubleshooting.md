@@ -88,6 +88,12 @@ nx-apphub-cli build app.yml --appdir-lint squashfs-root/
         release: oracular
         arch: amd64
         components: [main, universe]
+    ppas:
+      - id: inkscape-dev
+        ppa: inkscape.dev/stable
+        distro: ubuntu
+        release: oracular
+        arch: amd64
 ```
 
 ```
