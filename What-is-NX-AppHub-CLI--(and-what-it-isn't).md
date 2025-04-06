@@ -1,10 +1,10 @@
-# 1. Overview
+# Overview
 
 NX AppHub CLI is a lightweight, user-focused application manager built for Nitrux. It fetches YAML-based app definitions from a curated Git repository, builds the required AppImages locally using `.deb` packages, and handles installation, updates, and removal — all without touching your system files or requiring APT or `dpkg`.
 
 Each application is self-contained and built on demand, giving users full visibility and control over what's included. NX AppHub CLI also supports manual builds to define and install your applications, not just those curated in the official repo.
 
-### 1.1 Key Features
+## 1. Key Features
 
 * Build AppImages locally from curated or custom YAML definitions — no containers or compiling required.
 * No root needed — installs apps in your user directory without touching the base system.
