@@ -83,8 +83,16 @@ nx-apphub-cli build app.yml --appdir-lint squashfs-root/
 
 ```
 distrorepo:
- base:
- - distro: ubuntu
- release: oracular
- arch: amd64
+base:
+    - distro: ubuntu
+    release: oracular
+    arch: amd64
+    components: [main, universe]
+```
+
+```
+distrorepo:
+- distro: debian
+    release: testing
+    arch: amd64
 ```
