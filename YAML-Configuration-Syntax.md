@@ -161,7 +161,7 @@ apprunconf:
 
 ### 1.2 Generating a template YAML to build an AppImage
 
-The generate command creates a YAML template for building an AppImage for a package. This saves time by automatically filling in the package name, version, dependencies, and repository information.
+The generate command creates a YAML template for building a package's AppImage. This saves time by automatically filling in the package name, version, dependencies, and repository information.
 
 | Key      | Type   | Description                                                                    |
 |------------|--------|--------------------------------------------------------------------------------|
@@ -186,7 +186,7 @@ nx-apphub-cli generate \
 
 1. Open the generated file (e.g., `app.yml`) in a text editor.
 2. Replace the `binarypath` and `exec` values with the actual path to the app's executable (e.g., `/usr/bin/mc`).
-3. Optionally fill in environment variables or pre-build commands.
+3. Optional fill-in environment variables or pre-build commands.
 
 ### 1.3 Building an AppImage to validate a YAML file
 
