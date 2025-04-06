@@ -1,10 +1,10 @@
 # Introduction
 
-This page provides solutions and diagnostic steps for common issues encountered using NX AppHub CLI. 
+This page provides solutions and diagnostic steps for common issues encountered when using NX AppHub CLI. 
 
 Whether you're experiencing build failures, missing dependencies in your AppImages, or problems with PPA integration, this guide will help you identify and resolve the most frequent errors. 
 
-For best results, always ensure you're using the latest version of the tool and that your YAML configuration follows the correct schema.
+For best results, please ensure you're using the latest version of the tool and that your YAML configuration follows the correct schema.
 
 ## 1. Build Errors
 
