@@ -39,3 +39,5 @@
         * [3. Do AppBoxes work on other distributions?](https://github.com/Nitrux/nx-apphub/wiki/FAQ#3-do-appboxes-work-on-other-distributions)
         * [4. Can I rename an AppBox?](https://github.com/Nitrux/nx-apphub/wiki/FAQ#4-can-i-rename-an-appbox)
         * [5. Where are AppBoxes stored?](https://github.com/Nitrux/nx-apphub/wiki/FAQ#5-where-are-appboxes-stored)
+        * [6. Why does NX AppHub CLI specifically target Nitrux?](https://github.com/Nitrux/nx-apphub/wiki/FAQ#6-why-does-nx-apphub-cli-specifically-target-nitrux)
+        * [7. Can I use NX AppHub CLI on other Linux distributions?](https://github.com/Nitrux/nx-apphub/wiki/FAQ#7-can-i-use-nx-apphub-cli-on-other-linux-distributions)
