@@ -82,17 +82,17 @@ nx-apphub-cli build app.yml --appdir-lint squashfs-root/
     * Ensure your YAML has the correct structure. For example:
 
 ```
-distrorepo:
-base:
-    - distro: ubuntu
-    release: oracular
-    arch: amd64
-    components: [main, universe]
+  distrorepo:
+    base:
+      - distro: ubuntu
+        release: oracular
+        arch: amd64
+        components: [main, universe]
 ```
 
 ```
-distrorepo:
-- distro: debian
-    release: testing
-    arch: amd64
+  distrorepo:
+    - distro: debian
+      release: testing
+      arch: amd64
 ```
