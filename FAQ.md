@@ -34,3 +34,16 @@ We install AppBoxes to:
 ```
 
 This location keeps them isolated from system packages and other AppImage tools.
+
+## 6. Why does nx-apphub-cli specifically target Nitrux?
+
+NX AppHub CLI is designed for and tightly integrated with the Nitrux ecosystem. It builds files using metadata tailored to the structure, environment, and tools available in Nitrux.
+
+This includes:
+
+* Nitrux-specific filesystem layout (e.g., paths, immutable root, philosophy, etc.)
+* Assumptions about runtime compatibility, packaging tools, and sandboxing behavior.
+
+## 7. Can I use nx-apphub-cli on other Linux distributions?
+
+You can try — but it's not guaranteed to work elsewhere, support and compatibility are only guaranteed on Nitrux.
