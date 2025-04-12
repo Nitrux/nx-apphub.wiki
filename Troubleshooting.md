@@ -51,7 +51,7 @@ It will:
 
 * Normalize the path to detect `squashfs-root`
 * Walk through all ELF binaries and `.so` files
-* Find any libraries reported by `ldd as => not found`
+* Find any libraries reported by `ldd` as `=> not found`
 
 ### 3.1 Problem: AppImage launches with missing `.so` errors
 
