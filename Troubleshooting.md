@@ -21,7 +21,7 @@ For best results, please ensure you're using the latest version of the tool and 
 components: [main, universe]
 ```
 
-Use tools like `apt search` or explore package mirrors manually.
+Use tools like `apt search` in a Distrobox container or explore package mirrors manually.
 
 ## 2. PPA Issues
 
