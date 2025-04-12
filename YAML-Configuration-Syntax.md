@@ -123,11 +123,11 @@ To use a PPA, define it in the `ppas` section of `distrorepo`, and assign it an 
         distro: ubuntu
         release: oracular
         arch: amd64
-    deps:
-      - name: package-from-ppa
-        repo: ppa-id
-      - libexample1
-      - libexample2
+  deps:
+    - name: package-from-ppa
+      repo: ppa-id
+    - libexample1
+    - libexample2
 ```
 
 ### 1.1.3 AppRun Configuration
