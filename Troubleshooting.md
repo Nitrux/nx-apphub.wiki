@@ -21,7 +21,12 @@ For best results, please ensure you're using the latest version of the tool and 
 components: [main, universe]
 ```
 
-Use tools like `apt search` in a Distrobox container or explore package mirrors manually.
+Use tools like `apt search` in a Distrobox (see our tutorial, How to use Distrobox) container or explore package mirrors manually.
+
+- [Debian Packages](https://www.debian.org/distrib/packages)
+- [Ubuntu Packages Search](https://packages.ubuntu.com/)
+- [Devuan Package Information](https://pkginfo.devuan.org/)
+
 
 ## 2. PPA Issues
 
