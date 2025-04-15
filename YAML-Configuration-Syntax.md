@@ -49,7 +49,7 @@ The `buildinfo` section defines metadata and configuration for building the AppI
 
 The `distrorepo` key defines the list of package repositories used to retrieve dependencies for building the AppImage.
 
-It supports a flat list of repository entries or a structured format with separate base and ppas keys.
+It supports a flat list of repository entries or a structured format with separate `base` and `ppas` keys.
 
 Each entry specifies the target Linux distribution, its release codename, architecture, and (optionally) component(s) such as main or universe.
 
