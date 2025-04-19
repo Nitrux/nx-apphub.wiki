@@ -71,6 +71,11 @@ error while loading shared libraries: libXYZ.so: cannot open shared object file:
 
 * Solution:
     * Run `nx-apphub-cli` using the `--appdir-lint` option in the `build` command to find the missing shared libraries.
+        * Use tools like `apt search` in a Distrobox container (see our tutorial on [how to use Distrobox](https://nxos.org/tutorial/how-to-use-distrobox-in-nitrux/)) or explore package mirrors manually to find the package providing the missing library.
+            - [Debian Packages](https://www.debian.org/distrib/packages)
+            - [Ubuntu Packages Search](https://packages.ubuntu.com/)
+            - [Devuan Package Information](https://pkginfo.devuan.org/)
+
 
 ```
 nx-apphub-cli build app.yml --appdir-lint squashfs-root/
@@ -107,3 +112,57 @@ nx-apphub-cli build app.yml --appdir-lint squashfs-root/
       release: testing
       arch: amd64
 ```
+
+## 5. Testing Process
+
+To include a YAML file to the central Git-based repository (NX AppHub Apps), it's a top priority that the resulting AppImage works in Nitrux so that once installed through `nx-apphub-cli`, we can consider it an AppBox. 
+
+Nonetheless, we respect that some users rightfully expect these AppImages to also work in other distributions. Below is our recommended process to test their portability.
+
+### 5.1 Ensuring AppImage Portability
+
+Create a container of another distribution using Distrobox (see our tutorial on [how to use Distrobox](https://nxos.org/tutorial/how-to-use-distrobox-in-nitrux/)) and run the AppImage in that container.
+
+For example, use Arch Linux and Fedora to test the AppImage:
+
+1. Create both containers.
+
+```
+distrobox create -n arch-dbox -i quay.io/toolbx/arch-toolbox:latest
+distrobox create -n fedora-dbox -i registry.fedoraproject.org/fedora-toolbox:latest
+```
+
+2. Create a work directory, i.e., `~/Build/nx-apphub` and switch to it.
+
+```
+mkdir -p ~/Build/nx-apphub && ~/Build/nx-apphub
+```
+
+3. On separate tabs, enter each container.
+
+```
+[Tab #1] distrobox enter arch-dbox
+[Tab #2] distrobox enter fedora-dbox
+```
+
+4. Install the required dependencies to run AppImages.
+    * _♦ Information: Refer to each distribution's package index or search tools to find the correct FUSE packages._
+
+```
+For Arch Linux: 
+    - sudo pacman -S fuse2 fuse3
+
+For Fedora:
+    - sudo dnf install fuse fuse3 fuse-libs
+```
+
+4. Generate a YAML file, see [1.2 Generating a template YAML to build an AppImage](https://github.com/Nitrux/nx-apphub/wiki/YAML-Configuration-Syntax#12-generating-a-template-yaml-to-build-an-appimage) and build it, see [1.3 Building an AppImage to validate a YAML file](https://github.com/Nitrux/nx-apphub/wiki/YAML-Configuration-Syntax#13-building-an-appimage-to-validate-a-yaml-file).
+
+5. Once NX AppHub CLI builds an AppImage, simply run the AppImage within the container.
+    * For finding missing libraries, see [3.1 Problem: AppImage launches with missing .so errors](https://github.com/Nitrux/nx-apphub/wiki/Troubleshooting#31-problem-appimage-launches-with-missing-so-errors).
+
+```
+./my-application-1.0.1-x86_64.AppImage
+```
+
+6. Repeat steps 4 and 5 until the AppImage launches in the containers.
