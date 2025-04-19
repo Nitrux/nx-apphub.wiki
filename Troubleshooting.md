@@ -115,7 +115,7 @@ nx-apphub-cli build app.yml --appdir-lint squashfs-root/
 
 ## 5. Testing Process
 
-To include a YAML file to the central Git-based repository (NX AppHub Apps), it's a top priority that the resulting AppImage works in Nitrux so that once installed through `nx-apphub-cli`, we can consider it an AppBox. 
+To include a YAML file in the curated central Git-based repository [NX AppHub Apps](https://github.com/Nitrux/nx-apphub-apps), it's a top priority that the resulting AppImage works in Nitrux so that once installed through `nx-apphub-cli`, we can consider it an AppBox. 
 
 Nonetheless, we respect that some users rightfully expect these AppImages to also work in other distributions. Below is our recommended process to test their portability.
 
