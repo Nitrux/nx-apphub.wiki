@@ -56,4 +56,11 @@ This includes:
 
 ## 7. Can I use NX AppHub CLI on other Linux distributions?
 
-You can try — but it's not guaranteed to work elsewhere, support and compatibility are only guaranteed on Nitrux.
+You can try—but it's not guaranteed to work elsewhere. Support and compatibility are only guaranteed on Nitrux, as indicated in [3. What isn't NX AppHub CLI?](https://github.com/Nitrux/nx-apphub/wiki/What-is-NX-AppHub-CLI--(and-what-it-isn't)#3-what-isnt-nx-apphub-cli). We don't aim for NX AppHub CLI to be a cross-distro utility.
+
+
+## 8. Does NX AppHub CLI only generate YAML files that create AppBoxes?
+
+No. When using the command `generate` a template YAML file is created. The user is responsible for replacing the placeholder values, including the necessary dependencies and environment variables, and creating workarounds if necessary.
+
+Ultimately, it is the user, not NX AppHub CLI, that decides whether a YAML file is tested enough to produce an AppImage that works in Nitrux specifically, ergo, an AppBox, or further test the AppImage in other Linux distributions to ensure its portability as mentioned in [3. Do AppBoxes work on other distributions?](https://github.com/Nitrux/nx-apphub/wiki/FAQ#3-do-appboxes-work-on-other-distributions).

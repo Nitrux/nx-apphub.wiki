@@ -140,7 +140,7 @@ To contribute a functional YAML to the curated apps repository see [NX AppHub Ap
 
 ### 5.1 Ensuring AppImage Portability
 
-While we don't aim for compatibility with other distributions with NX AppHub CLI, as mentioned in [3. What isn't NX AppHub CLI?](https://github.com/Nitrux/nx-apphub/wiki/What-is-NX-AppHub-CLI--(and-what-it-isn't)#3-what-isnt-nx-apphub-cli), we respect that some users rightfully expect these AppImages to also work in other Linux distributions.
+While we don't aim for compatibility with other distributions with NX AppHub CLI, as indicated in [3. What isn't NX AppHub CLI?](https://github.com/Nitrux/nx-apphub/wiki/What-is-NX-AppHub-CLI--(and-what-it-isn't)#3-what-isnt-nx-apphub-cli), we respect that some users rightfully expect these AppImages to also work in other Linux distributions.
 
 Below is our recommended process for testing their portability.
 
