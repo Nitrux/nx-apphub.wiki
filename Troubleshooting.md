@@ -138,7 +138,9 @@ mkdir -p ~/Build/nx-apphub && ~/Build/nx-apphub
 
 ### 5.1 Ensuring AppImage Portability
 
-While we don't aim for compatibility with other distributions with NX AppHub CLI, as mentioned in [3. What isn't NX AppHub CLI?](https://github.com/Nitrux/nx-apphub/wiki/What-is-NX-AppHub-CLI--(and-what-it-isn't)#3-what-isnt-nx-apphub-cli), we respect that some users rightfully expect these AppImages to also work in other Linux distributions. Below is our recommended process for testing their portability.
+While we don't aim for compatibility with other distributions with NX AppHub CLI, as mentioned in [3. What isn't NX AppHub CLI?](https://github.com/Nitrux/nx-apphub/wiki/What-is-NX-AppHub-CLI--(and-what-it-isn't)#3-what-isnt-nx-apphub-cli), we respect that some users rightfully expect these AppImages to also work in other Linux distributions.
+
+Below is our recommended process for testing their portability.
 
 First, create a container of another distribution using Distrobox (see our tutorial on [how to use Distrobox](https://nxos.org/tutorial/how-to-use-distrobox-in-nitrux/)), then run the AppImage in that container.
 
