@@ -115,13 +115,32 @@ nx-apphub-cli build app.yml --appdir-lint squashfs-root/
 
 ## 5. Testing Process
 
-To include a YAML file in the curated central Git-based repository [NX AppHub Apps](https://github.com/Nitrux/nx-apphub-apps), it's a top priority that the resulting AppImage works in Nitrux so that once installed through `nx-apphub-cli`, we can consider it an AppBox. 
+To include a YAML file in the curated central Git-based repository [NX AppHub Apps](https://github.com/Nitrux/nx-apphub-apps), it's a top priority that the resulting AppImage works in Nitrux so that once installed through `nx-apphub-cli`, we can consider it an AppBox.
 
-Nonetheless, we respect that some users rightfully expect these AppImages to also work in other distributions. Below is our recommended process to test their portability.
+Testing that a YAML produces a functional AppImage for Nitrux is easily achieved in a few steps.
+
+1. Create a work directory, i.e., `~/Build/nx-apphub` and switch to it.
+
+```
+mkdir -p ~/Build/nx-apphub && ~/Build/nx-apphub
+```
+
+2. Generate a YAML file, see [1.2 Generating a template YAML to build an AppImage](https://github.com/Nitrux/nx-apphub/wiki/YAML-Configuration-Syntax#12-generating-a-template-yaml-to-build-an-appimage) and build it, see [1.3 Building an AppImage to validate a YAML file](https://github.com/Nitrux/nx-apphub/wiki/YAML-Configuration-Syntax#13-building-an-appimage-to-validate-a-yaml-file).
+
+3. Once NX AppHub CLI builds an AppImage, simply run the AppImage within the container.
+    * For finding missing libraries, see [3.1 Problem: AppImage launches with missing .so errors](https://github.com/Nitrux/nx-apphub/wiki/Troubleshooting#31-problem-appimage-launches-with-missing-so-errors).
+
+```
+./my-application-1.0.1-x86_64.AppImage
+```
+
+4. Repeat steps 2 and 3 until the AppImage launches in Nitrux.
 
 ### 5.1 Ensuring AppImage Portability
 
-Create a container of another distribution using Distrobox (see our tutorial on [how to use Distrobox](https://nxos.org/tutorial/how-to-use-distrobox-in-nitrux/)) and run the AppImage in that container.
+While we don't aim for compatibility with other distributions with NX AppHub CLI, as mentioned in [3. What isn't NX AppHub CLI?](https://github.com/Nitrux/nx-apphub/wiki/What-is-NX-AppHub-CLI--(and-what-it-isn't)#3-what-isnt-nx-apphub-cli), we respect that some users rightfully expect these AppImages to also work in other Linux distributions. Below is our recommended process for testing their portability.
+
+First, create a container of another distribution using Distrobox (see our tutorial on [how to use Distrobox](https://nxos.org/tutorial/how-to-use-distrobox-in-nitrux/)), then run the AppImage in that container.
 
 For example, use Arch Linux and Fedora to test the AppImage:
 
