@@ -27,6 +27,8 @@ However, nothing stops an AppImage built using NX AppHub CLI from working elsewh
 
 Yes, but it may break auto-detection. AppBoxes follow a standard naming format so the CLI can manage, update, and remove them correctly.
 
+You may want to do this if you intend to run the generated AppImage(s) in other distributions; however, see [3. Do AppBoxes work on other distributions?](https://github.com/Nitrux/nx-apphub/wiki/FAQ#3-do-appboxes-work-on-other-distributions).
+
 ## 5. Where are AppBoxes stored?
 
 We install AppBoxes to:
