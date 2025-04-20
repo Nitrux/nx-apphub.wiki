@@ -21,6 +21,8 @@ Technically, yes — AppBoxes are AppImages under the hood. However, there are k
 
 Technically, they should. However, the YAML files in the curated apps repository are guaranteed to generate an AppImage that's functional in Nitrux, specifically.
 
+There's nothing stopping an an AppImage built using NX AppHub CLI from working elsewhere. However, it requires perfmoring additional testing steps, see [5.1 Ensuring AppImage Portability](https://github.com/Nitrux/nx-apphub/wiki/Troubleshooting#51-ensuring-appimage-portability).
+
 ## 4. Can I rename an AppBox?
 
 Yes, but it may break auto-detection. AppBoxes follow a standard naming format so the CLI can manage, update, and remove them correctly.
