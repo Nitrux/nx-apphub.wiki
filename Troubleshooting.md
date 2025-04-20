@@ -136,6 +136,8 @@ mkdir -p ~/Build/nx-apphub && ~/Build/nx-apphub
 
 4. Repeat steps 2 and 3 until the AppImage launches in Nitrux.
 
+To contribute a functional YAML to the curated apps repository see [NX AppHub Apps → Contributing](https://github.com/Nitrux/nx-apphub-apps?tab=readme-ov-file#contributing).
+
 ### 5.1 Ensuring AppImage Portability
 
 While we don't aim for compatibility with other distributions with NX AppHub CLI, as mentioned in [3. What isn't NX AppHub CLI?](https://github.com/Nitrux/nx-apphub/wiki/What-is-NX-AppHub-CLI--(and-what-it-isn't)#3-what-isnt-nx-apphub-cli), we respect that some users rightfully expect these AppImages to also work in other Linux distributions.
@@ -186,4 +188,6 @@ For Fedora:
 ./my-application-1.0.1-x86_64.AppImage
 ```
 
-6. Repeat steps 4 and 5 until the AppImage launches in the containers.
+6. Repeat steps 4 and 5 until the AppImage launches in the container(s).
+
+To contribute a functional YAML to the curated apps repository see [NX AppHub Apps → Contributing](https://github.com/Nitrux/nx-apphub-apps?tab=readme-ov-file#contributing).
