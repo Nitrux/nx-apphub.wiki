@@ -43,3 +43,6 @@
         * [5. Where are AppBoxes stored?](https://github.com/Nitrux/nx-apphub/wiki/FAQ#5-where-are-appboxes-stored)
         * [6. Why does NX AppHub CLI specifically target Nitrux?](https://github.com/Nitrux/nx-apphub/wiki/FAQ#6-why-does-nx-apphub-cli-specifically-target-nitrux)
         * [7. Can I use NX AppHub CLI on other Linux distributions?](https://github.com/Nitrux/nx-apphub/wiki/FAQ#7-can-i-use-nx-apphub-cli-on-other-linux-distributions)
+
+        * [8. Does NX AppHub CLI only generate YAML files that create AppBoxes?](https://github.com/Nitrux/nx-apphub/wiki/FAQ#8-does-nx-apphub-cli-only-generate-yaml-files-that-create-appboxes)
+
