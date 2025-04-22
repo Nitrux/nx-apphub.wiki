@@ -21,7 +21,7 @@ Technically, yes — AppBoxes are AppImages under the hood. However, there are k
 
 Not entirely. An AppBox does not aim to follow the AppImage specification — rather, it uses the AppImage format as a delivery mechanism for applications, with functionality in Nitrux as the top priority; this reflects an important philosophical distinction.
 
-While we respect the format, we don't adopt the AppImage project's [best practices](https://docs.appimage.org/reference/best-practices.html) as strict requirements. Instead, we take a pragmatic approach: ensuring that AppBoxes work in Nitrux and treating AppImage as a self-contained format, not a universal compatibility guarantee.
+While we respect the format, we don't adopt the [AppImage project's best practices](https://docs.appimage.org/reference/best-practices.html) as strict requirements. Instead, we take a pragmatic approach: ensuring that AppBoxes work in Nitrux and treating AppImage as a self-contained format, not a universal compatibility guarantee.
 
 AppBoxes intentionally diverge from several of the upstream suggestions, including:
 
