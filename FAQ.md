@@ -83,7 +83,7 @@ Kind of — but that's exactly the point. AppBoxes take existing prebuilt packag
 
 By contrast, raw `.deb` packages assume a mutable root, lack standardized integration when unpacked manually, and do not include declarative rebuilds, none of which are part of their design.
 
-So yes — AppBoxes leverage `.deb` packages — but they reimagine what it means to use them in a system built around AppImage, not dpkg and APT.
+So yes — AppBoxes leverage `.deb` packages — but they reimagine what it means to use them in a system built around AppImage, not `dpkg` and APT.
 
 ## 11. Will NX AppHub CLI manage my existing AppImages?
 
