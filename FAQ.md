@@ -33,7 +33,7 @@ For evident reasons, we cannot know or guarantee the content of the root directo
 
 Yes, but it may break auto-detection. AppBoxes follow a standard naming format so the CLI can manage, update, and remove them correctly.
 
-You may want to do this if you intend to run the generated AppImage(s) in other Linux distributions; however, renaming an AppBox will not automatically make it work in other distributions, see [3. Do AppBoxes work on other distributions?](https://github.com/Nitrux/nx-apphub/wiki/FAQ#3-do-appboxes-work-on-other-distributions).
+You may want to do this if you're thinking of running the generated AppImage(s) in other Linux distributions; however, renaming an AppBox will not automatically make it work in other distributions, see [3. Do AppBoxes work on other distributions?](https://github.com/Nitrux/nx-apphub/wiki/FAQ#3-do-appboxes-work-on-other-distributions).
 
 ## 5. Where are AppBoxes stored?
 
