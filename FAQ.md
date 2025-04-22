@@ -17,7 +17,20 @@ Technically, yes — AppBoxes are AppImages under the hood. However, there are k
 * AppBoxes do not embed AppImageUpdate metadata — they don't support AppImageUpdate since we do not embed update URLs in the files. Instead, updates are handled explicitly by the CLI.
 * AppBoxes are guaranteed to work on Nitrux and are integrated with Nitrux's app lifecycle management — they're tracked and managed consistently via the `nx-apphub-cli` commands.
 
-## 3. Do AppBoxes work on other distributions?
+## 3. Do AppBoxes follow the official AppImage specification?
+
+Not entirely. An AppBox does not aim to follow the AppImage specification — rather, it uses the AppImage format as a delivery mechanism for applications, with functionality in Nitrux as the top priority; this reflects an important philosophical distinction.
+
+While we respect the format, we don't adopt the AppImage project's [best practices](https://docs.appimage.org/reference/best-practices.html) as strict requirements. Instead, we take a pragmatic approach: ensuring that AppBoxes work in Nitrux and treating AppImage as a self-contained format, not a universal compatibility guarantee.
+
+AppBoxes intentionally diverge from several of the upstream suggestions, including:
+
+- Not bundling runtimes for legacy systems — Nitrux already includes modern shared libraries.
+- Not targeting ancient baseline Linux distributions — we prioritize Nitrux.
+
+Our goal is reliability and integration in Nitrux, not adherence to cross-distro compatibility heuristics. We believe AppImage is a flexible format and use it in a way that best serves our Linux distribution — even if that diverges from upstream guidance.
+
+## 4. Do AppBoxes work on other Linux distributions?
 
 Technically, they should. However, the YAML files in the curated apps repository are guaranteed to generate an AppImage specifically functional in Nitrux, ergo, an AppBox.
 
@@ -27,15 +40,15 @@ However, nothing stops an AppImage built using NX AppHub CLI from working elsewh
 
 It's important to understand how the portability aspect of an AppImage works; whatever is not in the root directory of the target Linux distribution must be included in the AppImage. Since Nitrux already includes a lot of stuff, like libraries, the number of necessary files in the AppImage to work in Nitrux is less. 
 
-For evident reasons, we cannot know or guarantee the content of the root directory of other Linux distributions; thus, other Linux distributions are likely not to include the same files in their root; therefore, while a YAML file creates an AppImage that works in Nitrux, ergo, it's an AppBox, the same AppImage may not work in other distributions immediately.
+For evident reasons, we cannot know or guarantee the content of the root directory of other Linux distributions; thus, other Linux distributions are likely not to include the same files in their root; therefore, while a YAML file creates an AppImage that works in Nitrux, ergo, it's an AppBox, the same AppImage may not work in other Linux distributions immediately.
 
-## 4. Can I rename an AppBox?
+## 5. Can I rename an AppBox?
 
 Yes, but it may break auto-detection. AppBoxes follow a standard naming format so the CLI can manage, update, and remove them correctly.
 
-You may want to do this if you're thinking of running the generated AppImage(s) in other Linux distributions; however, renaming an AppBox will not automatically make it work in other distributions, see [3. Do AppBoxes work on other distributions?](https://github.com/Nitrux/nx-apphub/wiki/FAQ#3-do-appboxes-work-on-other-distributions).
+You may want to do this if you're thinking of running the generated AppImage(s) in other Linux distributions; however, renaming an AppBox will not automatically make it work in other Linux distributions, see [3. Do AppBoxes work on other Linux distributions?](https://github.com/Nitrux/nx-apphub/wiki/FAQ#3-do-appboxes-work-on-other-linux-distributions).
 
-## 5. Where are AppBoxes stored?
+## 6. Where are AppBoxes stored?
 
 We install AppBoxes to:
 
@@ -45,7 +58,7 @@ We install AppBoxes to:
 
 This location keeps them isolated from system packages and other AppImage tools.
 
-## 6. Why does NX AppHub CLI specifically target Nitrux?
+## 7. Why does NX AppHub CLI specifically target Nitrux?
 
 NX AppHub CLI is designed for and tightly integrated with the Nitrux ecosystem. It builds files using metadata tailored to the structure, environment, and tools available in Nitrux.
 
@@ -54,13 +67,13 @@ This includes:
 * Nitrux-specific filesystem layout (e.g., paths, immutable root, philosophy, etc.)
 * Assumptions about runtime compatibility, packaging tools, and sandboxing behavior.
 
-## 7. Can I use NX AppHub CLI on other Linux distributions?
+## 8. Can I use NX AppHub CLI on other Linux distributions?
 
 You can try—but it's not guaranteed to work elsewhere. Support and compatibility are only guaranteed on Nitrux, as indicated in [3. What isn't NX AppHub CLI?](https://github.com/Nitrux/nx-apphub/wiki/What-is-NX-AppHub-CLI--(and-what-it-isn't)#3-what-isnt-nx-apphub-cli). We don't aim for NX AppHub CLI to be a cross-distro utility.
 
 
-## 8. Does NX AppHub CLI only generate YAML files that create AppBoxes?
+## 9. Does NX AppHub CLI only generate YAML files that create AppBoxes?
 
-No. When using the command `generate`, a template YAML file is created. The user is responsible for replacing the placeholder values, including the necessary dependencies and environment variables, and creating workarounds if necessary.
+Technically, no. When using the command `generate`, a template YAML file is created. The user is responsible for replacing the placeholder values, including its dependencies and environment variables, and creating workarounds if necessary.
 
-Ultimately, the user, not NX AppHub CLI, decides whether a YAML file is tested enough to produce an AppImage that works in Nitrux specifically. Therefore, it can be added to the curated apps repository and, therefore, be an AppBox, or further test the AppImage in other Linux distributions to ensure its portability, as mentioned in [3. Do AppBoxes work on other distributions?](https://github.com/Nitrux/nx-apphub/wiki/FAQ#3-do-appboxes-work-on-other-distributions).
+Ultimately, the user, not NX AppHub CLI, decides whether a YAML file is tested enough to produce an AppImage that works in Nitrux specifically. Therefore, it can be added to the curated apps repository and, therefore, be an AppBox, or further test the AppImage in other Linux distributions to ensure its portability, as mentioned in [3. Do AppBoxes work on other distributions?](https://github.com/Nitrux/nx-apphub/wiki/FAQ#3-do-appboxes-work-on-other-linux-distributions).
