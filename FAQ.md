@@ -12,9 +12,9 @@ Any AppImage manually built, downloaded from elsewhere, or renamed isn't conside
 
 Technically, yes — AppBoxes are AppImages under the hood. However, there are key differences:
 
-* AppBoxes are built using NX AppHub CLI using curated YAML specs from a Git-based repository—they are not manually assembled.
+* AppBoxes are built using NX AppHub CLI using curated YAML specs from a Git-based repository—the user does not manually assemble them.
 * AppBoxes are built using prebuilt packages (e.g., Debian packages), not from source code. They are assembled by extracting and staging `.deb` files into an AppDir.
-* AppBoxes do not embed AppImageUpdate metadata — they don't support AppImageUpdate since we do not embed update URLs in the files. Instead, updates are handled explicitly by the CLI.
+* AppBoxes do not embed AppImageUpdate metadata — they don't support AppImageUpdate since we do not embed update URLs in the files. Instead, updates are handled explicitly by the CLI because we believe users benefit more from predictable updates through the CLI than from per-file embedded metadata. 
 * AppBoxes are guaranteed to work on Nitrux and are integrated with Nitrux's app lifecycle management — they're tracked and managed consistently via the `nx-apphub-cli` commands.
 
 ## 3. Do AppBoxes follow the official AppImage specification?
@@ -71,9 +71,26 @@ This includes:
 
 You can try—but it's not guaranteed to work elsewhere. Support and compatibility are only guaranteed on Nitrux, as indicated in [3. What isn't NX AppHub CLI?](https://github.com/Nitrux/nx-apphub/wiki/What-is-NX-AppHub-CLI--(and-what-it-isn't)#3-what-isnt-nx-apphub-cli). We don't aim for NX AppHub CLI to be a cross-distro utility.
 
-
 ## 9. Does NX AppHub CLI only generate YAML files that create AppBoxes?
 
 Technically, no. When using the command `generate`, a template YAML file is created. The user is responsible for replacing the placeholder values, including its dependencies and environment variables, and creating workarounds if necessary.
 
 Ultimately, the user, not NX AppHub CLI, decides whether a YAML file is tested enough to produce an AppImage that works in Nitrux specifically. Therefore, it can be added to the curated apps repository and, therefore, be an AppBox, or further test the AppImage in other Linux distributions to ensure its portability, as mentioned in [4. Do AppBoxes work on other Linux distributions?](https://github.com/Nitrux/nx-apphub/wiki/FAQ#4-do-appboxes-work-on-other-linux-distributions).
+
+## 10. Aren't AppBoxes just Debian packages repackaged as AppImages?
+
+Kind of — but that's exactly the point. AppBoxes take existing prebuilt packages (like `.deb` files) and stage them into portable, self-contained application bundles that align with Nitrux's design principles: immutability, minimalism, and user-level isolation.
+
+By contrast, raw `.deb` packages assume a mutable root, lack standardized integration when unpacked manually, and do not include declarative rebuilds, none of which are part of their design.
+
+So yes — AppBoxes leverage `.deb` packages — but they reimagine what it means to use them in a system built around AppImage, not dpkg and APT.
+
+## 11. Will NX AppHub CLI manage my existing AppImages?
+
+No. NX AppHub CLI only manages AppBoxes.
+
+The CLI does not track, update, or integrate Existing AppImages downloaded from websites or built manually. Although they may still run on Nitrux, they fall outside the scope of what the NX AppHub CLI is designed to manage.
+
+If you'd like NX AppHub CLI to manage an AppImage, you must create a YAML file that builds it as an AppBox for Nitrux and contribute it to the curated apps repository.
+
+Renaming an AppImage to make it look like an AppBox will not make it manageable by NX AppHub CLI.
