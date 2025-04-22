@@ -91,6 +91,6 @@ No. NX AppHub CLI only manages AppBoxes.
 
 The CLI does not track, update, or integrate existing AppImages downloaded from websites or built manually. Although they may still run on Nitrux, they fall outside the scope of what we design NX AppHub CLI to manage.
 
-If you'd like NX AppHub CLI to manage an AppImage, you must create a YAML file that builds it as an AppBox for Nitrux and contribute it to the curated apps repository.
+If you'd like NX AppHub CLI to manage an AppImage, you must create a YAML file that builds it as an AppBox for Nitrux and contribute it to the curated apps repository. To contribute a functional YAML to the curated apps repository see [NX AppHub Apps → Contributing](https://github.com/Nitrux/nx-apphub-apps?tab=readme-ov-file#contributing).
 
 Renaming an AppImage to make it look like an AppBox will not make it manageable by NX AppHub CLI.
