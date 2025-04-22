@@ -89,7 +89,7 @@ So yes — AppBoxes leverage `.deb` packages — but they reimagine what it mean
 
 No. NX AppHub CLI only manages AppBoxes.
 
-The CLI does not track, update, or integrate Existing AppImages downloaded from websites or built manually. Although they may still run on Nitrux, they fall outside the scope of what the NX AppHub CLI is designed to manage.
+The CLI does not track, update, or integrate existing AppImages downloaded from websites or built manually. Although they may still run on Nitrux, they fall outside the scope of what we design NX AppHub CLI to manage.
 
 If you'd like NX AppHub CLI to manage an AppImage, you must create a YAML file that builds it as an AppBox for Nitrux and contribute it to the curated apps repository.
 
