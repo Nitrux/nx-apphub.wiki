@@ -45,3 +45,5 @@
         * [7. Why does NX AppHub CLI specifically target Nitrux?](https://github.com/Nitrux/nx-apphub/wiki/FAQ#7-why-does-nx-apphub-cli-specifically-target-nitrux)
         * [8. Can I use NX AppHub CLI on other Linux distributions?](https://github.com/Nitrux/nx-apphub/wiki/FAQ#8-can-i-use-nx-apphub-cli-on-other-linux-distributions)
         * [9. Does NX AppHub CLI only generate YAML files that create AppBoxes?](https://github.com/Nitrux/nx-apphub/wiki/FAQ#9-does-nx-apphub-cli-only-generate-yaml-files-that-create-appboxes)
+        * [10. Aren't AppBoxes just Debian packages repackaged as AppImages?](https://github.com/Nitrux/nx-apphub/wiki/FAQ#10-arent-appboxes-just-debian-packages-repackaged-as-appimages)
+        * [11. Will NX AppHub CLI manage my existing AppImages?](https://github.com/Nitrux/nx-apphub/wiki/FAQ#11-will-nx-apphub-cli-manage-my-existing-appimages)
