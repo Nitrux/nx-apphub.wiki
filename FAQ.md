@@ -94,3 +94,11 @@ The CLI does not track, update, or integrate existing AppImages downloaded from 
 If you'd like NX AppHub CLI to manage an AppImage, you must create a YAML file that builds it as an AppBox for Nitrux and contribute it to the curated apps repository. To contribute a functional YAML to the curated apps repository see [NX AppHub Apps → Contributing](https://github.com/Nitrux/nx-apphub-apps?tab=readme-ov-file#contributing).
 
 Renaming an AppImage to make it look like an AppBox will not make it manageable by NX AppHub CLI.
+
+## 12. Will my existing AppImages conflict with AppBoxes?
+
+No, existing AppImages will continue to work on Nitrux, and you can run them manually. NX AppHub CLI and its integration daemon, NX AppHub Daemon, do not interfere with external AppImages.
+
+You can still use external AppImages in Nitrux, but they won't be managed or integrated by default. We will remove the standard (although optional) AppImage integration daemon, appimaged, just like we've already removed Zap and the NX Software Center from Nitrux.
+
+We're not deprecating external AppImages — we're adopting AppBoxes as a structured, Nitrux-first way to use them.
