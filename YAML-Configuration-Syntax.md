@@ -38,10 +38,10 @@ The `buildinfo` section defines metadata and configuration for building the AppI
 |-------------|---------|------------------------------------------------------------------|
 | `name`        | string  | Name of the application                                          |
 | `version`     | string  | Version of the package (latest for newest)                       |
-| `binarypath`  | string  | Path to the app binary inside the .deb package                   |
-| `desktoppath` | string  | Path to the .desktop file inside the .deb package                |
+| `binarypath`  | string  | Path to the app binary inside the Debian package                   |
+| `desktoppath` | string  | Path to the .desktop file inside the Debian package                |
 | `distrorepo`  | list or object | Either a flat list of repositories or an object with `base` and optional `ppas` fields |
-| `deps`        | list    | List of .deb dependencies (as strings or objects with name and repo)                |
+| `deps`        | list    | List of Debian dependencies (as strings or objects with name and repo)                |
 
 ### 1.1.2 Repository Information
 
@@ -157,6 +157,107 @@ apprunconf:
     ENV_VAR: "VALUE"
   prebuild_commands:
     - echo "hello world"
+```
+
+### 1.1.4 Sandbox Configuration
+
+The `sandbox` section in the application specification YAML defines how the system isolates an AppBox at runtime. This section supports multiple sandboxing methods, including `bwrap` (Bubblewrap), `firejail` (Firejail), or `none` (no sandboxing). 
+
+
+| Key              | Type            | Description                                                                 |
+|------------------|-----------------|-----------------------------------------------------------------------------|
+| `type`           | string          | Required. Must be `none`, `bwrap`, or `firejail` |
+
+
+When generating a YAML template, as noted in [1.2 Generating a template YAML to build an AppImage](https://github.com/Nitrux/nx-apphub/wiki/YAML-Configuration-Syntax#12-generating-a-template-yaml-to-build-an-appimage), the default value for this section is `none`.
+
+```
+sandbox:
+  type: none
+```
+
+#### 1.1.4.1 Bubblewrap
+
+When using `bwrap`, you can declaratively enable fine-grained namespace isolation, filesystem restrictions, capability drops, environment control, and bind mounts. 
+
+These are expressed as boolean flags or structured lists, allowing precise configuration of the sandbox environment. 
+
+| Key              | Type            | Description                                                                 |
+|------------------|-----------------|-----------------------------------------------------------------------------|
+| `ro-root`        | boolean         | Mount `/` as read-only.                                                    |
+| `dev`            | boolean         | Mount a new `/dev`.                                                        |
+| `proc`           | boolean         | Mount a new `/proc`.                                                       |
+| `tmpfs`          | boolean         | Mount a tmpfs to `/tmp`.                                                   |
+| `mqueue`         | boolean         | Mount a new `/dev/mqueue`.                                                 |
+| `ro-home`        | boolean         | Mount `$HOME` as read-only.                                                |
+| `no-net`         | boolean         | Unshare the network namespace (no internet access).                        |
+| `no-ipc`         | boolean         | Unshare the IPC namespace.                                                 |
+| `no-pid`         | boolean         | Unshare the PID namespace.                                                 |
+| `unshare-user`   | boolean         | Unshare the user namespace.                                                |
+| `unshare-uts`    | boolean         | Unshare the UTS namespace (hostname/domain).                               |
+| `unshare-cgroup` | boolean         | Unshare the cgroup namespace.                                              |
+| `new-session`    | boolean         | Start in a new login session.                                              |
+| `cap-drop-all`   | boolean         | Drop all Linux capabilities.                                               |
+| `die-with-parent`| boolean         | Terminate the app if its parent dies.                                      |
+| `clearenv`       | boolean         | Clear all environment variables before applying `env`.                     |
+| `hostname`       | string          | Set hostname inside the sandbox.                                           |
+| `chdir`          | string          | Change to this directory before launching the binary.                      |
+| `file-label`     | string          | SELinux file label (advanced).                                             |
+| `exec-label`     | string          | SELinux execution label (advanced).                                        |
+| `seccomp`        | integer         | FD for loading a seccomp profile (advanced, uncommon).                     |
+| `env`            | list of strings | Environment variables in `KEY=VALUE` format.                               |
+| `unset-env`      | list of strings | List of environment variables to unset.                                    |
+| `cap-drop`       | list of strings | Drop specific Linux capabilities (e.g., `CAP_SYS_ADMIN`).                  |
+| `bind`           | list of strings | Bind-mount (e.g., `/src:/dst`).                                            |
+| `ro-bind`        | list of strings | Read-only bind-mount (e.g., `/src:/dst`).                                  |
+| `bind-try`       | list of strings | Optional bind-mount (ignored if path missing).                             |
+| `ro-bind-try`    | list of strings | Optional read-only bind-mount.                                             |
+| `remount-ro`     | list of strings | Remount existing mounts as read-only (e.g., `/etc`, `/usr`). |
+
+#### 1.1.4.1.1 Example #1 - Sandbox configuration using Bubblewrap
+
+```
+sandbox:
+  type: bwrap
+  ro-root: true
+  ro-home: true
+  no-net: true
+  tmpfs: true
+  new-session: true
+  hostname: sandbox
+  chdir: /app
+  env:
+    - DISPLAY=:0
+    - QT_QPA_PLATFORM=xcb
+  unset-env:
+    - WAYLAND_DISPLAY
+  bind:
+    - /etc/resolv.conf:/etc/resolv.conf
+  ro-bind:
+    - /usr/share/fonts:/usr/share/fonts
+```
+
+#### 1.1.4.2 Firejail
+
+When set to `firejail`, the application is launched using Firejail with a default sandboxing profile. 
+
+To enhance security, you can optionally specify an AppArmor profile using the `aa_profile` key. This profile must match the executable name inside the AppImage or be set to `none` to turn off AppArmor integration. 
+
+If `aa_profile` is omitted, it defaults to `none`.
+
+| Key          | Type   | Description                                                                                   |
+|--------------|--------|-----------------------------------------------------------------------------------------------|
+| `name` | string | **Required for Firejail**: Assign a name to the per app Firejail profile. |
+| `aa_profile` | string |**Optional for Firejail**: AppArmor profile to use with Firejail. Set to `none` for no AppArmor integration with Firejail, or use the name of a valid AppArmor profile matching the internal executable. |
+
+
+#### 1.1.4.2.1 Example #2 - Sandbox configuration using Firejail
+
+```
+sandbox:
+  type: firejail
+  name: inkscape
+  aa_profile: inkscape
 ```
 
 ### 1.2 Generating a template YAML to build an AppImage
