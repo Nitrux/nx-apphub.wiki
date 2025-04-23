@@ -63,7 +63,7 @@ For example, to clarify how this differs from other general-purpose tools such a
 
 ***
 
-NX AppHub CLI is part of a broader, modular system **vertically integrated with the Nitrux workflow**. Its role is specific: to build, install, and manage AppBoxes—self-contained applications tailored for Nitrux—from curated YAML definitions fetched from a central Git repository.
+NX AppHub CLI is part of a broader, modular system **vertically integrated with the Nitrux workflow**. Its role is specific: to build and manage AppBoxes—self-contained applications tailored for Nitrux—from curated YAML definitions fetched from a central Git repository.
 
 By contrast, utilities such as AM/AppMan are general-purpose tools that aggregate and manage various third-party AppImages and portable programs (e.g., tarballs, static or bundled binaries) from upstream sources, focusing on broad compatibility and decentralized contribution.
 
