@@ -234,8 +234,7 @@ sandbox:
   hostname: sandbox
   chdir: /app
   env:
-    - DISPLAY=:0
-    - QT_QPA_PLATFORM=xcb
+    - QT_QPA_PLATFORM: "xcb"
   unset-env:
     - WAYLAND_DISPLAY
   bind:
