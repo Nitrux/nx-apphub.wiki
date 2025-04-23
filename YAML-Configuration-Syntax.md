@@ -189,7 +189,7 @@ When using `bwrap`, you can declaratively enable fine-grained namespace isolatio
 
 These are expressed as boolean flags or structured lists, allowing precise configuration of the sandbox environment.
 
-> _⚠️ Important: Mounting host directories like /usr, /lib, or /lib64 inside the sandbox may override the AppBox's bundled libraries, leading to conflicts._
+> _⚠️ Important: Mounting host directories like /usr or /lib64 inside the sandbox may override the AppBox's bundled libraries, leading to conflicts._
 >
 > Only mount these paths if:
 >
