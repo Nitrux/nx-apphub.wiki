@@ -124,7 +124,7 @@ You may use another AppImage tool to manage existing upstream AppImages, but NX 
 
 ## 14. Do AppBoxes support sandboxing?
 
-Yes. When creating a YAML for an AppBox, the user can sandbox the application by default — not at runtime, but at build time, using the configuration specified in the YAML definition; this is a key distinction from traditional AppImages:
+Yes. When creating a YAML for an AppBox, the user can sandbox the application by default—not at runtime, but at build time, using the configuration specified in the YAML definition; this is a key distinction from traditional AppImages:
 
 - Other AppImages typically rely on tools like `appimaged` to sandbox them during integration. These tools create a `.desktop` launcher that runs the AppImage using Firejail with a generic AppImage profile.
 
