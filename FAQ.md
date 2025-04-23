@@ -16,6 +16,7 @@ Technically, yes—AppBoxes are AppImages under the hood. However, there are key
 * AppBoxes are built using prebuilt packages (e.g., Debian packages), not from source code. They are assembled by extracting and staging `.deb` files into an AppDir.
 * AppBoxes do not embed AppImageUpdate metadata—they don't support AppImageUpdate since we do not embed update URLs in the files. Instead, updates are handled explicitly by the CLI because we believe users benefit more from predictable updates through the CLI than from per-file embedded metadata. 
 * AppBoxes are guaranteed to work on Nitrux and are integrated with Nitrux's app lifecycle management—they're tracked and managed consistently via the `nx-apphub-cli` commands.
+* AppBoxes are sandboxed by default—built to use either Firejail, Firejail+AppAmor, or Bubblewrap.
 
 ## 3. Do AppBoxes follow the official AppImage specification?
 
@@ -120,3 +121,26 @@ No. `nx-apphub-cli` does not fetch AppImages from external sources. It doesn't d
 The CLI uses YAML definitions to stage `.deb` packages into an AppDir. The result is a structured, predictable AppImage bundle tailored for Nitrux, not a wrapper around third-party binaries.
 
 You may use another AppImage tool to manage existing upstream AppImages, but NX AppHub CLI is not designed to work like that.
+
+## 14. Do AppBoxes support sandboxing?
+
+Yes. When creating a YAML for an AppBox, the user can sandbox the application by default — not at runtime, but at build time, using the configuration specified in the YAML definition; this is a key distinction from traditional AppImages:
+
+- Other AppImages typically rely on tools like `appimaged` to sandbox them during integration. These tools create a `.desktop` launcher that runs the AppImage using Firejail with a generic AppImage profile.
+
+- AppBoxes, by contrast, declare a sandbox policy (e.g., Firejail or Bubblewrap) during the build process. The resulting AppBox runs with that sandbox when launched, meaning the binary inside the AppBox is executed with the sandbox, not the AppImage.
+
+The previous means sandboxing is declarative—but with one major difference:
+
+*AppBoxes do not rely on a centralized runtime or background daemon to enforce sandboxing.*
+
+Whether an AppBox uses sandboxing depends on the target system's capabilities:
+
+- On **Nitrux**, AppBoxes run sandboxed by default using either:
+  - `Firejail` (with or without additional AppArmor profiles)
+  - `Bubblewrap` (with declarative binds and permissions)
+- On **other distributions**, sandboxing still works **if** those tools are available in the system path.
+
+To enable sandboxing, define a `sandbox:` section in the YAML file; see [Sandboxing YAML reference](https://github.com/Nitrux/nx-apphub/wiki/YAML-Structure#sandbox) for more details.
+
+> While defining `sandbox.type` in the YAML file is optional for personal use, **submissions to the curated apps repository must include sandbox support.**

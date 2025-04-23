@@ -189,37 +189,37 @@ When using `bwrap`, you can declaratively enable fine-grained namespace isolatio
 
 These are expressed as boolean flags or structured lists, allowing precise configuration of the sandbox environment. 
 
-| Key              | Type            | Description                                                                 |
-|------------------|-----------------|-----------------------------------------------------------------------------|
-| `ro-root`        | boolean         | Mount `/` as read-only.                                                    |
-| `dev`            | boolean         | Mount a new `/dev`.                                                        |
-| `proc`           | boolean         | Mount a new `/proc`.                                                       |
-| `tmpfs`          | boolean         | Mount a tmpfs to `/tmp`.                                                   |
-| `mqueue`         | boolean         | Mount a new `/dev/mqueue`.                                                 |
-| `ro-home`        | boolean         | Mount `$HOME` as read-only.                                                |
-| `no-net`         | boolean         | Unshare the network namespace (no internet access).                        |
-| `no-ipc`         | boolean         | Unshare the IPC namespace.                                                 |
-| `no-pid`         | boolean         | Unshare the PID namespace.                                                 |
-| `unshare-user`   | boolean         | Unshare the user namespace.                                                |
-| `unshare-uts`    | boolean         | Unshare the UTS namespace (hostname/domain).                               |
-| `unshare-cgroup` | boolean         | Unshare the cgroup namespace.                                              |
-| `new-session`    | boolean         | Start in a new login session.                                              |
-| `cap-drop-all`   | boolean         | Drop all Linux capabilities.                                               |
-| `die-with-parent`| boolean         | Terminate the app if its parent dies.                                      |
-| `clearenv`       | boolean         | Clear all environment variables before applying `env`.                     |
-| `hostname`       | string          | Set hostname inside the sandbox.                                           |
-| `chdir`          | string          | Change to this directory before launching the binary.                      |
-| `file-label`     | string          | SELinux file label (advanced).                                             |
-| `exec-label`     | string          | SELinux execution label (advanced).                                        |
-| `seccomp`        | integer         | FD for loading a seccomp profile (advanced, uncommon).                     |
-| `env`            | list of strings | Environment variables in `KEY=VALUE` format.                               |
-| `unset-env`      | list of strings | List of environment variables to unset.                                    |
-| `cap-drop`       | list of strings | Drop specific Linux capabilities (e.g., `CAP_SYS_ADMIN`).                  |
-| `bind`           | list of strings | Bind-mount (e.g., `/src:/dst`).                                            |
-| `ro-bind`        | list of strings | Read-only bind-mount (e.g., `/src:/dst`).                                  |
-| `bind-try`       | list of strings | Optional bind-mount (ignored if path missing).                             |
-| `ro-bind-try`    | list of strings | Optional read-only bind-mount.                                             |
-| `remount-ro`     | list of strings | Remount existing mounts as read-only (e.g., `/etc`, `/usr`). |
+| Key               | Type                  | Description                                                                |
+|-------------------|-----------------------|----------------------------------------------------------------------------|
+| `ro-root`         | boolean               | Mount `/` as read-only.                                                    |
+| `dev`             | boolean               | Mount a new `/dev`.                                                        |
+| `proc`            | boolean               | Mount a new `/proc`.                                                       |
+| `tmpfs`           | boolean               | Mount a tmpfs to `/tmp`.                                                   |
+| `mqueue`          | boolean               | Mount a new `/dev/mqueue`.                                                 |
+| `ro-home`         | boolean               | Mount `$HOME` as read-only.                                                |
+| `no-net`          | boolean               | Unshare the network namespace (no internet access).                        |
+| `no-ipc`          | boolean               | Unshare the IPC namespace.                                                 |
+| `no-pid`          | boolean               | Unshare the PID namespace.                                                 |
+| `unshare-user`    | boolean               | Unshare the user namespace.                                                |
+| `unshare-uts`     | boolean               | Unshare the UTS namespace (hostname/domain).                               |
+| `unshare-cgroup`  | boolean               | Unshare the cgroup namespace.                                              |
+| `new-session`     | boolean               | Start in a new login session.                                              |
+| `cap-drop-all`    | boolean               | Drop all Linux capabilities.                                               |
+| `die-with-parent` | boolean               | Terminate the app if its parent dies.                                      |
+| `clearenv`        | boolean               | Clear all environment variables before applying `bwrap_env`.              |
+| `hostname`        | string                | Set hostname inside the sandbox.                                           |
+| `chdir`           | string                | Change to this directory before launching the binary.                      |
+| `file-label`      | string                | SELinux file label (advanced).                                             |
+| `exec-label`      | string                | SELinux execution label (advanced).                                        |
+| `seccomp`         | integer               | FD for loading a seccomp profile (advanced, uncommon).                     |
+| `bwrap_env`       | list of key-value dicts | Environment variables, e.g., `- HOME: "$HOME"`.                            |
+| `bwrap_unset-env` | list of strings       | List of environment variables to unset.                                    |
+| `cap-drop`        | list of strings       | Drop specific Linux capabilities (e.g., `CAP_SYS_ADMIN`).                  |
+| `bind`            | list of strings       | Bind-mount (e.g., `/src:/dst`).                                            |
+| `ro-bind`         | list of strings       | Read-only bind-mount (e.g., `/src:/dst`).                                  |
+| `bind-try`        | list of strings       | Optional bind-mount (ignored if path missing).                             |
+| `ro-bind-try`     | list of strings       | Optional read-only bind-mount.                                             |
+| `remount-ro`      | list of strings       | Remount existing mounts as read-only (e.g., `/etc`, `/usr`).               |
 
 #### 1.1.4.1.1 Example #1 - Sandbox configuration using Bubblewrap
 
