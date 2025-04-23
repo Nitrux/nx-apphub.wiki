@@ -25,8 +25,7 @@ While we respect the format, we don't adopt the [AppImage project's best practic
 
 AppBoxes intentionally diverge from several of the upstream suggestions, including:
 
-- Not bundling runtimes for legacy systems — Nitrux already includes modern shared libraries.
-- Not targeting ancient baseline Linux distributions — we prioritize Nitrux.
+- Not targeting ancient baseline Linux distributions — we prioritize Nitrux, which already includes modern shared libraries.
 
 Our goal is reliability and integration in Nitrux, not adherence to cross-distro compatibility heuristics. We believe AppImage is a flexible format and use it in a way that best serves our Linux distribution — even if that diverges from upstream guidance.
 
