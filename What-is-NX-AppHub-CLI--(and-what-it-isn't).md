@@ -46,7 +46,7 @@ For example, to clarify how this differs from other general-purpose tools such a
 | Feature | **NX AppHub CLI** | **AM / AppMan** |
 |--------|-------------------|-----------------|
 | **Primary Goal** | Build and manage AppBoxes (Nitrux-first AppImages) | Manage existing AppImages and extracted binaries and portable programs (e.g., tarballs, static or bundled binaries) |
-| **Source of Applications** | Curated YAML files defining `.deb`-based builds | Centralized shell script database for downloading prebuilt binaries |
+| **Source of Applications** | Curated YAML files defining `.deb`-based builds fetched from central Git-based repository | Centralized shell script database for downloading prebuilt binaries |
 | **AppImage Origin** | Built locally from prebuilt `.deb` packages | Downloaded directly from upstream or external repositories |
 | **Format Philosophy** | Uses AppImage as a delivery mechanism for Nitrux integration | Treats AppImage as a general-purpose package format |
 | **Package Manager Analogy** | More like Homebrew for Nitrux using AppImages | More like APT for AppImages |
