@@ -55,3 +55,4 @@
         * [11. Will NX AppHub CLI manage my existing AppImages?](https://github.com/Nitrux/nx-apphub/wiki/FAQ#11-will-nx-apphub-cli-manage-my-existing-appimages)
         * [12. Will my existing AppImages conflict with AppBoxes?](https://github.com/Nitrux/nx-apphub/wiki/FAQ#12-will-my-existing-appimages-conflict-with-appboxes)
         * [13. Can NX AppHub CLI download existing AppImages from other sources, such as upstream?](https://github.com/Nitrux/nx-apphub/wiki/FAQ#13-can-nx-apphub-cli-download-existing-appimages-from-other-sources-such-as-upstream)
+        * [14. Do AppBoxes support sandboxing?](https://github.com/Nitrux/nx-apphub/wiki/FAQ#14-do-appboxes-support-sandboxing)
