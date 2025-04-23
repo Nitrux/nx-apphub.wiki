@@ -56,7 +56,7 @@ For example, to clarify how this differs from other general-purpose tools such a
 | **Integration Scope** | AppBoxes only, via `nx-apphubd` daemon | Any AppImage or script-managed binary, with `.desktop` and icons |
 | **Update Handling** | No AppImageUpdate metadata; CLI handles updates | Uses `zsync`, version files, or script-defined updaters |
 | **File Structure Consistency** | Consistent AppDir layout from `.deb` staging | Varies based on upstream sources or script behavior |
-| **Database Structure** | Git-based YAML definitions | AUR-like shell scripts in a large app list |
+| **Database Structure** | Git-based YAML definitions | AUR inspired shell scripts in a large app list |
 | **User Customization** | Users can define new YAMLs for Nitrux | Users can define new install scripts or extend the DB |
 | **Design Philosophy** | Focused integration, minimal surface, no feature creep | Broad-scope utility for managing all types of extracted binaries and portable programs (e.g., tarballs, static or bundled binaries) |
 | **Portability Emphasis** | Nitrux-first, portability optional | Upstream-first, portability central |
