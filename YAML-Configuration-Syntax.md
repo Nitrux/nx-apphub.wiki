@@ -187,7 +187,9 @@ sandbox:
 
 When using `bwrap`, you can declaratively enable fine-grained namespace isolation, filesystem restrictions, capability drops, environment control, and bind mounts. 
 
-These are expressed as boolean flags or structured lists, allowing precise configuration of the sandbox environment. 
+These are expressed as boolean flags or structured lists, allowing precise configuration of the sandbox environment.
+
+> _⚠️ Important: DO NOT mount the hosts' `/usr`, `/usr/lib`, or `/usr/lib/x86_64-linux-gnu` directories inside the sandbox unless you're sure you want to override the internal AppDir versions_.
 
 | Key               | Type                  | Description                                                                |
 |-------------------|-----------------------|----------------------------------------------------------------------------|
@@ -206,13 +208,13 @@ These are expressed as boolean flags or structured lists, allowing precise confi
 | `new-session`     | boolean               | Start in a new login session.                                              |
 | `cap-drop-all`    | boolean               | Drop all Linux capabilities.                                               |
 | `die-with-parent` | boolean               | Terminate the app if its parent dies.                                      |
-| `clearenv`        | boolean               | Clear all environment variables before applying `bwrap_env`.              |
+| `clearenv`        | boolean               | Clear all environment variables before applying `bwrap_env`.               |
 | `hostname`        | string                | Set hostname inside the sandbox.                                           |
 | `chdir`           | string                | Change to this directory before launching the binary.                      |
 | `file-label`      | string                | SELinux file label (advanced).                                             |
 | `exec-label`      | string                | SELinux execution label (advanced).                                        |
 | `seccomp`         | integer               | FD for loading a seccomp profile (advanced, uncommon).                     |
-| `bwrap_env`       | list of key-value dicts | Environment variables, e.g., `- HOME: "$HOME"`.                            |
+| `bwrap_env`       | list of key-value dicts | Environment variables, e.g., `- HOME: "$HOME"`.                          |
 | `bwrap_unset-env` | list of strings       | List of environment variables to unset.                                    |
 | `cap-drop`        | list of strings       | Drop specific Linux capabilities (e.g., `CAP_SYS_ADMIN`).                  |
 | `bind`            | list of strings       | Bind-mount (e.g., `/src:/dst`).                                            |
