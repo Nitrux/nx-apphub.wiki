@@ -50,6 +50,15 @@ Yes, but it may break auto-detection. AppBoxes follow a standard naming format s
 
 You may want to do this if you're thinking of running the generated AppImage(s) in other Linux distributions; however, renaming an AppBox will not automatically make it work in other Linux distributions, see [4. Do AppBoxes work on other Linux distributions?](https://github.com/Nitrux/nx-apphub/wiki/FAQ#4-do-appboxes-work-on-other-linux-distributions).
 
+---
+
+Renaming an unrelated AppImage to match the AppBox naming format (e.g., `xemu.AppImage` → `xemu.AppBox`) and placing it in the AppBox directory may cause it to appear as an installed AppBox. However, this is not a supported workflow:
+
+* The CLI will be unable to update the file (there's no associated YAML).
+* The daemon may integrate it, but it bypasses the intended curation and reproducibility model.
+
+**This behavior is not guaranteed to remain supported. We discourage it**.
+
 ## 6. Where are AppBoxes stored?
 
 We install AppBoxes to:
