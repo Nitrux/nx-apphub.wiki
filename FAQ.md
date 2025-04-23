@@ -104,3 +104,11 @@ No. Existing AppImages will continue to work on Nitrux, and you can run them man
 You can still use external AppImages in Nitrux, but they won't be managed or integrated by default. We will remove the standard (although optional) AppImage integration daemon, appimaged, just like we've already removed Zap and the NX Software Center from Nitrux.
 
 We're not deprecating external AppImages — we're adopting AppBoxes as a structured, Nitrux-first way to use them.
+
+## 13. Can NX AppHub CLI download existing AppImages from other sources, such as upstream?
+
+No. `nx-apphub-cli` does not fetch AppImages from external sources. It doesn't download binaries — it builds them.
+
+The CLI uses YAML definitions to stage `.deb` packages into an AppDir. The result is a structured, predictable AppImage bundle tailored for Nitrux, not a wrapper around third-party binaries.
+
+You may use another AppImage tool to manage existing upstream AppImages, but NX AppHub CLI is not designed to work like that.
