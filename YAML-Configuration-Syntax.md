@@ -18,12 +18,19 @@ YAML structure (high-level)
 │   │   ├── base
 │   │   └── ppas
 │   └── deps
-└── apprunconf
-    ├── exec
-    ├── setpath
-    ├── setlibpath
-    ├── envvars
-    └── prebuild_commands
+├── apprunconf
+│   ├── exec
+│   ├── setpath
+│   ├── setlibpath
+│   ├── envvars
+│   └── prebuild_commands
+└── sandbox
+    ├── type           # "firejail" or "bubblewrap"
+    ├── name           # Profile name
+    ├── aa_profile     # Only if type is "firejail"
+    ├── binds          # Only if type is "bubblewrap"
+    ├── ro_binds       # Optional (bubblewrap)
+    └── ...
 ```
 
 ## 1.1 Core Package Information
