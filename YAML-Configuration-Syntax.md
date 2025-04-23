@@ -25,11 +25,11 @@ YAML structure (high-level)
 │   ├── envvars
 │   └── prebuild_commands
 └── sandbox
-    ├── type           # "firejail" or "bubblewrap"
-    ├── name           # Profile name
-    ├── aa_profile     # Only if type is "firejail"
+    ├── type           # "firejail", "bubblewrap" or "none"
+    ├── name           # Only if type is "firejail"
+    ├── aa_profile     # Optional (firejail)
     ├── binds          # Only if type is "bubblewrap"
-    ├── ro_binds       # Optional (bubblewrap)
+    ├── ro_binds       # Only if type is "bubblewrap"
     └── ...
 ```
 
