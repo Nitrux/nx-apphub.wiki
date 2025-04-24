@@ -21,7 +21,7 @@ NX AppHub CLI isn't a traditional package manager or an AppImage runtime—it's 
 
 - **A lightweight application manager** for Nitrux that builds, installs, updates, downgrades and removes AppImages using a Git-based system that fetches application definitions from a curated repository, ensuring consistency and quality.
   * These definitions are YAML files, one per app, stored in `~/.local/share/nx-apphub-cli/apps/`.
-  * No actual `.deb` or `.AppImage` files are stored in Git—it builds them locally.
+  * No actual `.deb` or `.AppImage` files are stored in Git. NX AppHub CLI builds the AppImages locally.
 - **A fully automated AppImage builder** that takes care of the entire process—from fetching Debian packages via metadata defined in YAML files to assembling complete AppImages locally, without requiring manual intervention.
 - **A simple, flexible tool that prioritizes ease of use over complexity**. It supports manual builds from user-provided YAML definitions, includes built-in backup handling for safe rollbacks, and maintains application integrity without complicated configuration.
 

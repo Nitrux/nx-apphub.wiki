@@ -90,11 +90,18 @@ Ultimately, the user, not NX AppHub CLI, decides whether a YAML file is tested e
 
 ## 10. Aren't AppBoxes just Debian packages repackaged as AppImages?
 
-Kind of—but that's exactly the point. AppBoxes take existing prebuilt packages (like `.deb` files) and stage them into portable, self-contained application bundles that align with Nitrux's design principles: immutability, minimalism, and user-level isolation.
+Kind of—but that's exactly the point. AppBoxes take existing prebuilt packages (like `.deb` files) and stage them into portable, self-contained application bundles that align with Nitrux's design principles: immutability, minimalism, and user-level application management.
 
-By contrast, raw `.deb` packages assume a mutable root, lack standardized integration when unpacked manually, and do not include declarative rebuilds, none of which are part of their design.
+Debian packages are for systems with a mutable root, tight integration with `dpkg` and APT, and system-wide installations.
 
-So yes—AppBoxes leverage `.deb` packages—but they reimagine what it means to use them in a system built around AppImage, not `dpkg` and APT.
+AppBoxes, on the other hand, assume none of that. Instead, they:
+
+- Run without root, installable per user.
+- Integrate cleanly into the desktop without modifying the base system.
+- Support declarative rebuilds from YAML.
+- Enable sandboxing via Firejail or Bubblewrap.
+
+So, while AppBoxes leverage `.deb` packages, they recontextualize them for a modern, immutable, user-centric environment, and they reimagine what it means to use them in a system built around AppImage, not `dpkg` and APT.
 
 ## 11. Will NX AppHub CLI manage my existing AppImages?
 
@@ -154,28 +161,26 @@ It treats AppImages as a format for distributing declaratively built application
 
 For example, to clarify how this differs from other general-purpose tools such as the independent community-developed ["AM" Application Manager by ivan-hc](https://github.com/ivan-hc/AM), here's a side-by-side comparison:
 
-| Feature | **NX AppHub CLI** | **AM / AppMan** |
-|--------|-------------------|-----------------|
-| **Primary Goal** | Build and manage AppBoxes (Nitrux-first AppImages) | Manage existing AppImages and extracted binaries and portable programs (e.g., tarballs, static or bundled binaries) |
-| **Source of Applications** | Curated YAML files defining `.deb`-based builds fetched from [NX AppHub Apps](https://github.com/Nitrux/nx-apphub-apps) | Centralized shell script database for downloading prebuilt binaries |
-| **AppImage Origin** | Built locally from prebuilt `.deb` packages | Downloaded directly from upstream or external repositories |
-| **Format Philosophy** | Uses AppImage as a delivery mechanism for Nitrux integration | Treats AppImage as a general-purpose package format |
-| **Package Manager Analogy** | More like Homebrew for Nitrux using AppImages | More like APT for AppImages |
-| **System Modifications** | No root required, doesn't alter system files | Can operate system-wide or locally, may use root via `sudo` |
-| **Build Reproducibility** | Declarative, fully rebuildable from YAML | Depends on external binary availability and scripts |
-| **Focus Distribution** | [Nitrux](https://nxos.org) | Generic, cross-distro compatibility |
-| **Integration Scope** | Integration is handled by [NX AppHub Daemon](https://github.com/Nitrux/nx-apphubd) | Any AppImage or script-managed binary, with `.desktop` and icons |
-| **Update Handling** | No AppImageUpdate metadata; CLI handles updates | Uses `zsync`, version files, or script-defined updaters |
-| **Sandboxing Support** | Declarative sandboxing using Firejail (with optional AppArmor) or Bubblewrap; flags defined at build time in YAML | Optional sandboxing via [aisap](https://github.com/mgord9518/aisap) using predefined Bubblewrap profiles |
-| **File Structure Consistency** | Consistent AppDir layout from `.deb` staging | Varies based on upstream sources or script behavior |
-| **Database Structure** | Git-based YAML definitions | AUR inspired shell scripts in a large app list |
-| **User Customization** | Users can define new YAMLs for Nitrux | Users can define new install scripts or extend the DB |
-| **Design Philosophy** | Focused integration, minimal surface, no feature creep | Broad-scope utility for managing all types of extracted binaries and portable programs (e.g., tarballs, static or bundled binaries) |
-| **Portability Emphasis** | Nitrux-first, portability optional | Upstream-first, portability central |
+### 15.1 Comparison: NX AppHub CLI vs AM / AppMan
+
+| **Feature**             | **NX AppHub CLI**                                                                 | **AM / AppMan**                                                                                   |
+|--------------------------|-----------------------------------------------------------------------------------|-----------------------------------------------------------------------------------------------------|
+| **Purpose**              | Build and manage AppBoxes (AppImages from `.deb` packages) tailored for Nitrux   | Manage upstream AppImages and portable binaries (e.g., tarballs, static builds)                   |
+| **Application Source**   | YAML-defined builds from [NX AppHub Apps](https://github.com/Nitrux/nx-apphub-apps) | Shell scripts from [AM database](https://portable-linux-apps.github.io/apps) fetching upstream binaries |
+| **AppImage Strategy**    | Locally built from staged Debian packages                                        | Downloaded as-is from upstream                                                                    |
+| **Package Philosophy**   | AppImages as declarative, reproducible packages for immutable systems            | AppImages as convenient upstream-provided binaries                                                |
+| **Installation Model**   | No root needed; fully user-space; Nitrux integration via [NX AppHub Daemon](https://github.com/Nitrux/nx-apphubd)            | Can be user-local or system-wide; may invoke `sudo`                                               |
+| **Build Reproducibility**| Fully rebuildable via YAML spec                                                  | Depends on external script behavior and binary availability                                       |
+| **Sandboxing**           | Declarative: Firejail (+ optional AppArmor) or Bubblewrap, defined per build     | Optional: Bubblewrap via [aisap](https://github.com/mgord9518/aisap) using predefined profiles     |
+| **Update Mechanism**     | CLI-managed updates (no `AppImageUpdate` metadata required)                      | Script-driven: `zsync`, version checks, custom logic                                              |
+| **System Scope**         | Nitrux-first, optimized for AppImage on immutable systems                     | Cross-distro, portable-first design                                                               |
+| **File Layout Consistency** | Standardized AppDir from `.deb` staging                                      | Varies by upstream archive format or script behavior                                              |
+| **Extensibility**        | Users contribute YAML specs to [NX AppHub Apps](https://github.com/Nitrux/nx-apphub-apps) or define local builds           | Users extend with install scripts in the [AM database](https://portable-linux-apps.github.io/apps)                                              |
+| **Design Focus**         | Minimal, predictable, immutable, and sandboxed                                   | Flexible, general-purpose AppImage + binary manager                                               |
 
 ***
 
-NX AppHub CLI is part of a broader, modular system **vertically integrated with the Nitrux workflow**. Its role is specific: to build and manage AppBoxes—self-contained applications tailored for Nitrux—from curated YAML definitions fetched from a central Git repository.
+NX AppHub CLI is part of a broader, modular system **vertically integrated with the Nitrux workflow**. Its role is specific: to build and manage AppBoxes—self-contained applications prioritizing Nitrux.
 
 By contrast, utilities such as AM/AppMan are general-purpose tools that aggregate and manage various third-party AppImages and portable programs (e.g., tarballs, static or bundled binaries) from upstream sources, focusing on broad compatibility and decentralized contribution.
 
