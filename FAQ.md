@@ -163,7 +163,7 @@ For example, to clarify how this differs from other general-purpose tools such a
 | **Package Manager Analogy** | More like Homebrew for Nitrux using AppImages | More like APT for AppImages |
 | **System Modifications** | No root required, doesn't alter system files | Can operate system-wide or locally, may use root via `sudo` |
 | **Build Reproducibility** | Declarative, fully rebuildable from YAML | Depends on external binary availability and scripts |
-| **Focus Distribution** | **Only** Nitrux | Generic, cross-distro compatibility |
+| **Focus Distribution** | [Nitrux](https://nxos.org) | Generic, cross-distro compatibility |
 | **Integration Scope** | Integration is handled by [NX AppHub Daemon](https://github.com/Nitrux/nx-apphubd) | Any AppImage or script-managed binary, with `.desktop` and icons |
 | **Update Handling** | No AppImageUpdate metadata; CLI handles updates | Uses `zsync`, version files, or script-defined updaters |
 | **Sandboxing Support** | Declarative sandboxing using Firejail (with optional AppArmor) or Bubblewrap; flags defined at build time in YAML | Optional sandboxing via [aisap](https://github.com/mgord9518/aisap) using predefined Bubblewrap profiles |
