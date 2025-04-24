@@ -161,7 +161,7 @@ It treats AppImages as a format for distributing declaratively built application
 
 For example, to clarify how this differs from other general-purpose tools such as the independent community-developed ["AM" Application Manager by ivan-hc](https://github.com/ivan-hc/AM) and [Zap by srevinsaju](https://github.com/srevinsaju/zap), here's a side-by-side comparison:
 
-### 15.1 Comparison: NX AppHub CLI vs AM / AppMan vs Zap
+### 15.1 Comparison: NX AppHub CLI vs Zap vs AM / AppMan
 
 | **Feature**                 | **NX AppHub CLI**                                                                                | **Zap**                                                                                      | **AM / AppMan**                                                                                       |
 |-----------------------------|--------------------------------------------------------------------------------------------------|----------------------------------------------------------------------------------------------|-------------------------------------------------------------------------------------------------------|
