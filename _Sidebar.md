@@ -53,7 +53,7 @@
         * [10. Aren't AppBoxes just Debian packages repackaged as AppImages?](https://github.com/Nitrux/nx-apphub/wiki/FAQ#10-arent-appboxes-just-debian-packages-repackaged-as-appimages)
         * [11. Will NX AppHub CLI manage my existing AppImages?](https://github.com/Nitrux/nx-apphub/wiki/FAQ#11-will-nx-apphub-cli-manage-my-existing-appimages)
         * [12. Will my existing AppImages conflict with AppBoxes?](https://github.com/Nitrux/nx-apphub/wiki/FAQ#12-will-my-existing-appimages-conflict-with-appboxes)
-        * [13. Can NX AppHub CLI download existing AppImages from other sources, such as upstream?](https://github.com/Nitrux/nx-apphub/wiki/FAQ#13-can-nx-apphub-cli-download-existing-appimages-from-other-sources-such-as-upstream)
+        * [13. Can NX AppHub CLI download existing AppImages from other sources, such as the developer website or GitHub Releases](https://github.com/Nitrux/nx-apphub/wiki/FAQ#13-can-nx-apphub-cli-download-existing-appimages-from-other-sources-such-as-the-developer-website-or-github-releases)
         * [14. Do AppBoxes support sandboxing?](https://github.com/Nitrux/nx-apphub/wiki/FAQ#14-do-appboxes-support-sandboxing)
         * [15. How does NX AppHub CLI compare to other AppImage management tools?](https://github.com/Nitrux/nx-apphub/wiki/FAQ#15-how-does-nx-apphub-cli-compare-to-other-appimage-management-tools)
             * [15.1 Comparison: NX AppHub CLI vs Zap vs AM / AppMan](https://github.com/Nitrux/nx-apphub/wiki/FAQ#151-comparison-nx-apphub-cli-vs-zap-vs-am--appman)
