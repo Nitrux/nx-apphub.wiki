@@ -121,7 +121,7 @@ You can still use external AppImages in Nitrux, but they won't be managed or int
 
 We're not deprecating external AppImages—we're adopting AppBoxes as a structured, Nitrux-first way to use them.
 
-## 13. Can NX AppHub CLI download existing AppImages from other sources, such as upstream?
+## 13. Can NX AppHub CLI download existing AppImages from other sources, such as the developer website or GitHub Releases?
 
 No. `nx-apphub-cli` does not fetch AppImages from external sources. It doesn't download binaries—it builds them.
 
