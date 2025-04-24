@@ -56,4 +56,4 @@
         * [13. Can NX AppHub CLI download existing AppImages from other sources, such as upstream?](https://github.com/Nitrux/nx-apphub/wiki/FAQ#13-can-nx-apphub-cli-download-existing-appimages-from-other-sources-such-as-upstream)
         * [14. Do AppBoxes support sandboxing?](https://github.com/Nitrux/nx-apphub/wiki/FAQ#14-do-appboxes-support-sandboxing)
         * [15. How does NX AppHub CLI compare to other AppImage management tools?](https://github.com/Nitrux/nx-apphub/wiki/FAQ#15-how-does-nx-apphub-cli-compare-to-other-appimage-management-tools)
-            * [15.1 Comparison: NX AppHub CLI vs AM / AppMan vs Zap](https://github.com/Nitrux/nx-apphub/wiki/FAQ#151-comparison-nx-apphub-cli-vs-am--appman-vs-zap)
+            * [15.1 Comparison: NX AppHub CLI vs Zap vs AM / AppMan](https://github.com/Nitrux/nx-apphub/wiki/FAQ#151-comparison-nx-apphub-cli-vs-zap-vs-am--appman)
