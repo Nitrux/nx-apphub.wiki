@@ -304,9 +304,9 @@ nx-apphub-cli generate \
 
 ### 1.3 Building an AppImage to validate a YAML file
 
-Save the YAML file (e.g., example-app.yaml).
+Use a valid YAML file (e.g., example-app.yaml) and pass it to NX AppHub CLI as an argument.
 
-1. Run `nx-apphub-cli` with the build command and input the path to the YAML file:
+1. Run `nx-apphub-cli` with the `build` command and input the path to the YAML file:
 ```
 nx-apphub-cli build example-app.yaml
 ```
