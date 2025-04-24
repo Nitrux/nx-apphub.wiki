@@ -275,7 +275,7 @@ sandbox:
 
 ### 1.2 Generating a template YAML to build an AppImage
 
-The generate command creates a YAML template for building a package's AppImage. This saves time by automatically filling in the package name, version, dependencies, and repository information.
+The `generate` command creates a YAML template for building a package's AppImage. This saves time by automatically filling in the package name, version, dependencies, and repository information.
 
 | Key      | Type   | Description                                                                    |
 |------------|--------|--------------------------------------------------------------------------------|
