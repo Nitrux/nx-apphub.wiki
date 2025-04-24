@@ -5,7 +5,6 @@
         * [1. Key Features](https://github.com/Nitrux/nx-apphub/wiki/What-is-NX-AppHub-CLI--(and-what-it-isn't)#1-key-features)
         * [2. What is NX AppHub CLI?](https://github.com/Nitrux/nx-apphub/wiki/What-is-NX-AppHub-CLI--(and-what-it-isn't)#2-what-is-nx-apphub-cli)
         * [3. What isn't NX AppHub CLI?](https://github.com/Nitrux/nx-apphub/wiki/What-is-NX-AppHub-CLI--(and-what-it-isn't)#3-what-isnt-nx-apphub-cli)
-        * [4. How does NX AppHub CLI compare to other AppImage management tools?](https://github.com/Nitrux/nx-apphub/wiki/What-is-NX-AppHub-CLI--(and-what-it-isn't)#4-how-does-nx-apphub-cli-compare-to-other-appimage-management-tools)
 * [YAML Configuration Syntax](https://github.com/Nitrux/nx-apphub/wiki/YAML-Configuration-Syntax)
     * [Introduction](https://github.com/Nitrux/nx-apphub/wiki/YAML-Configuration-Syntax#1-syntax-description)
         * [1. Syntax description](https://github.com/Nitrux/nx-apphub/wiki/YAML-Configuration-Syntax#1-syntax-description)
@@ -56,3 +55,4 @@
         * [12. Will my existing AppImages conflict with AppBoxes?](https://github.com/Nitrux/nx-apphub/wiki/FAQ#12-will-my-existing-appimages-conflict-with-appboxes)
         * [13. Can NX AppHub CLI download existing AppImages from other sources, such as upstream?](https://github.com/Nitrux/nx-apphub/wiki/FAQ#13-can-nx-apphub-cli-download-existing-appimages-from-other-sources-such-as-upstream)
         * [14. Do AppBoxes support sandboxing?](https://github.com/Nitrux/nx-apphub/wiki/FAQ#14-do-appboxes-support-sandboxing)
+        * [15. How does NX AppHub CLI compare to other AppImage management tools?](https://github.com/Nitrux/nx-apphub/wiki/FAQ#15-how-does-nx-apphub-cli-compare-to-other-appimage-management-tools)
