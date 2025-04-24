@@ -148,7 +148,7 @@ Whether an AppBox uses sandboxing depends on the target system's capabilities:
   - `Bubblewrap` (with declarative binds and permissions)
 - On **other distributions**, sandboxing still works **if** those tools are available in the system path.
 
-To enable sandboxing, define a `sandbox:` section in the YAML file; see [Sandboxing YAML reference](https://github.com/Nitrux/nx-apphub/wiki/YAML-Structure#sandbox) for more details.
+To enable sandboxing, define a `sandbox:` section in the YAML file; see [1.1.4 Sandbox Configuration](https://github.com/Nitrux/nx-apphub/wiki/YAML-Structure#sandbox) for more details.
 
 > While defining `sandbox.type` in the YAML file is optional for personal use, **submissions to the curated apps repository must include sandbox support.**
 
