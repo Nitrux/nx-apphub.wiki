@@ -25,15 +25,15 @@ YAML structure (high-level)
 │   ├── envvars
 │   └── prebuild_commands
 ├── sandbox
-│   ├── type           # "firejail", "bubblewrap" or "none"
-│   ├── name           # Only if type is "firejail"
-│   ├── aa_profile     # Optional (firejail)
-│   ├── binds          # Only if type is "bubblewrap"
-│   ├── ro_binds       # Only if type is "bubblewrap"
+│   ├── type
+│   ├── name
+│   ├── aa_profile
+│   ├── binds
+│   ├── ro_binds
 │   └── ...
 └── integration
-    └── gui_app        # true if GUI application (default), mutually exclusive with cli_app
-    └── cli_app        # true if CLI tool, mutually exclusive with gui_app
+    └── gui_app
+    └── cli_app
 ```
 
 ## 1.1 Core Package Information
