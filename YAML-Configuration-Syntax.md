@@ -24,13 +24,16 @@ YAML structure (high-level)
 │   ├── setlibpath
 │   ├── envvars
 │   └── prebuild_commands
-└── sandbox
-    ├── type           # "firejail", "bubblewrap" or "none"
-    ├── name           # Only if type is "firejail"
-    ├── aa_profile     # Optional (firejail)
-    ├── binds          # Only if type is "bubblewrap"
-    ├── ro_binds       # Only if type is "bubblewrap"
-    └── ...
+├── sandbox
+│   ├── type           # "firejail", "bubblewrap" or "none"
+│   ├── name           # Only if type is "firejail"
+│   ├── aa_profile     # Optional (firejail)
+│   ├── binds          # Only if type is "bubblewrap"
+│   ├── ro_binds       # Only if type is "bubblewrap"
+│   └── ...
+└── integration
+    └── gui_app        # true if GUI application (default), mutually exclusive with cli_app
+    └── cli_app        # true if CLI tool, mutually exclusive with gui_app
 ```
 
 ## 1.1 Core Package Information
@@ -265,7 +268,6 @@ If `aa_profile` is omitted, it defaults to `none`.
 | `name` | string | **Required for Firejail**: Assign a name to the per app Firejail profile. |
 | `aa_profile` | string |**Optional for Firejail**: AppArmor profile to use with Firejail. Set to `none` for no AppArmor integration with Firejail, or use the name of a valid AppArmor profile matching the internal executable. |
 
-
 #### 1.1.4.2.1 Example #2 - Sandbox configuration using Firejail
 
 ```
@@ -275,20 +277,43 @@ sandbox:
   aa_profile: inkscape
 ```
 
-### 1.2 Generating a template YAML to build an AppImage
+### 1.2 Integration Configuration
 
-The `generate` command creates a YAML template for building a package's AppImage. This saves time by automatically filling in the package name, version, dependencies, and repository information.
+The integration section in the YAML specification defines how applications should be handled during desktop integration. This setting is especially relevant for distinguishing GUI applications (which should appear in the application launcher) from CLI tools (which should not but are expected to be available from the shell).
 
-| Key      | Type   | Description                                                                    |
-|------------|--------|--------------------------------------------------------------------------------|
-| `--package`    | string | The name of the package (e.g., `mc`, `inkscape`)                              |
-| `--distro` | string | The base distribution (e.g., `debian`, `ubuntu`, `devuan`, `kde-neon`)          |
-| `--release`       | string | The release codename (e.g., `testing`, `oracular`, `sid`)           |
-| `--arch`    | string | The CPU architecture (e.g., `amd64`, `arm64`) |
-| `--components`    | list | Space-separated list of APT components (e.g., `main`, `non-free`,  `universe`, etc.) |
-| `--output`    | string | Output filename for the YAML file (default: `app.yml`)  |
+Only one key should be present under `integration`, and the value must be `true`.
 
-#### 1.2.1 Example #1 - Basic syntax to generate template YAML
+| Key     | Type    | Description                                                                                                                                   |
+|---------|---------|-----------------------------------------------------------------------------------------------------------------------------------------------|
+| `gui_app` | boolean | Marks the application as a graphical program. Will appear in app launchers.                                                                   |
+| `cli_app` | boolean | Marks the application as a command-line tool. Will not be shown in launchers. Instead, it will be registered as an alias in the user’s shell. |
+
+#### 1.2.1 Example #1 - Integrating a command-line app
+
+```
+integration:
+  cli_app: true
+```
+
+### 1.3 Generating a template YAML to build an AppImage
+
+The `generate` command creates a YAML template for building an AppBox (AppImage). This saves time by automatically filling in the package name, version, dependencies, and repository information.
+
+You can also specify whether the application is a CLI tool or a GUI application, which affects how it will be integrated.
+
+| Key                   | Type   | Description                                                                 |
+|------------------------|--------|-----------------------------------------------------------------------------|
+| `--package`            | string | The name of the package (e.g., `mc`, `inkscape`)                            |
+| `--distro`             | string | The base distribution (e.g., `debian`, `ubuntu`, `devuan`, `kde-neon`)     |
+| `--release`            | string | The release codename (e.g., `testing`, `oracular`, `sid`)                   |
+| `--arch`               | string | The CPU architecture (e.g., `amd64`, `arm64`)                               |
+| `--components`         | list   | Space-separated list of APT components (e.g., `main`, `non-free`, `universe`)|
+| `--output`             | string | Output filename for the YAML file (default: `app.yml`)                      |
+| `--gui-app`            | flag   | Marks the application as a GUI app (default behavior)                       |
+| `--cli-app`            | flag   | Marks the application as a CLI tool (excludes from menu, adds shell alias)  |
+| `--description-output` | string | Output filename for generated app description in Markdown (optional)        |
+
+#### 1.3.1 Example #1 - Basic syntax to generate template YAML
 
 ```
 nx-apphub-cli generate \
@@ -297,14 +322,20 @@ nx-apphub-cli generate \
   --release <codename> \
   --arch <arch> \
   --components <component1> <component2> ... \
-  --output <file>
+  --output <file> \
+  [--cli-app | --gui-app]
 ```
+
+> Use `--cli-app` to mark the application as a command-line tool.
+> - This hides it from graphical launchers and enables alias creation via the integration daemon.
+>
+> Use `--gui-app` (default) to integrate it as a desktop application.
 
 1. Open the generated file (e.g., `app.yml`) in a text editor.
 2. Replace the `binarypath` and `exec` values with the actual path to the app's executable (e.g., `/usr/bin/mc`).
 3. Optional fill-in environment variables or pre-build commands.
 
-### 1.3 Building an AppImage to validate a YAML file
+### 1.4 Building an AppImage to validate a YAML file
 
 Use a valid YAML file (e.g., example-app.yaml) and pass it to NX AppHub CLI as an argument.
 
