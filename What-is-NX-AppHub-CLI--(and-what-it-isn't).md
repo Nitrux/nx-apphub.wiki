@@ -32,7 +32,7 @@ NX AppHub CLI isn't a traditional package manager or an AppImage runtime—it's 
 
 ## 3. What isn't NX AppHub CLI?
 
-- **A traditional package manager**. Using a YAML definition, it parses and downloads `.deb` packages directly using APT-style metadata and mirrors, bypassing and not requiring APT or `dpkg` to function; it's best thought of as *"a builder and installer for portable applications—more like Homebrew meets AppImage—not APT for AppImages."*
+- **A traditional package manager**. Using a YAML definition, it parses and downloads `.deb` packages directly using APT-style metadata and mirrors, bypassing and not requiring APT or `dpkg` to function; it's best thought of as *"a builder and installer for self-contained applications—more like Homebrew meets AppImage—not APT for AppImages."*
 
   * Unlike traditional package managers, it doesn't interact with a system-wide package database, doesn't require root, and doesn't modify the root filesystem.
   * It does not perform runtime dependency management since we designed it for AppBoxes (AppImages). Any dependencies are resolved during the build process using the YAML definition and bundled into the final AppBox.

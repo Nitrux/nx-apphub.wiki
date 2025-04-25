@@ -94,7 +94,7 @@ Nonetheless, the YAML files in [NX AppHub Apps](https://github.com/Nitrux/nx-app
 
 ## 10. Aren't AppBoxes just Debian packages repackaged as AppImages?
 
-Kind of—but that's exactly the point. AppBoxes take existing prebuilt packages (like `.deb` files) and stage them into portable, self-contained application bundles that align with Nitrux's design principles: immutability, minimalism, and user-level application management.
+Kind of—but that's exactly the point. AppBoxes take existing prebuilt packages (like `.deb` files) and stage them into self-contained application bundles that align with Nitrux's design principles: immutability, minimalism, and user-level application management.
 
 Debian packages are for systems with a mutable root, tight integration with `dpkg` and APT, and system-wide installations.
 
@@ -191,4 +191,4 @@ By contrast, utilities such as AM/AppMan and Zap are general-purpose tools that 
 
 **TL;DR**
 
-The difference isn't just technical—it's architectural. NX AppHub CLI aims to redefine the management of portable apps in a Nitrux-first context. These tools are diametrically different in both purpose and philosophy.
+The difference isn't just technical—it's architectural. NX AppHub CLI aims to redefine the management of slef-contained apps in a Nitrux-first context. These tools are diametrically different in both purpose and philosophy.
