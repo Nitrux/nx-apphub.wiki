@@ -86,11 +86,11 @@ You can try—but it's not guaranteed to work elsewhere. Support and compatibili
 
 Technically, no. NX AppHub CLI will create a template YAML file using the command `generate`. The user is responsible for replacing the placeholder values, including its dependencies and environment variables, and creating workarounds if necessary.
 
-NX AppHub CLI does not decide whether a YAML file specifically produces an AppImage that works in Nitrux. 
+NX AppHub CLI does not decide whether a YAML file specifically produces a file that only works in Nitrux. 
 
 It's up to the user to further test the AppImage in other Linux distributions to ensure its portability, as mentioned in [4. Do AppBoxes work on other Linux distributions?](https://github.com/Nitrux/nx-apphub/wiki/FAQ#4-do-appboxes-work-on-other-linux-distributions).
 
-Nonetheless, the YAML files in [NX AppHub Apps](https://github.com/Nitrux/nx-apphub-apps) prioritize Nitrux and, therefore, produce an AppBox.
+Nonetheless, the YAML files in [NX AppHub Apps](https://github.com/Nitrux/nx-apphub-apps) prioritize Nitrux and produce an AppBox.
 
 ## 10. Aren't AppBoxes just Debian packages repackaged as AppImages?
 
