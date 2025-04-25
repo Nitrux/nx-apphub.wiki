@@ -78,6 +78,8 @@ NX AppHub CLI supports specifying a single or multiple repositories in this sect
     - distro: debian
       release: testing
       arch: amd64
+      components:
+      - main
   deps:
     - libexample1
     - libexample2
