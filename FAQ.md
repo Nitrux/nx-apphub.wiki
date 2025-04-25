@@ -10,7 +10,7 @@ Any AppImage manually built, downloaded from elsewhere, or renamed isn't conside
 
 ## 2. Are AppBoxes the same as AppImages?
 
-Technically, yes—AppBoxes are AppImages under the hood. However, there are key differences:
+Technically, yes. AppBoxes are AppImages under the hood. However, there are key differences:
 
 * AppBoxes are built using NX AppHub CLI using curated YAML specs from a Git-based repository—the user does not manually assemble them.
 * AppBoxes are built using prebuilt packages (e.g., Debian packages), not from source code. They are assembled by extracting and staging `.deb` files into an AppDir.
@@ -84,9 +84,13 @@ You can try—but it's not guaranteed to work elsewhere. Support and compatibili
 
 ## 9. Does NX AppHub CLI only generate YAML files that create AppBoxes?
 
-Technically, no. When using the command `generate`, a template YAML file is created. The user is responsible for replacing the placeholder values, including its dependencies and environment variables, and creating workarounds if necessary.
+Technically, no. NX AppHub CLI will create a template YAML file using the command `generate`. The user is responsible for replacing the placeholder values, including its dependencies and environment variables, and creating workarounds if necessary.
 
-Ultimately, the user, not NX AppHub CLI, decides whether a YAML file is tested enough to produce an AppImage that works in Nitrux specifically. Therefore, it can be added to the curated apps repository and, therefore, be an AppBox, or further test the AppImage in other Linux distributions to ensure its portability, as mentioned in [4. Do AppBoxes work on other Linux distributions?](https://github.com/Nitrux/nx-apphub/wiki/FAQ#4-do-appboxes-work-on-other-linux-distributions).
+NX AppHub CLI does not decide whether a YAML file specifically produces an AppImage that works in Nitrux. 
+
+It's up to the user to further test the AppImage in other Linux distributions to ensure its portability, as mentioned in [4. Do AppBoxes work on other Linux distributions?](https://github.com/Nitrux/nx-apphub/wiki/FAQ#4-do-appboxes-work-on-other-linux-distributions).
+
+Nonetheless, the YAML files in [NX AppHub Apps](https://github.com/Nitrux/nx-apphub-apps) prioritize Nitrux and, therefore, produce an AppBox.
 
 ## 10. Aren't AppBoxes just Debian packages repackaged as AppImages?
 
