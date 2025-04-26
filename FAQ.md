@@ -253,4 +253,4 @@ Given that, we can't guarantee or validate the build processes of external AppIm
 
 An AppBox intentionally avoids this opacity by building locally, cleanly, and declaratively.
 
-The correct way to address the need for an application to be managed by NX AppHub CLI is to create a YAML definition and contribute it to [NX AppHub Apps](https://github.com/Nitrux/nx-apphub-apps); see [NX AppHub Apps → Contributing](https://github.com/Nitrux/nx-apphub-apps?tab=readme-ov-file#contributing); not trying to game the system.
+The correct way to address the need for an application to be managed by NX AppHub CLI is to create a YAML definition and contribute it to the apps repository; see [NX AppHub Apps → Contributing](https://github.com/Nitrux/nx-apphub-apps?tab=readme-ov-file#contributing); not trying to game the system.
