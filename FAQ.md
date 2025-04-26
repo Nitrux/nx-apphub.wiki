@@ -299,6 +299,6 @@ These choices reflect the primary target platforms for Nitrux systems and the mo
 - x86_64: Standard 64-bit PCs, laptops, and workstations.
 - ARM64: ARM-based devices using a 64-bit architecture (e.g., some ARM laptops, SBCs).
 
-We do not plan to support 32-bit architectures (like i386). However, we do not discard supporting other 64-bit variants (like RISC-V, ppc64le, s390x, etc.).
+We do not plan to support 32-bit architectures (like i386, armhf/armv7l, armel, etc.). However, we do not discard supporting other 64-bit variants (like RISC-V, ppc64le, s390x, etc.).
 
 This focus ensures NX AppHub CLI and AppBoxes remain lean, maintainable, and focused on the architectures most relevant to Nitrux.
