@@ -215,7 +215,7 @@ In addition, generally speaking, since the files may not come from a centralized
 
 > _It's not the format itself; the cultural design choice around it led to the trust issues._
 
-AppBoxes resolve these concerns by changing the model: they are not random binaries from unknown builders. Instead, they are built locally on the user's system from trusted distribution repositories.
+AppBoxes resolve these concerns by changing the model: they are not random binaries from unknown builders fetched from unknown sources. Instead, they are built locally on the user's system from trusted distribution repositories.
 
 > _AppBoxes are not trying to repackage the entire system model of Debian-based distributions; see [10. Aren't AppBoxes just Debian packages repackaged as AppImages?](https://github.com/Nitrux/nx-apphub/wiki/FAQ#10-arent-appboxes-just-debian-packages-repackaged-as-appimages). They use trusted building blocks (`.deb`)—but in a way that preserves freedom, separation, and immutability._
 
