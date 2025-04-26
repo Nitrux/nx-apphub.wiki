@@ -275,7 +275,7 @@ This is intentional.
 
 As explained in [NX AppHub Apps → FAQ → 2. Is the goal of NX AppHub Apps to provide AppImages for all Linux users?](https://github.com/Nitrux/nx-apphub-apps/wiki/FAQ#2-is-the-goal-of-nx-apphub-apps-to-provide-appimages-for-all-linux-users)
 
-> _ NX AppHub Apps is not a universal AppImage distribution service._
+> _NX AppHub Apps is not a universal AppImage distribution service._
 
 We focus on Nitrux because we know Nitrux: how it's built, its philosophy, and its usage model.
 AppBoxes are a solution for Nitrux, not a generic solution for other Linux distributions.
