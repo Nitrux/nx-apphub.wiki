@@ -203,7 +203,7 @@ By contrast, utilities such as AM/AppMan and Zap are general-purpose tools that 
 
 The difference isn't just technical—it's architectural. NX AppHub CLI aims to redefine the management of self-contained apps in a Nitrux-first context. These tools are diametrically different in both purpose and philosophy.
 
-## 16. Why does NX AppHub CLI build AppImages? Aren't they "insecure" and "badly maintained"? Wouldn't an AppBox inherit these defects?
+## 16. Why does NX AppHub CLI build AppImages? I've heard they are "insecure" and "badly maintained"? Wouldn't an AppBox inherit these defects?
 
 Technically, no. By design, an AppBox would not inherit those perceived defects.
 
