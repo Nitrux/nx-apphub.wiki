@@ -118,7 +118,7 @@ NX AppHub CLI supports using Launchpad PPAs as additional package sources.
 
 To use a PPA, define it in the `ppas` section of `distrorepo`, and assign it an `id`. Then reference that `id` in the `repo` field for any dependency on the `deps` list.
 
-> Note: PPAs are only supported when `distro: ubuntu` is specified.
+> _Note: PPAs are only supported when `distro: ubuntu` is specified._
 
 #### 1.1.2.5 Example #3 - Base repository and PPA repository
 
@@ -196,10 +196,10 @@ These are expressed as boolean flags or structured lists, allowing precise confi
 
 > _⚠️ Important: Mounting host directories like /usr or /lib64 inside the sandbox may override the AppBox's bundled libraries, leading to conflicts._
 >
-> Only mount these paths if:
+> _Only mount these paths if:_
 >
-> - The AppBox requires shared libraries from the host, or
-> - You're intentionally relying on the host’s dynamic linker or ABI.
+> _- The AppBox requires shared libraries from the host, or_
+> _- You're intentionally relying on the host’s dynamic linker or ABI._
 
 | Key               | Type                  | Description                                                                |
 |-------------------|-----------------------|----------------------------------------------------------------------------|
@@ -326,10 +326,10 @@ nx-apphub-cli generate \
   [--cli-app | --gui-app]
 ```
 
-> Use `--cli-app` to mark the application as a command-line tool.
-> - This hides it from graphical launchers and enables alias creation via the integration daemon.
+> _Use `--cli-app` to mark the application as a command-line tool._
+> _- This hides it from graphical launchers and enables alias creation via the integration daemon._
 >
-> Use `--gui-app` (default) to integrate it as a desktop application.
+> _Use `--gui-app` (default) to integrate it as a desktop application._
 
 1. Open the generated file (e.g., `app.yml`) in a text editor.
 2. Replace the `binarypath` and `exec` values with the actual path to the app's executable (e.g., `/usr/bin/mc`).
