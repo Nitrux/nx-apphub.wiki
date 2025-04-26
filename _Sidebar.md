@@ -59,5 +59,5 @@
         * [14. Do AppBoxes support sandboxing?](https://github.com/Nitrux/nx-apphub/wiki/FAQ#14-do-appboxes-support-sandboxing)
         * [15. How does NX AppHub CLI compare to other AppImage management tools?](https://github.com/Nitrux/nx-apphub/wiki/FAQ#15-how-does-nx-apphub-cli-compare-to-other-appimage-management-tools)
             * [15.1 Comparison: NX AppHub CLI vs Zap vs AM / AppMan](https://github.com/Nitrux/nx-apphub/wiki/FAQ#151-comparison-nx-apphub-cli-vs-zap-vs-am--appman)
-        * [16. Why does NX AppHub CLI build AppImages? Aren't they "insecure" and "badly maintained"? Wouldn't an AppBox inherit these defects?](https://github.com/Nitrux/nx-apphub/wiki/FAQ#16-why-does-nx-apphub-cli-build-appimages-arent-they-insecure-and-badly-maintained-wouldnt-an-appbox-inherit-these-defects)
+        * [16. Why does NX AppHub CLI build AppImages? I've heard they are "insecure" and "badly maintained"? Wouldn't an AppBox inherit these defects?](https://github.com/Nitrux/nx-apphub/wiki/FAQ#16-why-does-nx-apphub-cli-build-appimages-ive-heard-they-are-insecure-and-badly-maintained-wouldnt-an-appbox-inherit-these-defects)
         * [17. Can I convert an existing AppImage into an AppBox?](https://github.com/Nitrux/nx-apphub/wiki/FAQ#17-can-i-convert-an-existing-appimage-into-an-appbox)
