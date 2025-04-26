@@ -46,7 +46,7 @@ For evident reasons, we cannot know or guarantee the content of the root directo
 
 ## 5. Can I rename an AppBox?
 
-Yes, but it may break auto-detection. AppBoxes follow a standard naming format so the CLI can manage, update, and remove them correctly.
+Yes, but we do not recommend doing that as it can break auto-detection and integration. AppBoxes follow a standard naming format so the CLI can manage, update, and remove them correctly.
 
 You may want to do this if you're thinking of running the generated AppImage(s) in other Linux distributions; however, renaming an AppBox will not automatically make it work in other Linux distributions, see [4. Do AppBoxes work on other Linux distributions?](https://github.com/Nitrux/nx-apphub/wiki/FAQ#4-do-appboxes-work-on-other-linux-distributions).
 
