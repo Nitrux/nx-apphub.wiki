@@ -192,3 +192,37 @@ By contrast, utilities such as AM/AppMan and Zap are general-purpose tools that 
 **TL;DR**
 
 The difference isn't just technical—it's architectural. NX AppHub CLI aims to redefine the management of slef-contained apps in a Nitrux-first context. These tools are diametrically different in both purpose and philosophy.
+
+## 16. Why does NX AppHub CLI build AppImages? Aren't they "insecure" and "badly maintained"? Wouldn't an AppBox inherit these defects?
+
+AppBoxes resolve these concerns by changing the model: they are not random binaries from unknown builders. Instead, they are built locally on the user's system from trusted distribution repositories.
+
+> _AppBoxes are not trying to repackage the entire system model of Debian-based distributions; see [10. Aren't AppBoxes just Debian packages repackaged as AppImages?](https://github.com/Nitrux/nx-apphub/wiki/FAQ#10-arent-appboxes-just-debian-packages-repackaged-as-appimages). They use trusted building blocks (`.deb`)—but in a way that preserves freedom, separation, and immutability._
+
+This approach preserves the decentralization and user freedom envisioned by AppImage while restoring a strong, verifiable chain of trust.
+
+With AppBox, we articulate a philosophically coherent position around the AppImage (and now AppBox) trust model, addressing one of the AppImage ecosystem's perceived "ironies":
+
+> _The AppImage format was designed to emphasize decentralization, as its creator strongly advocates. While this philosophy promotes freedom and flexibility, critics argue that it also weakens the traditional chain of trust, making provenance and maintenance harder to guarantee._
+
+We preserve the original spirit of why AppImages (and by extension, AppBoxes) are compelling.
+
+| System                   | Philosophy                                                            |
+|--------------------------|-----------------------------------------------------------------------|
+| AppBoxes (via NX AppHub) | Locally built, auditable, reproducible applications                   |
+| Trust                    | Comes from Debian/Ubuntu/Devuan/KDE Neon upstream, not intermediaries |
+| Maintenance              | Keep it light; no hosting, no mirroring headaches                     |
+| Simplicity               | Build it here, use it here. No middle layers                          |
+| Updates                  | Driven by open YAML metadata, rebuilt locally                         |
+| Security                 | No hidden binaries, no opaque build pipelines                         |
+| Flexibility              | Users can audit, modify, or extend the build definitions themselves   |
+
+AppBoxes empower users to:
+
+- See what goes into their applications
+- Build and rebuild applications on their systems
+- Retain freedom and reproducibility without sacrificing simplicity
+
+By assembling applications locally from trusted distribution repositories (such as Debian, Ubuntu, Devuan, or KDE Neon), NX AppHub CLI ensures that Nitrux users inherit the strong trust models of existing Linux distributions.
+
+At the same time, it reinforces Nitrux's ethos of root immutability and user-centric application management—giving users the flexibility and freedom that AppImages originally promised, but with stronger transparency and reproducibility.
