@@ -57,7 +57,7 @@ Renaming an unrelated AppImage to match the AppBox naming format (e.g., `xemu.Ap
 * The CLI will be unable to update the file (there's no associated YAML).
 * The daemon may integrate it, but it bypasses the intended curation and reproducibility model.
 
-**This behavior is not guaranteed to remain supported. We discourage it**.
+**This behavior is not guaranteed to remain usable. We discourage it**.
 
 ## 6. Where are AppBoxes stored?
 
