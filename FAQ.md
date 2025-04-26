@@ -159,9 +159,17 @@ To enable sandboxing, define a `sandbox:` section in the YAML file; see [1.1.4 S
 
 ## 15. How does NX AppHub CLI compare to other AppImage management tools?
 
-NX AppHub CLI is not "just" an "AppImage manager." Unlike tools that aim to aggregate or launch existing AppImages, it focuses on building structured, reproducible application bundles tailored to prioritizing Nitrux. 
+NX AppHub CLI is not "just" an "AppImage manager." Unlike tools that aim to aggregate or launch existing AppImages, it focuses on building structured, reproducible application bundles tailored to prioritizing Nitrux.
 
-It treats AppImages as a format for distributing declaratively built applications.
+It treats AppImages as a format for distributing declaratively built applications, not as a random executable collection.
+
+While it is true that traditional AppImages do not require a package manager, NX AppHub CLI introduces one intentionally:
+
+- To provide a familiar, structured, and predictable experience in a modern Linux distribution context.
+
+In this sense, AppBoxes, while technically AppImages, lean toward a more streamlined and integrated user experience, respecting both AppImages' freedom and users' desktop expectations.
+
+AppBoxes aren't just files you manually download and guess about; they are declaratively built, reproducibly integrated, and managed cleanly through NX AppHub CLI.
 
 For example, to clarify how this differs from other general-purpose tools such as the independent community-developed ["AM" Application Manager by ivan-hc](https://github.com/ivan-hc/AM) and [Zap by srevinsaju](https://github.com/srevinsaju/zap), here's a side-by-side comparison:
 
