@@ -245,6 +245,8 @@ At the same time, it reinforces Nitrux's ethos of root immutability and user-cen
 
 No. AppBoxes can't be "repacked," "converted," or renamed from existing AppImages, as mentioned in [5. Can I rename an AppBox?](https://github.com/Nitrux/nx-apphub/wiki/FAQ#5-can-i-rename-an-appbox).
 
+> _We don't develop NX AppHub CLI with support for doing this in mind._
+
 An AppBox differs from other AppImages from a design and philosophical standpoint by being built from scratch using staged Debian packages based on a declarative YAML configuration. This design ensures that every AppBox is reproducible, auditable, and built from trusted sources.
 
 Given that, we can't guarantee or validate the build processes of external AppImages, their bundled libraries, or any potential security risks.
