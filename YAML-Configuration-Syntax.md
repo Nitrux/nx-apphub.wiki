@@ -199,6 +199,7 @@ These are expressed as boolean flags or structured lists, allowing precise confi
 > _Only mount these paths if:_
 >
 > _- The AppBox requires shared libraries from the host, or_
+>
 > _- You're intentionally relying on the host’s dynamic linker or ABI._
 
 | Key               | Type                  | Description                                                                |
