@@ -219,7 +219,7 @@ AppBoxes resolve these concerns by changing the model: they are not random binar
 
 > _AppBoxes are not trying to repackage the entire system model of Debian-based distributions; see [10. Aren't AppBoxes just Debian packages repackaged as AppImages?](https://github.com/Nitrux/nx-apphub/wiki/FAQ#10-arent-appboxes-just-debian-packages-repackaged-as-appimages). They use trusted building blocks (`.deb`)—but in a way that preserves freedom, separation, and immutability._
 
-This approach preserves the decentralization and user freedom envisioned by AppImage while restoring a strong, verifiable chain of trust.
+This approach preserves the user freedom envisioned by AppImage while restoring a strong, verifiable chain of trust.
 
 With AppBox, we articulate a philosophically coherent position around the AppImage (and now AppBox) trust model, addressing one of the AppImage ecosystem's perceived "ironies":
 
