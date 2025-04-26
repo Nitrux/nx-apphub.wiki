@@ -1,4 +1,4 @@
-# Limitations
+# Overview
 
 While AppBoxes and NX AppHub CLI offer a flexible, user-centric application management system, there are inherent conceptual limitations based on our design goals.
 
