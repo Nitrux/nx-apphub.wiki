@@ -260,3 +260,32 @@ Given that, we can't guarantee or validate the build processes of external AppIm
 An AppBox intentionally avoids this opacity by building locally, cleanly, and declaratively.
 
 The correct way to address the need for an application to be managed by NX AppHub CLI is to create a YAML definition and contribute it to the apps repository; see [NX AppHub Apps → Contributing](https://github.com/Nitrux/nx-apphub-apps?tab=readme-ov-file#contributing); not trying to game the system.
+
+## 18. Do AppBoxes handle C library compatibility?
+
+No. AppBoxes do not attempt to enforce or guarantee C library compatibility across different Linux distributions.
+
+Unlike traditional AppImage practices that aim to target the "lowest common denominator" (e.g., building for the oldest supported Ubuntu LTS release), NX AppHub CLI and AppBoxes are designed specifically for Nitrux.
+
+- AppBoxes target the C library and system environment provided in Nitrux (GNU C Library).
+- AppBoxes do not bundle alternative `libc` implementations like `musl` or older versions of `glibc`.
+- NX AppHub CLI does not enforce compatibility workarounds for non-Nitrux distributions.
+
+This is intentional.
+
+As explained in [NX AppHub Apps → FAQ → 2. Is the goal of NX AppHub Apps to provide AppImages for all Linux users?](https://github.com/Nitrux/nx-apphub-apps/wiki/FAQ#2-is-the-goal-of-nx-apphub-apps-to-provide-appimages-for-all-linux-users)
+
+> _ NX AppHub Apps is not a universal AppImage distribution service._
+
+We focus on Nitrux because we know Nitrux: how it's built, its philosophy, and its usage model.
+AppBoxes are a solution for Nitrux, not a generic solution for other Linux distributions.
+
+Additionally, by not attempting to solve cross-distro compatibility, NX AppHub CLI and AppBoxes maintain:
+
+- A simpler codebase that is easier to maintain.
+- A clearer, predictable system model without unpredictable behavior across unknown environments.
+- Freedom from overbearing complexity that inevitably arises when serving incompatible or diverging systems.
+
+**TL;DR**
+
+AppBoxes are designed first for Nitrux. Their ability to run on other Linux distributions is purely incidental—not a priority, guarantee, or part of the project goals.
