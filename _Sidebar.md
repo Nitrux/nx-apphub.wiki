@@ -62,3 +62,4 @@
         * [16. Why does NX AppHub CLI build AppImages? I've heard they are "insecure" and "badly maintained"? Wouldn't an AppBox inherit these defects?](https://github.com/Nitrux/nx-apphub/wiki/FAQ#16-why-does-nx-apphub-cli-build-appimages-ive-heard-they-are-insecure-and-badly-maintained-wouldnt-an-appbox-inherit-these-defects)
         * [17. Can I convert an existing AppImage into an AppBox?](https://github.com/Nitrux/nx-apphub/wiki/FAQ#17-can-i-convert-an-existing-appimage-into-an-appbox)
         * [18. Do AppBoxes handle C library compatibility?](https://github.com/Nitrux/nx-apphub/wiki/FAQ#18-do-appboxes-handle-c-library-compatibility)
+        * [19. Which CPU architectures does NX AppHub CLI support for building AppBoxes](https://github.com/Nitrux/nx-apphub/wiki/FAQ#19-which-cpu-architectures-does-nx-apphub-cli-support-for-building-appboxes)
