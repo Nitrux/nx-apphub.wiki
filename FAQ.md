@@ -209,7 +209,7 @@ Technically, no. By design, an AppBox would not inherit those perceived defects.
 
 However, regarding external AppImages, as with any technical question, _it depends_.
 
-This could be considered the case depending on the source from which an AppImage was obtained. While some upstream developers distribute their software via AppImages, third parties distributing software in AppImage format may not have transparent build processes, which can lead to this perception. 
+This could be considered the case depending on the source from which an AppImage was obtained. While some upstream developers distribute their software via AppImages, third parties distributing software in AppImage format may not have transparent build processes or eventually stop maintaining the AppImage they build, which can lead to this perception. 
 
 In addition, generally speaking, since the files may not come from a centralized repository or an authoritative site, which is out of the norm for the traditional expectation of software obtention in a Linux distribution, critics of AppImages consider this to be a contention point in favor of invalidating their proliferation.
 
