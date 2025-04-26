@@ -240,3 +240,15 @@ AppBoxes empower users to:
 By assembling applications locally from trusted distribution repositories (such as Debian, Ubuntu, Devuan, or KDE Neon), NX AppHub CLI ensures that Nitrux users inherit the strong trust models of existing Linux distributions.
 
 At the same time, it reinforces Nitrux's ethos of root immutability and user-centric application management—giving users the flexibility and freedom that AppImages originally promised, but with stronger transparency and reproducibility.
+
+## 17. Can I convert an existing AppImage into an AppBox?
+
+No. AppBoxes can't be "repacked," "converted," or renamed from existing AppImages, as mentioned in [5. Can I rename an AppBox?](https://github.com/Nitrux/nx-apphub/wiki/FAQ#5-can-i-rename-an-appbox).
+
+An AppBox differs from other AppImages from a design and philosophical standpoint by being built from scratch using staged Debian packages based on a declarative YAML configuration. This design ensures that every AppBox is reproducible, auditable, and built from trusted sources.
+
+Given that, we can't guarantee or validate the build processes of external AppImages, their bundled libraries, or any potential security risks.
+
+An AppBox intentionally avoids this opacity by building locally, cleanly, and declaratively.
+
+The correct way to address the need for an application to be managed by NX AppHub CLI is to create a YAML definition and contribute it to [NX AppHub Apps](https://github.com/Nitrux/nx-apphub-apps); see [NX AppHub Apps → Contributing](https://github.com/Nitrux/nx-apphub-apps?tab=readme-ov-file#contributing); not trying to game the system.
