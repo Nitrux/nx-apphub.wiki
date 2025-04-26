@@ -223,7 +223,7 @@ This approach preserves the user freedom envisioned by AppImage while restoring 
 
 With AppBox, we articulate a philosophically coherent position around the AppImage (and now AppBox) trust model, addressing one of the AppImage ecosystem's perceived "ironies":
 
-> _The AppImage format was designed to emphasize decentralization, as its creator strongly advocates. While this philosophy promotes freedom and flexibility, critics argue that it also weakens the traditional chain of trust, making provenance and maintenance harder to guarantee._
+> _One of the characteristics of the AppImage format is its emphasis on decentralization, as its creator strongly advocates. While this philosophy promotes freedom and flexibility, critics argue that it also weakens the traditional chain of trust, making provenance and maintenance harder to guarantee._
 
 We preserve the original spirit of why AppImages (and by extension, AppBoxes) are compelling.
 
