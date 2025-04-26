@@ -105,6 +105,8 @@ AppBoxes, on the other hand, assume none of that. Instead, they:
 - Support declarative rebuilds from YAML.
 - Enable sandboxing via Firejail or Bubblewrap.
 
+The same AppBox model could be adapted to work with other package formats (such as RPMs or staged tarballs). What matters is not the packaging format, but the reproducible, self-contained, user-centric design philosophy.
+
 So, while AppBoxes leverage `.deb` packages, they recontextualize them for a modern, immutable, user-centric environment, and they reimagine what it means to use them in a system built around AppImage, not `dpkg` and APT.
 
 ## 11. Will NX AppHub CLI manage my existing AppImages?
