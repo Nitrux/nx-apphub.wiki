@@ -203,7 +203,9 @@ The difference isn't just technical—it's architectural. NX AppHub CLI aims to 
 
 ## 16. Why does NX AppHub CLI build AppImages? Aren't they "insecure" and "badly maintained"? Wouldn't an AppBox inherit these defects?
 
-Depending on the source, one could consider AppImages in this light. While some AppImages are distributed by their upstream developers, others are distributed by third parties who don't have transparent build processes, which can lead to this perception. In addition, generally speaking, the files do not come from a centralized repository or authoritative site.
+As with any technical question, _it depends_.
+
+Depending on the source, one could consider AppImages in this light. While some AppImages are distributed by their upstream developers, others are distributed by third parties who don't have transparent build processes, which can lead to this perception. In addition, generally speaking, the files do not come from a centralized repository or an authoritative site.
 
 > It's not the format itself; the cultural design choice around it led to the trust issues.
 
