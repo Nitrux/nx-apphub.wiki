@@ -193,13 +193,13 @@ For example, to clarify how this differs from other general-purpose tools such a
 
 ***
 
-NX AppHub CLI is part of a broader, modular system **vertically integrated with the Nitrux workflow**. Its role is specific: to build and manage AppBoxes, self—contained applications prioritizing Nitrux.
+NX AppHub CLI is part of a broader, modular system **vertically integrated with the Nitrux workflow**. Its role is specific: to build and manage AppBoxes, self—contained application bundles prioritizing Nitrux.
 
 By contrast, utilities such as AM/AppMan and Zap are general-purpose tools that aggregate and manage various third-party AppImages and portable programs (e.g., tarballs, static or bundled binaries) from upstream sources or third-party repositories, primarily providing a package management aspect for AppImages.
 
 **TL;DR**
 
-The difference isn't just technical—it's architectural. NX AppHub CLI aims to redefine the management of slef-contained apps in a Nitrux-first context. These tools are diametrically different in both purpose and philosophy.
+The difference isn't just technical—it's architectural. NX AppHub CLI aims to redefine the management of self-contained apps in a Nitrux-first context. These tools are diametrically different in both purpose and philosophy.
 
 ## 16. Why does NX AppHub CLI build AppImages? Aren't they "insecure" and "badly maintained"? Wouldn't an AppBox inherit these defects?
 
