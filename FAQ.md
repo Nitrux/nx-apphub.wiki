@@ -165,7 +165,7 @@ NX AppHub CLI is not "just" an "AppImage manager." Unlike tools that aim to aggr
 
 It treats AppImages as a format for distributing declaratively built applications, not as a random executable collection.
 
-While it is true that traditional AppImages do not require a package management interface, NX AppHub CLI introduces one intentionally:
+While it is true that traditional AppImages (and by extension, AppBoxes) do not require a package management interface, NX AppHub CLI introduces one intentionally:
 
 - To provide a familiar, structured, and predictable experience in a modern Linux distribution context.
 
