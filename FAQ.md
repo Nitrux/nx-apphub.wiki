@@ -203,6 +203,10 @@ The difference isn't just technical—it's architectural. NX AppHub CLI aims to 
 
 ## 16. Why does NX AppHub CLI build AppImages? Aren't they "insecure" and "badly maintained"? Wouldn't an AppBox inherit these defects?
 
+Depending on the source, one could consider AppImages in this light. While some AppImages are distributed by their upstream developers, others are distributed by third parties who don't have transparent build processes, which can lead to this perception. In addition, generally speaking, the files do not come from a centralized repository or authoritative site.
+
+> It's not the format itself; the cultural design choice around it led to the trust issues.
+
 AppBoxes resolve these concerns by changing the model: they are not random binaries from unknown builders. Instead, they are built locally on the user's system from trusted distribution repositories.
 
 > _AppBoxes are not trying to repackage the entire system model of Debian-based distributions; see [10. Aren't AppBoxes just Debian packages repackaged as AppImages?](https://github.com/Nitrux/nx-apphub/wiki/FAQ#10-arent-appboxes-just-debian-packages-repackaged-as-appimages). They use trusted building blocks (`.deb`)—but in a way that preserves freedom, separation, and immutability._
