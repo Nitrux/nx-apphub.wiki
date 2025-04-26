@@ -61,3 +61,4 @@
             * [15.1 Comparison: NX AppHub CLI vs Zap vs AM / AppMan](https://github.com/Nitrux/nx-apphub/wiki/FAQ#151-comparison-nx-apphub-cli-vs-zap-vs-am--appman)
         * [16. Why does NX AppHub CLI build AppImages? I've heard they are "insecure" and "badly maintained"? Wouldn't an AppBox inherit these defects?](https://github.com/Nitrux/nx-apphub/wiki/FAQ#16-why-does-nx-apphub-cli-build-appimages-ive-heard-they-are-insecure-and-badly-maintained-wouldnt-an-appbox-inherit-these-defects)
         * [17. Can I convert an existing AppImage into an AppBox?](https://github.com/Nitrux/nx-apphub/wiki/FAQ#17-can-i-convert-an-existing-appimage-into-an-appbox)
+        * [18. Do AppBoxes handle C library compatibility?](https://github.com/Nitrux/nx-apphub/wiki/FAQ#18-do-appboxes-handle-c-library-compatibility)
