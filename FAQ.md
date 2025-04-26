@@ -289,3 +289,16 @@ Additionally, by not attempting to solve cross-distro compatibility, NX AppHub C
 **TL;DR**
 
 AppBoxes are designed first for Nitrux. Their ability to run on other Linux distributions is purely incidental—not a priority, guarantee, or part of the project goals.
+
+## 19. Which CPU architectures does NX AppHub CLI support for building AppBoxes?
+
+NX AppHub CLI currently targets x86_64 (amd64) and ARM64 (aarch64) architectures.
+
+These choices reflect the primary target platforms for Nitrux systems and the most widely used general-purpose computing hardware today.
+
+- x86_64: Standard 64-bit PCs, laptops, and workstations.
+- ARM64: ARM-based devices using a 64-bit architecture (e.g., some ARM laptops, SBCs).
+
+We do not plan to support 32-bit architectures (like i386). However, we do not discard supporting other 64-bit variants (like RISC-V, ppc64le, s390x, etc.).
+
+This focus ensures NX AppHub CLI and AppBoxes remain lean, maintainable, and focused on the architectures most relevant to Nitrux.
