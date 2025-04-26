@@ -154,7 +154,7 @@ Whether an AppBox uses sandboxing depends on the target system's capabilities:
 
 To enable sandboxing, define a `sandbox:` section in the YAML file; see [1.1.4 Sandbox Configuration](https://github.com/Nitrux/nx-apphub/wiki/YAML-Structure#sandbox) for more details.
 
-> While defining `sandbox.type` in the YAML file is optional for personal use, **submissions to the curated apps repository must include sandbox support.**
+> _While defining `sandbox.type` in the YAML file is optional for personal use, **submissions to the curated apps repository must include sandbox support.**_
 
 
 ## 15. How does NX AppHub CLI compare to other AppImage management tools?
@@ -207,7 +207,7 @@ As with any technical question, _it depends_.
 
 Depending on the source, one could consider AppImages in this light. While some AppImages are distributed by their upstream developers, others are distributed by third parties who don't have transparent build processes, which can lead to this perception. In addition, generally speaking, the files do not come from a centralized repository or an authoritative site.
 
-> It's not the format itself; the cultural design choice around it led to the trust issues.
+> _It's not the format itself; the cultural design choice around it led to the trust issues._
 
 AppBoxes resolve these concerns by changing the model: they are not random binaries from unknown builders. Instead, they are built locally on the user's system from trusted distribution repositories.
 
