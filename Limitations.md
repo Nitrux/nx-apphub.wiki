@@ -20,6 +20,7 @@ _Why not just "fix it" with root?_
 
 Since NX AppHub CLI and AppBoxes strictly operate without requiring root access or modifying the immutable root filesystem, session file installation is impossible within this model.
 
+> _The issue isn't technical feasibility; it's philosophical and design coherence._
 
 ## 2. An AppBox is for applications, not for system services
 
