@@ -4,7 +4,7 @@ While AppBoxes and NX AppHub CLI offer a flexible, user-centric application mana
 
 ## 1. AppBox trade-offs due to their rootless model, and "Why not just 'fix it' with root?" 
 
-While it is technically possible to package lightweight window managers (like Openbox) or even full desktop shells (like Plasma) into an AppBox, proper session integration presents major limitations.
+While it is technically possible to package window managers (like Openbox) or even desktop shells (like Plasma) into an AppBox, proper session integration presents major limitations.
 
 1) NX AppHub CLI's and, by extension, AppBox's philosophy explicitly avoids requiring root privileges or modifying the immutable base system.
 
