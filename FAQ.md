@@ -125,7 +125,7 @@ But we do not:
 Instead, we:
 
 - Extract them, stage their binaries manually, and bundle them inside a self-contained AppBox.
-- Declaratively manage application state through YAML configuration, not through dpkg metadata.
+- Declaratively manage application state through YAML configuration, not through `dpkg` metadata.
 - Sandbox and isolate execution using Firejail or Bubblewrap.
 - Do not modify the base system to install or integrate applications.
 - Integrate applications per user, rootlessly and immutably.
@@ -141,7 +141,7 @@ But AppBoxes aren't tied to `.deb` packages as a sacred technical truth.
 
 > _Why not use RPMs, staged tarballs, or other formats instead?_
 
-The AppBox model could be adapted to work with other packaging systems, such as RPMs, APKs, EOPKGs, XBPSs, or staged tarballs. What matters most is not the source format but the reproducible, auditable, and user-centric philosophy behind how applications are built and managed.
+The AppBox model could be adapted to work with other packaging systems, such as `.rpm`, `.apk`, `.eopkg`, `.xbps`, staged tarballs, etc. What matters most is not the source format but the reproducible, auditable, and user-centric philosophy behind how applications are built and managed.
 
 However, we deliberately use Debian packages for NX AppHub CLI and NX AppHub Apps because of Nitrux's existing build systems, tooling, and ecosystem. This choice minimizes complexity, avoids redundant work, and keeps maintenance streamlined.
 
