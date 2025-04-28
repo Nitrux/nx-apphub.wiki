@@ -340,3 +340,22 @@ These choices reflect the primary target platforms for Nitrux systems and the mo
 We do not plan to support 32-bit architectures (like i386, armhf/armv7l, armel, etc.). However, we do not discard supporting other 64-bit variants (like RISC-V, ppc64le, s390x, etc.).
 
 This focus ensures NX AppHub CLI and AppBoxes remain lean, maintainable, and focused on the architectures most relevant to Nitrux.
+
+## 20. Do AppBoxes still depend on FUSE 2 like many AppImages?
+
+No, not necessarily.
+
+While AppImages traditionally use a runtime based on FUSE 2 (libfuse.so.2), NX AppHub CLI allows users to choose between two build modes:
+
+You can specify the runtime in your YAML file under the buildinfo section; see [1.1.1 Supported keys for buildinfo ](https://github.com/Nitrux/nx-apphub/wiki/YAML-Configuration-Syntax#111-supported-keys-for-buildinfo).
+
+FUSE 2 is considered obsolete and unmaintained; some distributions no longer ship it by default.
+While FUSE 2 can often still be manually installed, we recognize that users and distributions increasingly prefer FUSE 3.
+
+Adding support for the Go-based `appimagetool` brings NX AppHub CLI forward without breaking compatibility for existing setups.
+
+This approach provides:
+
+- A gradual migration path.
+- User flexibility.
+- Better alignment with future Linux distribution practices.
