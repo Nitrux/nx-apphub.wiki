@@ -17,6 +17,7 @@ Technically, yes. AppBoxes are AppImages under the hood. However, there are key 
 * AppBoxes do not embed AppImageUpdate metadata—they don't support AppImageUpdate since we do not embed update URLs in the files. Instead, updates are handled explicitly by the CLI because we believe users benefit more from predictable updates through the CLI than from per-file embedded metadata. 
 * AppBoxes are guaranteed to work on Nitrux and are integrated with Nitrux's app lifecycle management—they're tracked and managed consistently via the `nx-apphub-cli` commands.
 * AppBoxes are sandboxed by default—built to use either Firejail, Firejail+AppAmor, or Bubblewrap.
+* AppBoxes use FUSE 3.
 
 ## 3. Do AppBoxes follow the official AppImage specification?
 
@@ -341,15 +342,18 @@ We do not plan to support 32-bit architectures (like i386, armhf/armv7l, armel, 
 
 This focus ensures NX AppHub CLI and AppBoxes remain lean, maintainable, and focused on the architectures most relevant to Nitrux.
 
-## 20. Do AppBoxes still depend on FUSE 2 like many AppImages?
+## 20. Do AppBoxes require FUSE 2?
 
-No, not necessarily.
+No. AppBoxes should not require FUSE 2; their YAML should use the `go` runtime.
 
-While AppImages traditionally use a runtime based on FUSE 2 (libfuse.so.2), NX AppHub CLI allows users to choose between two build modes:
+While AppImages traditionally use a runtime based on FUSE 2 (libfuse.so.2) for compatibility purposes, the YAML definitions from NX AppHub Apps should not use the  `classic` runtime. 
+
+However, NX AppHub CLI allows users to choose between two build modes.
 
 You can specify the runtime in your YAML file under the buildinfo section; see [1.1.1 Supported keys for buildinfo ](https://github.com/Nitrux/nx-apphub/wiki/YAML-Configuration-Syntax#111-supported-keys-for-buildinfo).
 
-FUSE 2 is considered obsolete and unmaintained; some distributions no longer ship it by default.
+> _FUSE 2 is considered obsolete and unmaintained; some distributions no longer ship it by default._
+
 While FUSE 2 can often still be manually installed, we recognize that users and distributions increasingly prefer FUSE 3.
 
 Adding support for the Go-based `appimagetool` brings NX AppHub CLI forward without breaking compatibility for existing setups.
