@@ -13,7 +13,7 @@
     * [Introduction](https://github.com/Nitrux/nx-apphub/wiki/YAML-Configuration-Syntax#1-syntax-description)
         * [1. Syntax description](https://github.com/Nitrux/nx-apphub/wiki/YAML-Configuration-Syntax#1-syntax-description)
             * [1.1 Core Package Information](https://github.com/Nitrux/nx-apphub/wiki/YAML-Configuration-Syntax#11-core-package-information)
-                * [1.1.1 Supported keys for buildinfo ](https://github.com/Nitrux/nx-apphub/wiki/YAML-Configuration-Syntax#111-supported-keys-for-buildinfo)
+                * [1.1.1 Supported keys for buildinfo](https://github.com/Nitrux/nx-apphub/wiki/YAML-Configuration-Syntax#111-supported-keys-for-buildinfo)
                 * [1.1.2 Repository Information](https://github.com/Nitrux/nx-apphub/wiki/YAML-Configuration-Syntax#112-repository-information)
                     * [1.1.2.1 Supported keys for distrorepo in YAML list format.](https://github.com/Nitrux/nx-apphub/wiki/YAML-Configuration-Syntax#1121-supported-keys-for-distrorepo-in-yaml-list-format)
                     * [1.1.2.2 Example #1 - Single repository](https://github.com/Nitrux/nx-apphub/wiki/YAML-Configuration-Syntax#1122-example-1---single-repository)
