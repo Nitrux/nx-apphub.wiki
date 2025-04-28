@@ -17,7 +17,7 @@ Technically, yes. AppBoxes are AppImages under the hood. However, there are key 
 * AppBoxes do not embed AppImageUpdate metadata—they don't support AppImageUpdate since we do not embed update URLs in the files. Instead, updates are handled explicitly by the CLI because we believe users benefit more from predictable updates through the CLI than from per-file embedded metadata. 
 * AppBoxes are guaranteed to work on Nitrux and are integrated with Nitrux's app lifecycle management—they're tracked and managed consistently via the `nx-apphub-cli` commands.
 * AppBoxes are sandboxed by default—built to use either Firejail, Firejail+AppAmor, or Bubblewrap.
-* AppBoxes should use the FUSE 3 runtime `go` in their YAML definitions.
+* AppBoxes use the FUSE 3 runtime `go` in their YAML definitions.
 
 ## 3. Do AppBoxes follow the official AppImage specification?
 
