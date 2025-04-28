@@ -67,4 +67,4 @@
         * [17. Can I convert an existing AppImage into an AppBox?](https://github.com/Nitrux/nx-apphub/wiki/FAQ#17-can-i-convert-an-existing-appimage-into-an-appbox)
         * [18. Do AppBoxes handle C library compatibility?](https://github.com/Nitrux/nx-apphub/wiki/FAQ#18-do-appboxes-handle-c-library-compatibility)
         * [19. Which CPU architectures does NX AppHub CLI support for building AppBoxes](https://github.com/Nitrux/nx-apphub/wiki/FAQ#19-which-cpu-architectures-does-nx-apphub-cli-support-for-building-appboxes)
-        * [20. Do AppBoxes still depend on FUSE 2 like many AppImages?](https://github.com/Nitrux/nx-apphub/wiki/FAQ#20-do-appboxes-still-depend-on-fuse-2-like-many-appimages)
+        * [20. Do AppBoxes require FUSE 2?](https://github.com/Nitrux/nx-apphub/wiki/FAQ#20-do-appboxes-require-fuse-2)
