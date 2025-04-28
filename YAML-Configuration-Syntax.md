@@ -17,7 +17,8 @@ YAML structure (high-level)
 │   ├── distrorepo
 │   │   ├── base
 │   │   └── ppas
-│   └── deps
+│   ├── deps
+│   └── runtime
 ├── apprunconf
 │   ├── exec
 │   ├── setpath
@@ -32,7 +33,7 @@ YAML structure (high-level)
 │   ├── ro_binds
 │   └── ...
 └── integration
-    └── gui_app
+    ├── gui_app
     └── cli_app
 ```
 
@@ -44,14 +45,15 @@ The `buildinfo` section defines metadata and configuration for building the AppI
 
 ### 1.1.1 Supported keys for `buildinfo`
 
-| Key       | Type    | Description                                                      |
-|-------------|---------|------------------------------------------------------------------|
-| `name`        | string  | Name of the application                                          |
-| `version`     | string  | Version of the package (latest for newest)                       |
-| `binarypath`  | string  | Path to the app binary inside the Debian package                   |
-| `desktoppath` | string  | Path to the .desktop file inside the Debian package                |
-| `distrorepo`  | list or object | Either a flat list of repositories or an object with `base` and optional `ppas` fields |
-| `deps`        | list    | List of Debian dependencies (as strings or objects with name and repo)                |
+| Key          | Type           | Description                                                                                   |
+|--------------|----------------|-----------------------------------------------------------------------------------------------|
+| `name`       | string          | Name of the application                                                                      |
+| `version`    | string          | Version of the package                                                                        |
+| `binarypath` | string          | Path to the application binary inside the Debian package (e.g., `/usr/bin/nano`)              |
+| `desktoppath`| string          | Path to the `.desktop` file inside the Debian package (optional, used if needed)              |
+| `distrorepo` | list or object  | Either a flat list of repositories or an object with `base` and optional `ppas` sections      |
+| `deps`       | list            | List of Debian package dependencies (as strings or as objects with `name` and `repo` fields) |
+| `runtime`    | string          | AppImage runtime type: `classic` (FUSE 2) or `go` (FUSE 3)                                   |
 
 ### 1.1.2 Repository Information
 
