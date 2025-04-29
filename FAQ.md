@@ -370,11 +370,17 @@ This approach provides:
 
 For context, here's how much space different runtimes save using the same Inkscape AppDir (314.0 MiB uncompressed):
 
-| Format                        | Size      | Reduction from AppDir | Compression Algorithm | Block Size | Startup  |
-|-------------------------------|-----------|-----------------------|-----------------------|------------|----------|
-| Uncompressed AppDir           | 314.0 MiB | —                     | —                     | —          | 00:01.03 |
-| FUSE 2 + SquashFS (`classic`) | 91.18 MiB | ↓ ~71%                | Gzip                  | 131072     | 00:01.56 |
-| FUSE 3 + SquashFS (`go`)      | 75.86 MiB | ↓ ~76%                | Zstd                  | 1048576    | 00:01.61 |
-| DwarFS (uruntime)             | 61.98 MiB | ↓ ~80%                | Zstd                  | 4194300    | 00:01.23 |
+| Format                        | Size      | Reduction from AppDir | Compression Algorithm | Block Size | Startup Time | Startup Time vs Uncompressed AppDir |
+|-------------------------------|-----------|-----------------------|-----------------------|------------|--------------|------------------------|
+| Uncompressed AppDir           | 314.0 MiB | —                     | —                     | —          | 00:01.03     | —                      |
+| FUSE 2 + SquashFS (`classic`) | 91.18 MiB | ↓ ~71%                | Gzip                  | 131072     | 00:01.56     | +51% (slower)          |
+| FUSE 3 + SquashFS (`go`)      | 75.86 MiB | ↓ ~76%                | Zstd                  | 1048576    | 00:01.61     | +56% (slower)          |
+| DwarFS (`uruntime`)             | 61.98 MiB | ↓ ~80%                | Zstd                  | 4194300    | 00:01.23     | +19% (slower)          |
 
-These results highlight the benefit of migrating away from FUSE 2 and optionally adopting DwarFS for even better compression.
+These results highlight the benefits of migrating away from FUSE 2 and optionally adopting DwarFS for an even better compression-to-startup time ratio.
+
+While compressed AppImages introduce some startup overhead compared to running the application directly from an uncompressed AppDir, this tradeoff is intentional and beneficial.
+
+Compression significantly reduces disk space usage, download size, and distribution bandwidth.
+
+The slight delay on the first launch is generally outweighed by the convenience, reproducibility, and efficiency—especially on systems with modern I/O or SSDs, where the impact is minimal.
