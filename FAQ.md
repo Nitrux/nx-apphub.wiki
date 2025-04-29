@@ -41,9 +41,11 @@ Ensuring portability requires additional testing steps using other target Linux 
 
 ----
 
-It's important to understand how the portability aspect of an AppImage works; whatever is not in the root directory of the target Linux distribution must be included in the AppImage. Since Nitrux already includes a lot of stuff, like libraries, the number of necessary files in the AppImage to work in Nitrux is less. 
+It's important to understand how the portability aspect of an AppImage works; whatever is not in the root directory of the target Linux distribution must be included in the AppImage.
 
-For evident reasons, we cannot know or guarantee the content of the root directory of other Linux distributions; thus, other Linux distributions are likely not to include the same files in their root; therefore, while a YAML file creates an AppImage that works in Nitrux, ergo, it's an AppBox, the same AppImage may not work in other Linux distributions immediately.
+For evident reasons, we cannot know or guarantee the content of the root directory of other Linux distributions; thus, other Linux distributions are likely not to include the same files in their root.
+
+Since Nitrux already includes many libraries, the number of files necessary for the AppImage to work in Nitrux is less; therefore, while a YAML file creates an AppImage that prioritizes Nitrux—ergo, it's an AppBox—the same AppImage may not work in other Linux distributions immediately.
 
 ## 5. Can I rename an AppBox?
 
