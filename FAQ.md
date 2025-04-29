@@ -346,7 +346,7 @@ This focus ensures NX AppHub CLI and AppBoxes remain lean, maintainable, and foc
 
 No. AppBoxes should not require FUSE 2; their YAML should use a FUSE 3 runtime (either `go` or `uruntime`).
 
-While AppImages traditionally use a runtime based on FUSE 2 (libfuse.so.2) for compatibility purposes, the YAML definitions from NX AppHub Apps should not use the  `classic` runtime. 
+While AppImages traditionally use a runtime based on FUSE 2 (`libfuse.so.2`) for compatibility purposes, the YAML definitions from NX AppHub Apps should not use the  `classic` runtime. 
 
 However, NX AppHub CLI allows users to choose between two build modes.
 
@@ -363,3 +363,18 @@ This approach provides:
 - A gradual migration path.
 - User flexibility.
 - Better alignment with future Linux distribution practices.
+
+***
+
+**Compression efficiency by runtime: FUSE 2/3+SquashFS vs FUSE 3+DwarFS**
+
+For context, here's how much space different runtimes save using the same Inkscape AppDir (314.0 MiB uncompressed):
+
+| Format                        | Size      | Reduction from AppDir | Compression Algorithm |
+|-------------------------------|-----------|-----------------------|-----------------------|
+| Uncompressed AppDir           | 314.0 MiB | —                     | —                     |
+| FUSE 2 + SquashFS (`classic`) | 91.18 MiB | ↓ ~71%                | Gzip                  |
+| FUSE 3 + SquashFS (`go`)      | 75.86 MiB | ↓ ~76%                | Zstd                  |
+| DwarFS (uruntime)             | 59.64 MiB | ↓ ~81%                | Zstd                  |
+
+These results highlight the benefit of migrating away from FUSE 2 and optionally adopting DwarFS for even better compression.
