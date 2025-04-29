@@ -308,15 +308,15 @@ An AppBox intentionally avoids this opacity by building locally, cleanly, and de
 
 The correct way to address the need for an application to be managed by NX AppHub CLI is to create a YAML definition and contribute it to the apps repository; see [NX AppHub Apps → Contributing](https://github.com/Nitrux/nx-apphub-apps?tab=readme-ov-file#contributing); not by trying to game the system.
 
-## 18. Do AppBoxes handle C library compatibility?
+## 18. Does NX AppHub CLI handle C library compatibility?
 
-No. AppBoxes do not attempt to enforce or guarantee C library compatibility across different Linux distributions.
+No. NX AppHub CLI does not attempt to enforce or guarantee C library compatibility across different Linux distributions.
 
-Unlike traditional AppImage practices that aim to target the "lowest common denominator" (e.g., building for the oldest supported Ubuntu LTS release), NX AppHub CLI and AppBoxes are designed specifically for Nitrux.
+Unlike traditional AppImage practices that aim to target the "lowest common denominator" (e.g., building for the oldest supported Ubuntu LTS release), NX AppHub CLI and AppBoxes are designed to guarantee a self-contained application bundle that prioritizes Nitrux.
 
 - AppBoxes target the C library and system environment provided in Nitrux (GNU C Library).
 - AppBoxes do not bundle alternative `libc` implementations like `musl` or older versions of `glibc`.
-- NX AppHub CLI does not enforce compatibility workarounds for non-Nitrux distributions.
+- NX AppHub CLI does not enforce compatibility workarounds for other distributions, such as those using an older version of the GNU C Library than the version we use in Nitrux; ergo, AppBoxes prioritize Nitrux.
 
 This is intentional.
 
@@ -335,7 +335,7 @@ Additionally, by not attempting to solve cross-distro compatibility, NX AppHub C
 
 **TL;DR**
 
-AppBoxes are designed first for Nitrux. Their ability to run on other Linux distributions is purely incidental—not a priority, guarantee, or part of the project goals.
+AppBoxes are intended to guarantee Nitrux users of functional, trusted applications. Their ability to run on other Linux distributions is purely incidental—not a priority, guarantee, or part of the project goals.
 
 ## 19. Which CPU architectures does NX AppHub CLI support for building AppBoxes?
 
@@ -360,9 +360,9 @@ However, NX AppHub CLI allows users to choose between two build modes.
 
 You can specify the runtime in your YAML file under the buildinfo section; see [1.1.1 Supported keys for buildinfo](https://github.com/Nitrux/nx-apphub/wiki/YAML-Configuration-Syntax#111-supported-keys-for-buildinfo).
 
-> _FUSE 2 is considered obsolete and unmaintained; some distributions no longer ship it by default._
+> _⚠️ Important: FUSE 2 is considered obsolete and unmaintained; some distributions no longer ship it by default._
 
-While FUSE 2 can often still be manually installed, we recognize that users and distributions increasingly prefer FUSE 3.
+While FUSE 2 can often still be manually installed, we recognize that users and distributions increasingly prefer FUSE 3. Nitrux includes FUSE 2 for compatibility purposes with external AppImages.
 
 Adding support for the Go-based `appimagetool` and `uruntime` advances NX AppHub CLI without breaking compatibility with existing setups.
 
@@ -372,11 +372,10 @@ This approach provides:
 - User flexibility.
 - Better alignment with future Linux distribution practices.
 
-***
+For context, here's how much space different runtimes save using the same Inkscape AppDir (314.0 MiB uncompressed); here's a side-by-side comparison:
 
-**Compression efficiency by runtime: FUSE 2/3+SquashFS vs FUSE 3+DwarFS**
+### 20.1 Compression efficiency by runtime: FUSE 2/3+SquashFS vs FUSE 3+DwarFS
 
-For context, here's how much space different runtimes save using the same Inkscape AppDir (314.0 MiB uncompressed):
 
 | Format                        | Size      | Reduction from AppDir | Compression Algorithm | Block Size | Startup Time | Startup Time vs Uncompressed AppDir |
 |-------------------------------|-----------|-----------------------|-----------------------|------------|--------------|-------------------------------------|
@@ -384,6 +383,8 @@ For context, here's how much space different runtimes save using the same Inksca
 | FUSE 2 + SquashFS (`classic`) | 91.18 MiB | ↓ ~71%                | Gzip                  | 131072     | 00:01.56     | +51% (slower)                       |
 | FUSE 3 + SquashFS (`go`)      | 75.86 MiB | ↓ ~76%                | Zstd                  | 1048576    | 00:01.61     | +56% (slower)                       |
 | FUSE 3+ DwarFS (`uruntime`)   | 61.98 MiB | ↓ ~80%                | Zstd                  | 4194300    | 00:01.23     | +19% (slower)                       |
+
+***
 
 These results highlight the benefits of migrating away from FUSE 2 and optionally adopting DwarFS for an even better compression-to-startup time ratio.
 
