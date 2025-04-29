@@ -166,13 +166,21 @@ You can still use external AppImages in Nitrux, but they won't be managed or int
 
 We're not deprecating external AppImages—we're adopting AppBoxes as a structured, Nitrux-first way to use them.
 
-## 13. Can NX AppHub CLI download existing AppImages from other sources, such as the developer website or GitHub Releases?
+## 13. Does NX AppHub CLI download existing AppImages from other sources, such as the developer website or GitHub Releases?
 
 No. NX AppHub CLI does not fetch AppImages from external sources. It doesn't download binaries—it builds them.
 
 NX AppHub CLI uses YAML definitions to stage `.deb` packages into an AppDir. The result is a structured, predictable AppImage bundle tailored for Nitrux, not a wrapper around third-party binaries.
 
 You may use another AppImage tool to manage existing AppImages, but NX AppHub CLI is not designed to work like that.
+
+***
+
+While NX AppHub CLI supports running commands through apprunconf.prebuild_commands, this feature is intended for configuration steps, not for downloading standalone binaries.
+
+Attempting to build an AppImage by downloading a portable binary complicates the process unnecessarily, requiring manual staging of missing files, libraries, environment adjustments, and integrations that NX AppHub CLI normally handles automatically via .deb packages.
+
+Following the intended workflow — building AppImages from distribution packages — ensures simplicity, reliability, and full integration with the Nitrux system environment.
 
 ## 14. Do AppBoxes support sandboxing?
 
