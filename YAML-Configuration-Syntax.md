@@ -260,7 +260,11 @@ sandbox:
 
 #### 1.1.4.2 Firejail
 
-When set to `firejail`, the application is launched using Firejail with a default sandboxing profile. 
+When set to `firejail`, the application is launched using Firejail with a default sandboxing profile.
+
+> _⚠️ Important: Firejail is a SUID binary, while it enables powerful sandboxing features, it can lead to privilege escalation if exploited. Firejail is **not** inherently bad, but it's a powerful, sharp tool, and it cuts both ways, but anything using SUID root is inherently dangerous._
+>
+> _♦ Information: Nitrux 4.0.0 and newer, apply an AppArmor profile to Firejail itself to limit what Firejail is allowed to do, even when it runs as a SUID root binary. This does mitigate the risk of privilege escalation from a Firejail vulnerability._
 
 To enhance security, you can optionally specify an AppArmor profile using the `aa_profile` key. This profile must match the executable name inside the AppImage or be set to `none` to turn off AppArmor integration. 
 
