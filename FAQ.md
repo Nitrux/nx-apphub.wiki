@@ -16,8 +16,8 @@ Technically, yes. AppBoxes are AppImages under the hood. However, there are key 
 * AppBoxes are built using prebuilt packages (e.g., Debian packages), not from source code. They are assembled by extracting and staging `.deb` files into an AppDir.
 * AppBoxes do not embed AppImageUpdate metadata—they don't support AppImageUpdate since we do not embed update URLs in the files. Instead, updates are handled explicitly by the CLI because we believe users benefit more from predictable updates through the CLI than from per-file embedded metadata. 
 * AppBoxes are guaranteed to work on Nitrux and are integrated with Nitrux's app lifecycle management—they're tracked and managed consistently via the `nx-apphub-cli` commands.
-* AppBoxes are sandboxed by default—built to use either Firejail, Firejail+AppAmor, or Bubblewrap.
-* AppBoxes use the FUSE 3 runtime (`go`) in their YAML definitions.
+* AppBoxes are sandboxed by default and are built to use either Firejail, Firejail+AppAmor, or Bubblewrap.
+* AppBoxes use a FUSE 3 runtime (`go` or `uruntime`) in their YAML definitions.
 
 ## 3. Do AppBoxes follow the official AppImage specification?
 
@@ -29,13 +29,13 @@ AppBoxes intentionally diverge from several of the upstream suggestions, includi
 
 - Not targeting ancient baseline Linux distributions—we prioritize Nitrux, which already includes modern shared libraries.
 
-Our goal is reliability and integration in Nitrux, not adherence to cross-distro compatibility heuristics. We believe AppImage is a flexible format and use it in a way that best serves our Linux distribution—even if that diverges from upstream guidance.
+Our goal in Nitrux is reliability and integration, not adherence to cross-distro compatibility heuristics. We believe AppImage is a flexible format and use it in a way that best serves our Linux distribution—even if that diverges from upstream guidance.
 
 ## 4. Do AppBoxes work on other Linux distributions?
 
 Technically, they should. However, the YAML files in the curated apps repository are guaranteed to generate an AppImage specifically functional in Nitrux, ergo, an AppBox.
 
-However, nothing about NX AppHub CLI "locks" them to Nitrux and from working elsewhere. The goal is reliability and integration within Nitrux, not portability as a universal rule. The AppImages might still be portable in practice, but it's not the project's priority.
+However, nothing about NX AppHub CLI "locks" them to Nitrux and from working elsewhere. The goal is reliability and integration within Nitrux, not portability as a universal rule. The AppImages might still be portable, but it's not the project's priority.
 
 Ensuring portability requires additional testing steps using other target Linux distributions; see [5.1 Ensuring AppImage Portability](https://github.com/Nitrux/nx-apphub/wiki/Troubleshooting#51-ensuring-appimage-portability).
 
@@ -154,9 +154,9 @@ No. NX AppHub CLI only manages AppBoxes.
 
 The CLI does not track, update, or integrate existing AppImages downloaded from websites or built manually. Although they may still run on Nitrux, they fall outside the scope of what we design NX AppHub CLI to manage.
 
-If you'd like NX AppHub CLI to manage an AppImage, you must create a YAML file that builds it as an AppBox for Nitrux and contribute it to the curated apps repository. To contribute a functional YAML to the curated apps repository see [NX AppHub Apps → Contributing](https://github.com/Nitrux/nx-apphub-apps?tab=readme-ov-file#contributing).
+If you'd like NX AppHub CLI to manage an AppImage, you must create a YAML file that builds it as an AppBox for Nitrux and contribute it to the curated apps repository. To contribute a functional YAML to the curated apps repository, see [NX AppHub Apps → Contributing](https://github.com/Nitrux/nx-apphub-apps?tab=readme-ov-file#contributing).
 
-Renaming an AppImage to make it look like an AppBox will not make it manageable by NX AppHub CLI.
+Renaming an AppImage to look like an AppBox will not make it manageable by the NX AppHub CLI.
 
 ## 12. Will my existing AppImages conflict with AppBoxes?
 
@@ -180,7 +180,7 @@ Yes. When creating a YAML for an AppBox, the user can sandbox the application by
 
 - Other AppImages typically rely on tools like `appimaged` to sandbox them during integration. These tools create a `.desktop` launcher that runs the AppImage using Firejail with a generic AppImage profile.
 
-- AppBoxes, by contrast, declare a sandbox policy (e.g., Firejail or Bubblewrap) during the build process. The resulting AppBox runs with that sandbox when launched, meaning the binary inside the bundle is executed with the sandbox, not the AppBox.
+- AppBoxes, by contrast, declare a sandbox policy (e.g., Firejail or Bubblewrap) during the build process. When launched, the resulting AppBox runs with that sandbox, meaning the binary inside the bundle is executed with the sandbox, not the AppBox.
 
 The previous means sandboxing is declarative—but with one major difference:
 
@@ -204,7 +204,7 @@ NX AppHub CLI is not "just" an "AppImage manager." Unlike tools that aim to aggr
 
 It treats AppImages as a format for distributing declaratively built applications, not as a random executable collection.
 
-While it is true that traditional AppImages (and by extension, AppBoxes) do not require a package management interface, NX AppHub CLI introduces one intentionally:
+While it is true that traditional AppImages (and, by extension, AppBoxes) do not require a package management interface, NX AppHub CLI introduces one intentionally:
 
 - To provide a familiar, structured, and predictable experience in a modern Linux distribution context.
 
@@ -221,8 +221,8 @@ For example, to clarify how this differs from other general-purpose tools such a
 | **Purpose**                 | Build and manage AppBoxes (Nitrux-first AppImages)                                               | Manage AppImages                                                                             | Manage AppImages and portable binaries (e.g., tarballs, static builds)                                |
 | **Application Source**      | YAML-defined builds from [NX AppHub Apps](https://github.com/Nitrux/nx-apphub-apps)              | AppImages from [AppImage Catalog](https://appimage.github.io/) and [AppImage catalog v2](https://g.srev.in/get-appimage), direct-link URLs or GitHub Releases artifacts, and local files | Shell scripts from [AM database](https://portable-linux-apps.github.io/apps) fetching upstream or third-party AppImages or portable binaries |
 | **AppImage Strategy**       | Locally built from staged `.deb` packages                                                        | Downloaded as-is from upstream developers or GitHub Releases artifacts or local files        | Downloaded as-is from upstream developers or GitHub Releases artifacts                                |
-| **Package Philosophy**      | AppImages as declarative, reproducible delivery mechanism for applications in Nitrux             | AppImages as convenient provided binaries for any Linux distribution                         | AppImages and portable binaries as convenient provided binaries for any Linux distribution            |
-| **Installation Model**      | Standarized local user installation path; Desktop integration via [NX AppHub Daemon](https://github.com/Nitrux/nx-apphubd) | Customizable local user installation path; built-in integration method via internal logic in `zap` | Customizable local user installation path or system-wide installation path; may invoke `sudo`; Desktop integration via internal logic in AM/AppMan |
+| **Package Philosophy**      | AppImages as a declarative, reproducible delivery mechanism for applications in Nitrux             | AppImages as convenient provided binaries for any Linux distribution                         | AppImages and portable binaries as convenient provided binaries for any Linux distribution            |
+| **Installation Model**      | Standardized local user installation path; Desktop integration via [NX AppHub Daemon](https://github.com/Nitrux/nx-apphubd) | Customizable local user installation path; built-in integration method via internal logic in `zap` | Customizable local user installation path or system-wide installation path; may invoke `sudo`; Desktop integration via internal logic in AM/AppMan |
 | **Build Reproducibility**   | Fully rebuildable AppBoxes via YAML spec; AppDir linter, YAML template, and metadata generation capabilities | None built-in; uses prebuilt AppImages                                           | None built-in; uses prebuilt AppImages and portable binaries                                         |
 | **Sandboxing**              | Declarative: Firejail (+ optional AppArmor) or Bubblewrap, defined per build; Optional for personal use but required for [NX AppHub Apps](https://github.com/Nitrux/nx-apphub-apps)             | None built-in                                                                                         | Optional: via [aisap](https://github.com/mgord9518/aisap) (Bubblewrap profiles) for AppImages         |
 | **Update Mechanism**        | CLI-managed updates (no AppImageUpdate metadata required) using YAML definitions; Local backups are created during the update process | AppImageUpdate metadata compatible via `zapd`; AppImages are downloaded from the available source in its internal database and replaced; No local backups are created during the update process | Script-driven via an AM/AppMan self-generated script called AM-Updater, uses AppImageUpdate or downloaded from the specified source in their install scripts and replaced; Local backups are created during the update process |
@@ -240,7 +240,7 @@ By contrast, utilities such as AM/AppMan and Zap are general-purpose tools that 
 
 **TL;DR**
 
-The difference isn't just technical—it's architectural. NX AppHub CLI aims to redefine the management of self-contained apps in a Nitrux-first context. These tools are diametrically different in both purpose and philosophy.
+The difference isn't just technical—it's architectural. NX AppHub CLI aims to redefine the management of self-contained apps in a Nitrux-first context. These tools are diametrically different in purpose and philosophy.
 
 ## 16. Why does NX AppHub CLI build AppImages? I've heard they are "insecure" and "badly maintained"? Wouldn't an AppBox inherit these defects?
 
@@ -264,7 +264,7 @@ With AppBox, we articulate a philosophically coherent position around the AppIma
 
 > _One of the characteristics of the AppImage format is its emphasis on decentralization, as its creator strongly advocates. While this philosophy promotes freedom and flexibility, critics argue that it also weakens the traditional chain of trust, making provenance and maintenance harder to guarantee._
 
-We preserve the original spirit of why AppImages (and by extension, AppBoxes) are compelling.
+We preserve the original spirit of why AppImages (and, by extension, AppBoxes) are compelling.
 
 | System                   | Philosophy                                                            |
 |--------------------------|-----------------------------------------------------------------------|
@@ -290,7 +290,7 @@ At the same time, it reinforces Nitrux's ethos of root immutability and user-cen
 
 No. AppBoxes can't be "repacked," "converted," or renamed from existing AppImages, as mentioned in [5. Can I rename an AppBox?](https://github.com/Nitrux/nx-apphub/wiki/FAQ#5-can-i-rename-an-appbox).
 
-> _We don't develop NX AppHub CLI with support for doing this in mind._
+> _We don't develop NX AppHub CLI with support for this in mind._
 
 An AppBox differs from other AppImages from a design and philosophical standpoint by being built from scratch using staged Debian packages based on a declarative YAML configuration. This design ensures that every AppBox is reproducible, auditable, and built from trusted sources.
 
@@ -298,7 +298,7 @@ Given that, we can't guarantee or validate the build processes of external AppIm
 
 An AppBox intentionally avoids this opacity by building locally, cleanly, and declaratively.
 
-The correct way to address the need for an application to be managed by NX AppHub CLI is to create a YAML definition and contribute it to the apps repository; see [NX AppHub Apps → Contributing](https://github.com/Nitrux/nx-apphub-apps?tab=readme-ov-file#contributing); not trying to game the system.
+The correct way to address the need for an application to be managed by NX AppHub CLI is to create a YAML definition and contribute it to the apps repository; see [NX AppHub Apps → Contributing](https://github.com/Nitrux/nx-apphub-apps?tab=readme-ov-file#contributing); not by trying to game the system.
 
 ## 18. Do AppBoxes handle C library compatibility?
 
@@ -319,7 +319,7 @@ As explained in [NX AppHub Apps → FAQ → 2. Is the goal of NX AppHub Apps to 
 We focus on Nitrux because we know Nitrux: how it's built, its philosophy, and its usage model.
 AppBoxes are a solution for Nitrux, not a generic solution for other Linux distributions.
 
-Additionally, by not attempting to solve cross-distro compatibility, NX AppHub CLI and AppBoxes maintain:
+Additionally, by not attempting to solve cross-distro compatibility, NX AppHub CLI and AppBoxes maintain the following:
 
 - A simpler codebase that is easier to maintain.
 - A clearer, predictable system model without unpredictable behavior across unknown environments.
@@ -344,7 +344,7 @@ This focus ensures NX AppHub CLI and AppBoxes remain lean, maintainable, and foc
 
 ## 20. Do AppBoxes require FUSE 2?
 
-No. AppBoxes should not require FUSE 2; their YAML should use the `go` runtime.
+No. AppBoxes should not require FUSE 2; their YAML should use a FUSE 3 runtime (either `go` or `uruntime`).
 
 While AppImages traditionally use a runtime based on FUSE 2 (libfuse.so.2) for compatibility purposes, the YAML definitions from NX AppHub Apps should not use the  `classic` runtime. 
 
@@ -356,7 +356,7 @@ You can specify the runtime in your YAML file under the buildinfo section; see [
 
 While FUSE 2 can often still be manually installed, we recognize that users and distributions increasingly prefer FUSE 3.
 
-Adding support for the Go-based `appimagetool` brings NX AppHub CLI forward without breaking compatibility for existing setups.
+Adding support for the Go-based `appimagetool` and `uruntime` advances NX AppHub CLI without breaking compatibility with existing setups.
 
 This approach provides:
 
