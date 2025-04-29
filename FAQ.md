@@ -344,7 +344,7 @@ This focus ensures NX AppHub CLI and AppBoxes remain lean, maintainable, and foc
 
 ## 20. Which runtimes and compression formats do AppBoxes use?
 
-No. AppBoxes should not require FUSE 2; their YAML should use a FUSE 3 runtime (either `go` or `uruntime`).
+NX AppHub CLI offers a selection of multiple runtimes, these runtimes use FUSE 2 or FUSE 3 with varying levels of compression when building AppImages. However, AppBoxes, per our definition, should not require FUSE 2; their YAML files should use a FUSE 3 runtime (either `go` or `uruntime`).
 
 While AppImages traditionally use a runtime based on FUSE 2 (`libfuse.so.2`) for compatibility purposes, the YAML definitions from NX AppHub Apps should not use the  `classic` runtime. 
 
