@@ -342,7 +342,7 @@ We do not plan to support 32-bit architectures (like i386, armhf/armv7l, armel, 
 
 This focus ensures NX AppHub CLI and AppBoxes remain lean, maintainable, and focused on the architectures most relevant to Nitrux.
 
-## 20. Do AppBoxes require FUSE 2?
+## 20. Which runtimes and compression formats do AppBoxes use?
 
 No. AppBoxes should not require FUSE 2; their YAML should use a FUSE 3 runtime (either `go` or `uruntime`).
 
