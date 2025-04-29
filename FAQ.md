@@ -13,7 +13,7 @@ Any AppImage manually built, downloaded from elsewhere, or renamed isn't conside
 Technically, yes. AppBoxes are AppImages under the hood. However, there are key differences:
 
 * AppBoxes are built using NX AppHub CLI using curated YAML specs from a Git-based repository—the user does not manually assemble them.
-* AppBoxes are built using prebuilt packages (e.g., Debian packages), not from source code. They are assembled by extracting and staging `.deb` files into an AppDir.
+* AppBoxes are built using prebuilt packages (e.g., Debian packages), not from source code. They are assembled by extracting and staging trusted `.deb` files into an AppDir.
 * AppBoxes do not embed AppImageUpdate metadata—they don't support AppImageUpdate since we do not embed update URLs in the files. Instead, updates are handled explicitly by the CLI because we believe users benefit more from predictable updates through the CLI than from per-file embedded metadata. 
 * AppBoxes are guaranteed to work on Nitrux and are integrated with Nitrux's app lifecycle management—they're tracked and managed consistently via the `nx-apphub-cli` commands.
 * AppBoxes are sandboxed by default and are built to use either Firejail, Firejail+AppAmor, or Bubblewrap.
@@ -371,11 +371,11 @@ This approach provides:
 For context, here's how much space different runtimes save using the same Inkscape AppDir (314.0 MiB uncompressed):
 
 | Format                        | Size      | Reduction from AppDir | Compression Algorithm | Block Size | Startup Time | Startup Time vs Uncompressed AppDir |
-|-------------------------------|-----------|-----------------------|-----------------------|------------|--------------|------------------------|
-| Uncompressed AppDir           | 314.0 MiB | —                     | —                     | —          | 00:01.03     | —                      |
-| FUSE 2 + SquashFS (`classic`) | 91.18 MiB | ↓ ~71%                | Gzip                  | 131072     | 00:01.56     | +51% (slower)          |
-| FUSE 3 + SquashFS (`go`)      | 75.86 MiB | ↓ ~76%                | Zstd                  | 1048576    | 00:01.61     | +56% (slower)          |
-| DwarFS (`uruntime`)             | 61.98 MiB | ↓ ~80%                | Zstd                  | 4194300    | 00:01.23     | +19% (slower)          |
+|-------------------------------|-----------|-----------------------|-----------------------|------------|--------------|-------------------------------------|
+| Uncompressed AppDir           | 314.0 MiB | —                     | —                     | —          | 00:01.03     | —                                   |
+| FUSE 2 + SquashFS (`classic`) | 91.18 MiB | ↓ ~71%                | Gzip                  | 131072     | 00:01.56     | +51% (slower)                       |
+| FUSE 3 + SquashFS (`go`)      | 75.86 MiB | ↓ ~76%                | Zstd                  | 1048576    | 00:01.61     | +56% (slower)                       |
+| FUSE 3+ DwarFS (`uruntime`)   | 61.98 MiB | ↓ ~80%                | Zstd                  | 4194300    | 00:01.23     | +19% (slower)                       |
 
 These results highlight the benefits of migrating away from FUSE 2 and optionally adopting DwarFS for an even better compression-to-startup time ratio.
 
@@ -384,3 +384,11 @@ While compressed AppImages introduce some startup overhead compared to running t
 Compression significantly reduces disk space usage, download size, and distribution bandwidth.
 
 The slight delay on the first launch is generally outweighed by the convenience, reproducibility, and efficiency—especially on systems with modern I/O or SSDs, where the impact is minimal.
+
+## 21. Can I use PPAs in NX AppHub CLI?
+
+Yes. NX appHub CLI supports using PPAs when building AppImages. You can define them in your YAML file under the `buildinfo.distrorepo.ppas` section.
+
+However, YAML definitions submitted to the curated NX AppHub Apps repository must not use PPAs. Our definition of an AppBox is based on reproducibility and trust: builds must rely on trusted distribution repositories; see [10. Aren't AppBoxes just Debian packages repackaged as AppImages?](https://github.com/Nitrux/nx-apphub/wiki/FAQ#10-arent-appboxes-just-debian-packages-repackaged-as-appimages) and [16. Why does NX AppHub CLI build AppImages? I've heard they are "insecure" and "badly maintained"? Wouldn't an AppBox inherit these defects?](https://github.com/Nitrux/nx-apphub/wiki/FAQ#16-why-does-nx-apphub-cli-build-appimages-ive-heard-they-are-insecure-and-badly-maintained-wouldnt-an-appbox-inherit-these-defects).
+
+While PPAs can be useful for local builds, they are third-party sources and fall outside the trust scope of official distribution archives.
