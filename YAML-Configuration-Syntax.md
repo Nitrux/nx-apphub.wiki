@@ -53,7 +53,7 @@ The `buildinfo` section defines metadata and configuration for building the AppI
 | `desktoppath`| string          | Path to the `.desktop` file inside the Debian package (optional, used if needed)              |
 | `distrorepo` | list or object  | Either a flat list of repositories or an object with `base` and optional `ppas` sections      |
 | `deps`       | list            | List of Debian package dependencies (as strings or as objects with `name` and `repo` fields) |
-| `runtime`    | string          | AppImage runtime to use when packaging: classic (FUSE 2/SquashFs), go (FUSE 3/SquashFS), or uruntime (FUSE 3/DwarFS)                                   |
+| `runtime`    | string          | AppImage runtime to use when packaging: `classic` (FUSE 2/SquashFs), `go` (FUSE 3/SquashFS), or `uruntime` (FUSE 3/DwarFS)                                   |
 
 ### 1.1.2 Repository Information
 
