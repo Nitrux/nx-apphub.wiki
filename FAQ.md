@@ -396,7 +396,7 @@ The slight delay on the first launch is generally outweighed by the convenience,
 
 ## 21. Can I use PPAs in NX AppHub CLI?
 
-Yes. NX appHub CLI supports using PPAs when building AppImages. You can define them in your YAML file under the `buildinfo.distrorepo.ppas` section.
+Yes. NX AppHub CLI supports using PPAs when building AppImages. You can define them in your YAML file under the `buildinfo.distrorepo.ppas` section.
 
 However, YAML definitions submitted to the curated NX AppHub Apps repository must not use PPAs. We base our definition of an AppBox on reproducibility and trust: builds must rely on trusted distribution repositories; see [10. Aren't AppBoxes just Debian packages repackaged as AppImages?](https://github.com/Nitrux/nx-apphub/wiki/FAQ#10-arent-appboxes-just-debian-packages-repackaged-as-appimages) and [16. Why does NX AppHub CLI build AppImages? I've heard they are "insecure" and "badly maintained"? Wouldn't an AppBox inherit these defects?](https://github.com/Nitrux/nx-apphub/wiki/FAQ#16-why-does-nx-apphub-cli-build-appimages-ive-heard-they-are-insecure-and-badly-maintained-wouldnt-an-appbox-inherit-these-defects).
 
