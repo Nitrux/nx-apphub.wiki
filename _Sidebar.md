@@ -68,3 +68,4 @@
         * [18. Do AppBoxes handle C library compatibility?](https://github.com/Nitrux/nx-apphub/wiki/FAQ#18-do-appboxes-handle-c-library-compatibility)
         * [19. Which CPU architectures does NX AppHub CLI support for building AppBoxes](https://github.com/Nitrux/nx-apphub/wiki/FAQ#19-which-cpu-architectures-does-nx-apphub-cli-support-for-building-appboxes)
         * [20. Which runtimes and compression formats do AppBoxes use?](https://github.com/Nitrux/nx-apphub/wiki/FAQ#20-which-runtimes-and-compression-formats-do-appboxes-use)
+        * [21. Can I use PPAs in NX AppHub CLI?]()
