@@ -370,11 +370,11 @@ This approach provides:
 
 For context, here's how much space different runtimes save using the same Inkscape AppDir (314.0 MiB uncompressed):
 
-| Format                        | Size      | Reduction from AppDir | Compression Algorithm |
-|-------------------------------|-----------|-----------------------|-----------------------|
-| Uncompressed AppDir           | 314.0 MiB | —                     | —                     |
-| FUSE 2 + SquashFS (`classic`) | 91.18 MiB | ↓ ~71%                | Gzip                  |
-| FUSE 3 + SquashFS (`go`)      | 75.86 MiB | ↓ ~76%                | Zstd                  |
-| DwarFS (uruntime)             | 59.64 MiB | ↓ ~81%                | Zstd                  |
+| Format                        | Size      | Reduction from AppDir | Compression Algorithm | Block Size | Startup  |
+|-------------------------------|-----------|-----------------------|-----------------------|------------|----------|
+| Uncompressed AppDir           | 314.0 MiB | —                     | —                     | —          |          |
+| FUSE 2 + SquashFS (`classic`) | 91.18 MiB | ↓ ~71%                | Gzip                  | 131072     | 00:01.56 |
+| FUSE 3 + SquashFS (`go`)      | 75.86 MiB | ↓ ~76%                | Zstd                  | 1048576    | 00:01.61 |
+| DwarFS (uruntime)             | 61.98 MiB | ↓ ~80%                | Zstd                  | 4194300    | 00:01.23 |
 
 These results highlight the benefit of migrating away from FUSE 2 and optionally adopting DwarFS for even better compression.
