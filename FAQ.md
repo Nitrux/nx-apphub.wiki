@@ -176,11 +176,11 @@ You may use another AppImage tool to manage existing AppImages, but NX AppHub CL
 
 ***
 
-While NX AppHub CLI supports running commands through apprunconf.prebuild_commands, this feature is intended for configuration steps, not for downloading standalone binaries.
+While NX AppHub CLI supports running commands through `apprunconf.prebuild_commands`, this feature is intended for configuration steps, not for downloading standalone binaries.
 
-Attempting to build an AppImage by downloading a portable binary complicates the process unnecessarily, requiring manual staging of missing files, libraries, environment adjustments, and integrations that NX AppHub CLI normally handles automatically via .deb packages.
+Attempting to build an AppImage by downloading a portable binary complicates the process unnecessarily, requiring manual staging of missing files, libraries, environment adjustments, and integrations that NX AppHub CLI normally handles automatically via Debian packages.
 
-Following the intended workflow — building AppImages from distribution packages — ensures simplicity, reliability, and full integration with the Nitrux system environment.
+Following the intended workflow—building AppImages from distribution packages—ensures simplicity, reliability, and full integration with the Nitrux system environment.
 
 ## 14. Do AppBoxes support sandboxing?
 
