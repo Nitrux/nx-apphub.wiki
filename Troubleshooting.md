@@ -21,7 +21,7 @@ For best results, please ensure you're using the latest version of the tool and 
 components: [main, universe]
 ```
 
-Use tools like `apt search` in a Distrobox container (see our tutorial on [how to use Distrobox](https://nxos.org/tutorial/how-to-use-distrobox-in-nitrux/)) or explore package mirrors manually.
+Use tools like `apt search` or `apt-file` in a Distrobox container (see our tutorial on [how to use Distrobox](https://nxos.org/tutorial/how-to-use-distrobox-in-nitrux/)) or explore package mirrors manually.
 
 - [Debian Packages](https://www.debian.org/distrib/packages)
 - [Ubuntu Packages Search](https://packages.ubuntu.com/)
