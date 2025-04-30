@@ -384,7 +384,7 @@ For context, here's how much space different runtimes save using the same Inksca
 | Format                        | Size      | Reduction from AppDir | Compression Algorithm | Block Size | Startup Time | Startup Time vs Uncompressed AppDir |
 |-------------------------------|-----------|-----------------------|-----------------------|------------|--------------|-------------------------------------|
 | Uncompressed AppDir           | 314.0 MiB | —                     | —                     | —          | 00:01.03     | —                                   |
-| FUSE 2 + SquashFS (`classic`) | 91.18 MiB | ↓ ~71%                | Gzip                  | 131072     | 00:01.56     | +51% (slower)                       |
+| FUSE 2 + SquashFS (`classic`) | 91.16 MiB | ↓ ~71%                | Gzip                  | 131072     | 00:01.56     | +51% (slower)                       |
 | FUSE 3 + SquashFS (`go`)      | 75.86 MiB | ↓ ~76%                | Zstd                  | 1048576    | 00:01.61     | +56% (slower)                       |
 | FUSE 3+ DwarFS (`uruntime`)   | 61.98 MiB | ↓ ~80%                | Zstd                  | 4194300    | 00:01.23     | +19% (slower)                       |
 
