@@ -38,7 +38,9 @@ Exec=<Path to Appbox>
 Type=Application
 ```
 
-This is the only exception to AppBoxes being sandboxed by default, and it exists solely to support the niche case of packaging this software. The issue isn't technical feasibility; it's philosophical and design coherence; it's a deliberate safeguard to preserve a clean separation of system and user space.
+This is the only exception to AppBoxes being sandboxed by default, and it exists solely to support the niche case of packaging this software.
+
+> _The issue isn't technical feasibility; it's philosophical and design coherence; it's a deliberate safeguard to preserve a clean separation of system and user space._
 
 ## 2. An AppBox is for applications, not for system services
 
