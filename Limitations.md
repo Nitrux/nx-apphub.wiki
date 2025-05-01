@@ -30,7 +30,7 @@ To accommodate this edge case without compromising the system design, NX AppHub 
 
 However, **users must manually install the session launcher** into the appropriate system directory if they want their login manager to detect the standalone window manager or desktop environment session, for example, using these templates and placing them in either `/usr/share/xsessions` or `/usr/share/wayland-sessions`:
 
-### 1.1 Example #1 - Template session launcher for Wayland compositors
+### 1.1 Example #1 - Template session launcher for Wayland
 
 ```
 [Desktop Entry]
@@ -40,7 +40,7 @@ Exec=<Path to Appbox>
 Type=Application
 ```
 
-### 1.2 Example #2 - Template session launcher for X11 window managers
+### 1.2 Example #2 - Template session launcher for X11
 
 ```
 [Desktop Entry]
