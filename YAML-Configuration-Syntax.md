@@ -283,20 +283,28 @@ sandbox:
 
 ### 1.2 Integration Configuration
 
-The integration section in the YAML specification defines how applications should be handled during desktop integration. This setting is especially relevant for distinguishing GUI applications (which should appear in the application launcher) from CLI tools (which should not but are expected to be available from the shell).
+The `integration` section in the YAML specification defines how the daemon integrates applications into the system. This section determines whether the daemon adds an Appbox to the app launcher or only as shell aliases.
 
-Only one key should be present under `integration`, and the value must be `true`.
+> _⚠️ Important: When using type: wm, sandbox.type must be set to none._
 
-| Key     | Type    | Description                                                                                                                                   |
-|---------|---------|-----------------------------------------------------------------------------------------------------------------------------------------------|
-| `gui_app` | boolean | Marks the application as a graphical program. Will appear in app launchers.                                                                   |
-| `cli_app` | boolean | Marks the application as a command-line tool. Will not be shown in launchers. Instead, it will be registered as an alias in the user’s shell. |
+> _♦ Information: For wm entries, if the session launcher does not include an icon, the integration will default to using `preferences-system-windows`._
+
+
+| Key     | Type    | Description                                       |
+|---------|---------|---------------------------------------------------|
+| `type`  | string  | Required. Valid values are `gui`, `cli`, or `wm`. |
+
+
+- `gui`: The application appears in application menus.
+- `cli`: The application is available only as a command-line alias.
+- `wm`: The application is a window manager. It is not sandboxed and is available only as a command-line alias.
+  - _♦ Information: For more information about this use-case; see [1. Trade-offs and design limitations under a rootless model: Desktops in an AppBox?](https://github.com/Nitrux/nx-apphub/wiki/Limitations#1-trade-offs-and-design-limitations-under-a-rootless-model-desktops-in-an-appbox)_
 
 #### 1.2.1 Example #1 - Integrating a command-line app
 
 ```
 integration:
-  cli_app: true
+  type: cli
 ```
 
 ### 1.3 Generating a template YAML to build an AppImage
@@ -313,8 +321,7 @@ You can also specify whether the application is a CLI tool or a GUI application,
 | `--arch`               | string | The CPU architecture (e.g., `amd64`, `arm64`)                               |
 | `--components`         | list   | Space-separated list of APT components (e.g., `main`, `non-free`, `universe`)|
 | `--output`             | string | Output filename for the YAML file (default: `app.yml`)                      |
-| `--gui-app`            | flag   | Marks the application as a GUI app (default behavior)                       |
-| `--cli-app`            | flag   | Marks the application as a CLI tool (excludes from menu, adds shell alias)  |
+| `--integration-type`   | string | Integration type: `gui`, `cli`, or `wm` (default: `gui`)                    |
 | `--description-output` | string | Output filename for generated app description in Markdown (optional)        |
 
 #### 1.3.1 Example #1 - Basic syntax to generate template YAML
@@ -326,14 +333,9 @@ nx-apphub-cli generate \
   --release <codename> \
   --arch <arch> \
   --components <component1> <component2> ... \
-  --output <file> \
-  [--cli-app | --gui-app]
+  --integration-type <gui|cli|wm> \
+  --output <file>
 ```
-
-> _Use `--cli-app` to mark the application as a command-line tool._
-> _- This hides it from graphical launchers and enables alias creation via the integration daemon._
->
-> _Use `--gui-app` (default) to integrate it as a desktop application._
 
 1. Open the generated file (e.g., `app.yml`) in a text editor.
 2. Replace the `binarypath` and `exec` values with the actual path to the app's executable (e.g., `/usr/bin/mc`).

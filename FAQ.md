@@ -16,7 +16,8 @@ Technically, yes. AppBoxes are AppImages under the hood. However, there are key 
 * AppBoxes are built using prebuilt packages (e.g., Debian packages), not from source code. They are assembled by extracting and staging trusted `.deb` files into an AppDir.
 * AppBoxes do not embed AppImageUpdate metadata—they don't support AppImageUpdate since we do not embed update URLs in the files. Instead, updates are handled explicitly by the CLI because we believe users benefit more from predictable updates through the CLI than from per-file embedded metadata. 
 * AppBoxes are guaranteed to work on Nitrux and are integrated with Nitrux's app lifecycle management—they're tracked and managed consistently via the `nx-apphub-cli` commands.
-* AppBoxes are sandboxed by default and are built to use either Firejail, Firejail+AppAmor, or Bubblewrap.
+* AppBoxes are sandboxed by default and are built to use either Firejail, Firejail+AppArmor, or Bubblewrap.
+  * - _♦ Information: For more information about this use-case; see [1. Trade-offs and design limitations under a rootless model: Desktops in an AppBox?]()_
 * AppBoxes use a FUSE 3 runtime (`go` or `uruntime`) in their YAML definitions.
 
 ## 3. Do AppBoxes follow the official AppImage specification?
