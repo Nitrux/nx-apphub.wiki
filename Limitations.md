@@ -2,25 +2,33 @@
 
 While AppBoxes and NX AppHub CLI offer a flexible, user-centric application management system, there are inherent conceptual limitations based on our design goals.
 
-## 1. AppBox trade-offs due to their rootless model, and "Why not just 'fix it' with root?" 
+## 1. Trade-offs and design limitations under a rootless model: Desktops in an AppBox?
 
-While it is technically possible to package window managers (like Openbox) or even desktop shells (like Plasma) into an AppBox, proper session integration presents major limitations.
+While it's technically possible to package standalone window managers (like Openbox, Sway, or Hyprland) or even full desktop environments (like Plasma with KWin or GNOME with Mutter) into AppBoxes, session-based integration presents clear limitations for both.
 
-1) NX AppHub CLI's and, by extension, AppBox's philosophy explicitly avoids requiring root privileges or modifying the immutable base system.
+Still, they are now better defined rather than categorically excluded.
 
-This decision reinforces Nitrux's system philosophy of:
+AppBoxes as defined in [FAQ → 2. Are AppBoxes the same as AppImages?](https://github.com/Nitrux/nx-apphub/wiki/FAQ#2-are-appboxes-the-same-as-appimages) are built around these principles:
 
-- **Immutability**: No modification of system files.
-- **Simplicity**: Clear boundaries between system and user space.
-- **User autonomy**: AppBoxes are always installable, removable, and portable per user.
+- **Rootless operation**: AppBoxes are built and managed entirely in user space without requiring elevated privileges at any stage—installation, update, or removal.
+- **Immutable system integrity**: AppBoxes never write to or depend on modifying the base system. They respect the read-only nature of Nitrux's root filesystem and avoid tampering with system directories like `/usr `or `/etc`.
+- **Predictable lifecycle**: Every AppBox is registered, tracked, and updated via the NX AppHub CLI. This ensures consistent management and avoids the fragmented behavior of ad-hoc AppImage deployment.
+- **Built from curated packages**: AppBoxes are constructed from trusted prebuilt `.deb` packages using a formal YAML specification, not improvised staging or source builds.
+- **Isolated execution**: AppBoxes are default sandboxed using Bubblewrap or Firejail to limit their access to system resources.
 
-_Why not just "fix it" with root?_
+While AppBoxes' design philosophy supports a wide range of user-level software, one specific category presents a unique challenge: **window managers** and **desktop environments**.
 
-2) Desktop shells and window managers typically require session definition files (e.g., `/usr/share/xsessions/` or `/usr/share/wayland-sessions/`) to integrate into the system login manager (such as SDDM or GDM). These session files must reside in privileged, root-owned system directories without a standardized user-space equivalent.
+Most applications integrate cleanly into user space and can be safely sandboxed. However, standalone window managers and desktop environments (e.g., desktop shell+window manager) operate differently; they interact deeply with display servers, control input/output, and often must run outside of sandbox environments to function correctly. Additionally, session-based integration (e.g., for login managers like SDDM) requires placing `.desktop` files in privileged system directories such as `/usr/share/xsessions` or `/usr/share/wayland-sessions`; **NX AppHub CLI and its integration daemon do not and will never write to these directories during the integration process of an AppBox**.
 
-Since NX AppHub CLI and AppBoxes strictly operate without requiring root access or modifying the immutable root filesystem, session file installation is impossible within this model.
+> _Why not just "fix it" with root?_
+>
+> _Because doing so would break the foundation NX AppHub CLI is built on: rootless, user-controlled, immutable application management_.
 
-> _The issue isn't technical feasibility; it's philosophical and design coherence._
+To accommodate this edge case without compromising the system design, NX AppHub CLI introduces a special integration mode, see [YAML Configuration Syntax → 1.2 Integration Configuration](https://github.com/Nitrux/nx-apphub/wiki/YAML-Configuration-Syntax#12-integration-configuration).
+
+However, **users must manually install the session launcher** into the appropriate system directory if they want their login manager to detect the standalone window manager or desktop environment session.
+
+This is the only exception to AppBoxes being sandboxed by default, and it exists solely to support the niche case of packaging this software. The issue isn't technical feasibility; it's philosophical and design coherence; it's a deliberate safeguard to preserve a clean separation of system and user space.
 
 ## 2. An AppBox is for applications, not for system services
 
