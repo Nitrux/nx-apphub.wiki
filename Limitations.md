@@ -28,7 +28,7 @@ Additionally, session-based integration (e.g., for login managers like SDDM) req
 
 To accommodate this edge case without compromising the system design, NX AppHub CLI introduces a special integration mode, see [YAML Configuration Syntax → 1.2 Integration Configuration](https://github.com/Nitrux/nx-apphub/wiki/YAML-Configuration-Syntax#12-integration-configuration).
 
-However, **users must manually install the session launcher** into the appropriate system directory if they want their login manager to detect the standalone window manager or desktop environment session, for example, using this template:
+However, **users must manually install the session launcher** into the appropriate system directory if they want their login manager to detect the standalone window manager or desktop environment session, for example, using this template and placing it in either `/usr/share/xsessions` or `/usr/share/wayland-sessions`:
 
 ```
 [Desktop Entry]
