@@ -18,7 +18,9 @@ AppBoxes as defined in [FAQ → 2. Are AppBoxes the same as AppImages?](https://
 
 While AppBoxes' design philosophy supports a wide range of user-level software, one specific category presents a unique challenge: **window managers** and **desktop environments**.
 
-Most applications integrate cleanly into user space and can be safely sandboxed. However, standalone window managers and desktop environments (e.g., desktop shell+window manager) operate differently; they interact deeply with display servers, control input/output, and often must run outside of sandbox environments to function correctly. Additionally, session-based integration (e.g., for login managers like SDDM) requires placing `.desktop` files in privileged system directories such as `/usr/share/xsessions` or `/usr/share/wayland-sessions`; **NX AppHub CLI and its integration daemon do not and will never write to these directories during the integration process of an AppBox**.
+Most applications integrate cleanly into user space and can be safely sandboxed. However, standalone window managers and desktop environments (e.g., desktop shell+window manager) operate differently; they interact deeply with display servers, control input/output, and often must run outside of sandbox environments to function correctly.
+
+Additionally, session-based integration (e.g., for login managers like SDDM) requires placing `.desktop` files in privileged system directories such as `/usr/share/xsessions` or `/usr/share/wayland-sessions`; **NX AppHub CLI and its integration daemon do not and will never write to these directories during the integration process of an AppBox**.
 
 > _Why not just "fix it" with root?_
 >
