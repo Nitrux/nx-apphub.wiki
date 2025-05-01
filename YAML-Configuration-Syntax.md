@@ -80,11 +80,9 @@ NX AppHub CLI supports specifying a single or multiple repositories in this sect
 
 ```
   distrorepo:
-    - distro: debian
-      release: testing
-      arch: amd64
-      components:
-      - main
+  - distro: debian
+    release: unstable
+    arch: amd64
   deps:
     - libexample1
     - libexample2
@@ -94,13 +92,14 @@ NX AppHub CLI supports specifying a single or multiple repositories in this sect
 
 ```
   distrorepo:
-    - distro: debian
-      release: stable
-      arch: amd64
-    - distro: ubuntu
-      release: oracular
-      arch: amd64
-      components: [main, universe]
+  - distro: ubuntu
+    release: noble
+    arch: amd64
+  - distro: kde-neon
+    release: user
+    arch: amd64
+    components:
+        - main
   deps:
     - libexample1
     - libexample2
