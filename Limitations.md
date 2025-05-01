@@ -33,10 +33,24 @@ They are not intended for—and cannot cleanly replace—essential system softwa
 - Core daemons (e.g., NetworkManager, dbus-daemon)
 - Critical services (e.g., cron, udev, elogind)
 
-| Scope           | Purpose                                                                |
-|-----------------|------------------------------------------------------------------------|
-| System packages | Maintain the base operating system and ensure system functionality.    |
-| AppBoxes        | Deliver portable, user-space applications without touching the system. |
+| Scope                                        | Purpose        |
+|----------------------------------------------|----------------|
+| GUI applications (e.g., Inkscape, Firefox)   | ✓              |
+| Full desktop environments (e.g., Plasma)     | ✓              |
+| CLI tools and utilities                      | ✓              |
+| Immutable, portable packaging                | ✓              |
+| Reproducible builds with versioning          | ✓              |
+| Rootless app execution                       | ✓              |
+| Sandboxed app launches (Firejail, bwrap)     | ✓              |
+| Offline-compatible app deployment            | ✓              |
+| Apps needing host integration (themes, icons)| ✓              |
+| Installing databases, LAMP stacks, etc.      | ✖ → Better suited to containers |
+| System daemons or socket-activated services  | ✖              |
+| Multi-user or shared environment deployments | ✖              |
+| Dev toolchains or mutable environments       | ✖ → Better suited to containers |
+| Apps requiring persistent background state   | ✖ → AppBox does not manage long-running or stateful services internally |
+| System-level package management              | ✖              |
+
 
 Why this matters:
 
