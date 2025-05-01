@@ -4,7 +4,7 @@ While AppBoxes and NX AppHub CLI offer a flexible, user-centric application mana
 
 ## 1. Trade-offs and design limitations under a rootless model: Desktops in an AppBox?
 
-While it's technically possible to package standalone window managers (like Openbox, Sway, or Hyprland) or even full desktop environments (like Plasma with KWin or GNOME with Mutter) into AppBoxes, session-based integration presents clear limitations for both.
+While it's technically possible to package standalone window managers (like Blackbox (X11), Openbox (X11), Sway (Wayland compositor), or Hyprland (Wayland compositor)) or even full desktop environments (like Plasma with KWin or GNOME with Mutter) into AppBoxes, session-based integration presents clear limitations for both.
 
 Still, they are now better defined rather than categorically excluded.
 
@@ -30,11 +30,24 @@ To accommodate this edge case without compromising the system design, NX AppHub 
 
 However, **users must manually install the session launcher** into the appropriate system directory if they want their login manager to detect the standalone window manager or desktop environment session, for example, using this template and placing it in either `/usr/share/xsessions` or `/usr/share/wayland-sessions`:
 
+### 1.1 Example #1 - Template session launcher for Wayland compositors
+
 ```
 [Desktop Entry]
 Name=<Display name>
 Comment=<Small description>
 Exec=<Path to Appbox>
+Type=Application
+```
+
+### 1.2 Example #2 - Template session launcher for X11 window managers
+
+```
+[Desktop Entry]
+Name=<Display name>
+Comment=<Small description>
+Exec=<Path to Appbox>
+TryExec=<Path to Appbox>
 Type=Application
 ```
 
