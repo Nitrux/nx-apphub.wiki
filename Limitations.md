@@ -20,7 +20,7 @@ While AppBoxes' design philosophy supports a wide range of user-level software, 
 
 Most applications integrate cleanly into user space and can be safely sandboxed. However, standalone window managers and desktop environments (e.g., desktop shell+window manager) operate differently; they interact deeply with display servers, control input/output, and often must run outside of sandbox environments to function correctly.
 
-Additionally, session-based integration (e.g., for login managers like SDDM) requires placing `.desktop` files in privileged system directories such as `/usr/share/xsessions` or `/usr/share/wayland-sessions`; **NX AppHub CLI and its integration daemon do not and will never write to these directories during the integration process of an AppBox**.
+Additionally, session-based integration (e.g., for login managers like SDDM) requires placing `.desktop` files in privileged system directories such as `/usr/share/xsessions` or `/usr/share/wayland-sessions`; NX AppHub CLI and its integration daemon do not and will never write to these directories during the integration process of an AppBox.
 
 > _Why not just "fix it" with root?_
 >
@@ -28,7 +28,15 @@ Additionally, session-based integration (e.g., for login managers like SDDM) req
 
 To accommodate this edge case without compromising the system design, NX AppHub CLI introduces a special integration mode, see [YAML Configuration Syntax → 1.2 Integration Configuration](https://github.com/Nitrux/nx-apphub/wiki/YAML-Configuration-Syntax#12-integration-configuration).
 
-However, **users must manually install the session launcher** into the appropriate system directory if they want their login manager to detect the standalone window manager or desktop environment session.
+However, **users must manually install the session launcher** into the appropriate system directory if they want their login manager to detect the standalone window manager or desktop environment session, for example, using this template:
+
+```
+[Desktop Entry]
+Name=<Display name>
+Comment=<Small description>
+Exec=<Path to Appbox>
+Type=Application
+```
 
 This is the only exception to AppBoxes being sandboxed by default, and it exists solely to support the niche case of packaging this software. The issue isn't technical feasibility; it's philosophical and design coherence; it's a deliberate safeguard to preserve a clean separation of system and user space.
 
