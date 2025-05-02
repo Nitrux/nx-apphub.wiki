@@ -4,7 +4,7 @@ While AppBoxes and NX AppHub CLI offer a flexible, user-centric application mana
 
 ## 1. Trade-offs and design limitations under a rootless model: Desktops in an AppBox?
 
-While it's technically possible to package standalone window managers (like Blackbox (X11), Openbox (X11), Sway (Wayland), or Hyprland (Wayland)) or even full desktop environments (like Plasma with KWin or GNOME with Mutter) into AppBoxes, session-based integration presents clear limitations for both.
+While it's technically possible to package standalone window managers (like Blackbox (X11), Openbox (X11), Sway (Wayland), or Hyprland (Wayland), etcetera) or even full desktop environments (like Plasma with KWin or GNOME with Mutter) into AppBoxes, session-based integration presents clear limitations for both.
 
 Still, they are now better defined rather than categorically excluded.
 
