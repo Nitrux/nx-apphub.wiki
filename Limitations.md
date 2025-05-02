@@ -65,6 +65,7 @@ They are not intended for—and cannot cleanly replace—essential system softwa
 - Login managers (e.g., SDDM, GDM)
 - Core daemons (e.g., NetworkManager, dbus-daemon)
 - Critical services (e.g., cron, udev, elogind)
+- Kernel-integrated hypervisors (e.g., VirtualBox, VMware)
 
 | Scope                                        | Purpose        |
 |----------------------------------------------|----------------|
@@ -77,7 +78,9 @@ They are not intended for—and cannot cleanly replace—essential system softwa
 | Sandboxed app launches (Firejail, bwrap)     | ✓              |
 | Offline-compatible app deployment            | ✓              |
 | Apps needing host integration (themes, icons)| ✓              |
+| QEMU-based virtualization tools (non-root)   | ✓              |
 | Installing databases, LAMP stacks, etc.      | ✖ → Better suited to containers |
+| Kernel-dependent hypervisors (VirtualBox, VMware) | ✖         |
 | System daemons or socket-activated services  | ✖              |
 | Multi-user or shared environment deployments | ✖              |
 | Dev toolchains or mutable environments       | ✖ → Better suited to containers |
