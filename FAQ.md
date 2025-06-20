@@ -325,7 +325,8 @@ Unlike traditional AppImage practices that aim to target the "lowest common deno
 
 This is intentional.
 
-As explained in [NX AppHub Apps → FAQ → 2. Is the goal of NX AppHub Apps to provide AppImages for all Linux users?](https://github.com/Nitrux/nx-apphub-apps/wiki/FAQ#2-is-the-goal-of-nx-apphub-apps-to-provide-appimages-for-all-linux-users)
+As explained in [NX AppHub Apps → FAQ → 2. Is the goal of NX AppHub Apps to provide AppImages for all Linux users?](https://github.com/Nitrux/nx-apphub-apps/wiki/FAQ#2-is-the-goal-of-nx-apphub-apps-to-provide-appimages-for-all-linux-users).
+
 
 > _NX AppHub Apps is not a universal AppImage distribution service._
 
@@ -341,6 +342,25 @@ Additionally, by not attempting to solve cross-distro compatibility, NX AppHub C
 **TL;DR**
 
 AppBoxes are intended to guarantee Nitrux users of functional, trusted applications. Their ability to run on other Linux distributions is purely incidental—not a priority, guarantee, or part of the project goals.
+
+***
+
+It's essential to understand that creating an AppImage using pre-compiled packages is not recommended by the AppImage developers, much less software that is compiled against a newer version of the GNU C Library, because such an AppImage will not work on a distribution with an older version of the GNU C Library due to missing symbols required by the executable and its runtime libraries inside the bundle, that's why the AppImage documentation mentions using the oldest supported version of a Linux distribution, and there's a prevalence for the preference to compile the bundled software instead; see [Reference AppImage documentation → Best practices → Binaries compiled on old enough base system](https://docs.appimage.org/reference/best-practices.html#binaries-compiled-on-old-enough-base-system). 
+
+The distributions often cited in the AppImage community for this purpose include:
+
+* CentOS 7
+* Debian (oldstable)
+* Ubuntu LTS (oldest still supported)
+* Red Hat (oldest still supported)
+ 
+The Appimage developers' recommendation is to maximize compatibility, meaning the AppImage is forward-compatible, which is part of what makes them "universal."
+
+Meanwhile, an AppBox targets Nitrux, not other Linux distributions; thus, NX AppHub CLI builds them from `.deb` packages that link against the version of the GNU C Library included in the distribution, which will be newer than the version included in those distributions. As we mentioned earlier, this is a significant difference in our definition of AppBox, and it's one of the reasons why they're divergent.
+
+However, when using the `build` command in NX AppHub CLI, users can use a YAML to create an AppImage that precisely targets these older distributions; see [9. Does NX AppHub CLI only generate YAML files that create AppBoxes?](https://github.com/Nitrux/nx-apphub/wiki/FAQ#9-does-nx-apphub-cli-only-generate-yaml-files-that-create-appboxes), using packages compiled against older versions of the GNU C Library. 
+
+Nevertheless, YAML files that create such bundles won't be allowed in the [NX AppHub Apps](https://github.com/Nitrux/nx-apphub-apps) repository; therefore, based on our definition, they don't create an AppBox.
 
 ## 19. Which CPU architectures does NX AppHub CLI support for building AppBoxes?
 
