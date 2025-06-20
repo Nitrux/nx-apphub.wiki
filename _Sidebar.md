@@ -43,6 +43,7 @@
             * [2.2 Error: Unknown repo ID <id> for package ](https://github.com/Nitrux/nx-apphub/wiki/Troubleshooting#22-error-unknown-repo-id-id-for-package-)
         * [3. Runtime Missing Libraries](https://github.com/Nitrux/nx-apphub/wiki/Troubleshooting#3-runtime-missing-libraries)
             * [3.1 Problem: AppImage launches with missing .so errors](https://github.com/Nitrux/nx-apphub/wiki/Troubleshooting#31-problem-appimage-launches-with-missing-so-errors)
+            * [3.2 Error: version 'GLIBC_X.XX' not found](https://github.com/Nitrux/nx-apphub/wiki/Troubleshooting#32-error-version-glibc_xxx-not-found)
         * [4. YAML Validation & Schema Errors](https://github.com/Nitrux/nx-apphub/wiki/Troubleshooting#4-yaml-validation--schema-errors)
             * [4.1 Error: distrorepo must be a list or object](https://github.com/Nitrux/nx-apphub/wiki/Troubleshooting#41-error-distrorepo-must-be-a-list-or-object)
         * [5. Testing Process](https://github.com/Nitrux/nx-apphub/wiki/Troubleshooting#5-testing-process)
