@@ -81,6 +81,42 @@ error while loading shared libraries: libXYZ.so: cannot open shared object file:
 nx-apphub-cli build app.yml --appdir-lint squashfs-root/
 ```
 
+### 3.2 Error: `version 'GLIBC_X.XX' not found`
+
+* Symptom:
+
+```
+/tmp/.mount_myapp-xxxx/usr/bin/myapp: /lib/x86_64-linux-gnu/libc.so.6: version `GLIBC_2.38' not found (required by /tmp/.mount_myapp-xxxx/usr/bin/myapp)
+
+```
+
+* Cause:
+
+This error occurs when the user runs an AppImage in a Linux distribution with an _older version of the GNU C Library (glibc)_ than the version required by the executable and dynamic libraries inside the AppImage. This error can occur when:
+
+* The user builds an AppImage using recent `.deb` packages (e.g., from Debian `unstable`, Ubuntu `noble`, etc.).
+* Then attempts to run the AppImage on an older distribution (e.g., Debian `stable`, Ubuntu `jammy`) where the required glibc version (e.g., `GLIBC_2.38`) is unavailable.
+
+
+* Solution:
+
+If you're building a custom AppImage for use outside Nitrux:
+
+* Use `.deb` packages from a distribution that matches the GNU C Library (glibc) version of your target runtime environment.
+* Do not use packages from newer distributions (e.g., Debian `sid`) if you plan to run the AppImage on older distributions (e.g., Debian `bookworm`).
+
+To check the glibc version on your target system:
+
+```
+ldd --version
+```
+
+To check the required glibc version for a binary:
+
+```
+readelf -sW /path/to/binary | grep GLIBC_
+```
+
 ## 4. YAML Validation & Schema Errors
 
 ### 4.1 Error: `distrorepo` must be a list or object
