@@ -103,7 +103,7 @@ This error occurs when the user runs an AppImage in a Linux distribution with an
 If you're building a custom AppImage for use outside Nitrux:
 
 * Use `.deb` packages from a distribution that matches the GNU C Library (glibc) version of your target runtime environment.
-* Do not use packages from newer distributions (e.g., Debian `sid`) if you plan to run the AppImage on older distributions (e.g., Debian `bookworm`).
+* Do not use packages compiled for newer distributions (e.g., Debian `sid`) if you plan to run the AppImage on older distributions (e.g., Debian `bookworm`).
 
 To check the glibc version on your target system:
 
