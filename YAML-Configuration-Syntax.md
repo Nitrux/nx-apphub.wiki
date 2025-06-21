@@ -236,21 +236,18 @@ These are expressed as boolean flags or structured lists, allowing precise confi
 ```
 sandbox:
   type: bwrap
-  ro-root: true
-  ro-home: true
-  no-net: true
   tmpfs: true
-  new-session: true
-  hostname: sandbox
-  chdir: /app
-  env:
-    - QT_QPA_PLATFORM: "xcb"
-  unset-env:
-    - WAYLAND_DISPLAY
   bind:
-    - /etc/resolv.conf:/etc/resolv.conf
+    - "$HOME:$HOME"
+    - ~/.config:~/.config
   ro-bind:
-    - /usr/share/fonts:/usr/share/fonts
+    - "$APPDIR:$APPDIR"
+    - /lib:/lib
+  bwrap_env:
+    - HOME: "$HOME"
+    - LANG: "en_US.UTF-8"
+  bwrap_unset-env:
+    - DISPLAY
 ```
 
 #### 1.1.4.2 Firejail
