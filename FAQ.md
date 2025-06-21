@@ -383,7 +383,7 @@ While AppImages traditionally use a runtime based on FUSE 2 (`libfuse.so.2`) for
 
 However, NX AppHub CLI allows users to choose between two build modes.
 
-You can specify the runtime in your YAML file under the buildinfo section; see [1.1.1 Supported keys for buildinfo](https://github.com/Nitrux/nx-apphub/wiki/YAML-Configuration-Syntax#111-supported-keys-for-buildinfo).
+You can specify the runtime in your YAML file under the `buildinfo` section; see [1.1.1 Supported keys for buildinfo](https://github.com/Nitrux/nx-apphub/wiki/YAML-Configuration-Syntax#111-supported-keys-for-buildinfo).
 
 > _⚠️ Important: FUSE 2 is considered obsolete and unmaintained; some distributions no longer ship it by default._
 
