@@ -70,6 +70,6 @@
         * [17. Can I convert an existing AppImage into an AppBox?](https://github.com/Nitrux/nx-apphub/wiki/FAQ#17-can-i-convert-an-existing-appimage-into-an-appbox)
         * [18. Does NX AppHub CLI handle C library compatibility?](https://github.com/Nitrux/nx-apphub/wiki/FAQ#18-does-nx-apphub-cli-handle-c-library-compatibility)
         * [19. Which CPU architectures does NX AppHub CLI support for building AppBoxes](https://github.com/Nitrux/nx-apphub/wiki/FAQ#19-which-cpu-architectures-does-nx-apphub-cli-support-for-building-appboxes)
-        * [20. Which runtimes and compression formats do AppBoxes use?](https://github.com/Nitrux/nx-apphub/wiki/FAQ#201-compression-efficiency-by-runtime-fuse-23squashfs-vs-fuse-3dwarfs)
+        * [20. Which runtimes and compression formats do AppBoxes use?](https://github.com/Nitrux/nx-apphub/wiki/FAQ#20-which-runtimes-and-compression-formats-do-appboxes-use)
             * [20.1 Compression efficiency by runtime: FUSE 2/3+SquashFS vs FUSE 3+DwarFS](https://github.com/Nitrux/nx-apphub/wiki/FAQ#201-compression-efficiency-by-runtime-fuse-23squashfs-vs-fuse-3dwarfs)
         * [21. Can I use PPAs in NX AppHub CLI?](https://github.com/Nitrux/nx-apphub/wiki/FAQ#21-can-i-use-ppas-in-nx-apphub-cli)
