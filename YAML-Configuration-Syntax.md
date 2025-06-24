@@ -195,7 +195,7 @@ When using `bwrap`, you can declaratively enable fine-grained namespace isolatio
 
 These are expressed as boolean flags or structured lists, allowing precise configuration of the sandbox environment.
 
-> _⚠️ Important: Mounting host directories like /usr or /lib64 inside the sandbox may override the AppBox's bundled libraries, leading to conflicts._
+> _⚠️ Important: Mounting host directories like `/usr` or `/lib64` inside the sandbox may override the AppBox's bundled libraries, leading to conflicts._
 
 > _⚠️ Important: Only mount these paths if: The AppBox requires shared libraries from the host, or you're intentionally relying on the host's dynamic linker or ABI._
 
@@ -282,9 +282,9 @@ sandbox:
 
 The `integration` section in the YAML specification defines how the daemon integrates applications into the system. This section determines whether the daemon adds an Appbox to the app launcher or only as shell aliases.
 
-> _⚠️ Important: When using type: wm, sandbox.type must be set to none._
+> _⚠️ Important: When using `integration.type` with the value `wm`, `sandbox.type` must be set to none._
 
-> _♦ Information: For wm entries, if the session launcher does not include an icon, the integration will default to using `preferences-system-windows`._
+> _♦ Information: For `wm` entries, if the session launcher does not include an icon, the integration will default to using `preferences-system-windows`._
 
 
 | Key     | Type    | Description                                       |
