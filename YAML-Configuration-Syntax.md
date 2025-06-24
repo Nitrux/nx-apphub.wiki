@@ -69,7 +69,7 @@ Each entry specifies the target Linux distribution, its release codename, archit
 
 | Key       | Type   | Description                                            |
 |------------|--------|--------------------------------------------------------|
-| `distro`  | string | Name of the distribution (`debian`, `ubuntu`, `devuan`, `kde-neon`)   |
+| `distro`  | string | Name of the distribution (`debian`, `ubuntu`, `ubuntu-ports`, `devuan`, `kde-neon`)   |
 | `release` | string | Distribution codename (`oracular`, `sid`, `stable`, etc.)   |
 | `arch`    | string | Target architecture (`amd64` or `arm64`)                   |
 | `components` | list  | Optional list of APT components like `main`, `universe`, `non-free`, etc. |
@@ -105,7 +105,7 @@ NX AppHub CLI supports specifying a single or multiple repositories in this sect
     - libexample2
 ```
 
-#### 1.1.2.4 Supported keys for `distrorepo` in YAML object format
+#### 1.1.2.4 Supported keys for `distrorepo` when using a PPA
 
 | Key    | Type   | Description                                                                 |
 |--------|--------|-----------------------------------------------------------------------------|
