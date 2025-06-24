@@ -74,6 +74,8 @@ Each entry specifies the target Linux distribution, its release codename, archit
 | `arch`    | string | Target architecture (`amd64` or `arm64`)                   |
 | `components` | list  | Optional list of APT components like `main`, `universe`, `non-free`, etc. |
 
+> _⚠️ Important: When using `ubuntu`, the only architecture available is `amd64`. Likewise, when using `ubuntu-ports`, the only architecture available is `arm64`._
+
 NX AppHub CLI supports specifying a single or multiple repositories in this section.
 
 #### 1.1.2.2 Example #1 - Single repository
