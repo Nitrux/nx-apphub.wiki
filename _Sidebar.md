@@ -20,7 +20,7 @@
                     * [1.1.2.1 Supported keys for distrorepo in YAML list format.](https://github.com/Nitrux/nx-apphub/wiki/YAML-Configuration-Syntax#1121-supported-keys-for-distrorepo-in-yaml-list-format)
                     * [1.1.2.2 Example #1 - Single repository](https://github.com/Nitrux/nx-apphub/wiki/YAML-Configuration-Syntax#1122-example-1---single-repository)
                     * [1.1.2.3 Example #2 - Multiple repositories](https://github.com/Nitrux/nx-apphub/wiki/YAML-Configuration-Syntax#1123-example-2---multiple-repositories)
-                    * [1.1.2.4 Supported keys for distrorepo in YAML object format](https://github.com/Nitrux/nx-apphub/wiki/YAML-Configuration-Syntax#1124-supported-keys-for-distrorepo-in-yaml-object-format)
+                    * [1.1.2.4 Supported keys for `distrorepo` when using a PPA](https://github.com/Nitrux/nx-apphub/wiki/YAML-Configuration-Syntax#1124-supported-keys-for-distrorepo-when-using-a-ppa)
                     * [1.1.2.5 Example #3 - Base repository and PPA repository](https://github.com/Nitrux/nx-apphub/wiki/YAML-Configuration-Syntax#1125-example-3---base-repository-and-ppa-repository)
                 * [1.1.3 AppRun Configuration](https://github.com/Nitrux/nx-apphub/wiki/YAML-Configuration-Syntax#113-apprun-configuration)
                     * [1.1.3.1 Example #1 - AppRun configuration](https://github.com/Nitrux/nx-apphub/wiki/YAML-Configuration-Syntax#1131-example-1---apprun-configuration)
