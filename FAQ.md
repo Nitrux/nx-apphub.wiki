@@ -17,7 +17,7 @@ Technically, yes. AppBoxes are AppImages under the hood. However, there are key 
 * AppBoxes do not embed AppImageUpdate metadata—they don't support AppImageUpdate since we do not embed update URLs in the files. Instead, updates are handled explicitly by the CLI because we believe users benefit more from predictable updates through the CLI than from per-file embedded metadata. 
 * AppBoxes are guaranteed to work on Nitrux and are integrated with Nitrux's app lifecycle management—they're tracked and managed consistently via the `nx-apphub-cli` commands.
 * AppBoxes are sandboxed by default and are built to use either Firejail, Firejail+AppArmor, or Bubblewrap.
-  * - _♦ Information: For more information about this use-case; see [1. Trade-offs and design limitations under a rootless model: Desktops in an AppBox?](https://github.com/Nitrux/nx-apphub/wiki/Limitations#1-trade-offs-and-design-limitations-under-a-rootless-model-desktops-in-an-appbox)_
+  * _♦ Information: For more information about this use-case; see [1. Trade-offs and design limitations under a rootless model: Desktops in an AppBox?](https://github.com/Nitrux/nx-apphub/wiki/Limitations#1-trade-offs-and-design-limitations-under-a-rootless-model-desktops-in-an-appbox)_
 * AppBoxes use a FUSE 3 runtime (`go` or `uruntime`) in their YAML definitions.
 
 ## 3. Do AppBoxes follow the official AppImage specification?
@@ -126,7 +126,7 @@ But we do not:
 - Install `.deb` packages with `dpkg` or APT, or
 - Assume a mutable root filesystem, or
 - Use system-wide dependency resolution, or
-- Or treat them as operating system packages.
+- Treat them as operating system packages.
 
 Instead, we:
 
@@ -167,7 +167,9 @@ Renaming an AppImage to look like an AppBox will not make it manageable by the N
 
 No. Existing AppImages will continue to work on Nitrux, and you can run them manually. NX AppHub CLI and its integration daemon, [NX AppHub Daemon](https://github.com/Nitrux/nx-apphubd), do not interfere with external AppImages.
 
-You can still use external AppImages in Nitrux, but they won't be managed or integrated by default. We will remove the standard (although optional) AppImage integration daemon, `appimaged`, just like we've already removed Zap and the NX Software Center from Nitrux.
+You can still use external AppImages in Nitrux, but they won't be managed or integrated by default. 
+
+  * _♦ Information: We will remove the standard (although optional) AppImage integration daemon, `appimaged`, just like we've already removed Zap and the NX Software Center from Nitrux._
 
 We're not deprecating external AppImages—we're adopting AppBoxes as a structured, Nitrux-first way to use them.
 
@@ -259,7 +261,7 @@ The difference isn't just technical—it's architectural. NX AppHub CLI aims to 
 
 Technically, no. By design, an AppBox would not inherit those perceived defects.
 
-However, regarding external AppImages, as with any technical question, _it depends_.
+However, regarding *external AppImages*, as with any technical question, _it depends_.
 
 This could be considered the case depending on the source from which an AppImage was obtained. While some upstream developers distribute their software via AppImages, third parties distributing software in AppImage format may not have transparent build processes or eventually stop maintaining the AppImage they build, which can lead to this perception. 
 
