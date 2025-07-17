@@ -92,7 +92,7 @@ nx-apphub-cli build app.yml --appdir-lint squashfs-root/
 
 * Cause:
 
-This error occurs when the user runs an AppImage in a Linux distribution with an _older version of the GNU C Library (glibc)_ than the version required by the executable and dynamic libraries inside the AppImage. This error can occur when:
+    * This error occurs when the user runs an AppImage in a Linux distribution with an _older version of the GNU C Library (glibc)_ than the version required by the executable and dynamic libraries inside the AppImage. This error can occur when:
 
 * The user builds an AppImage using recent `.deb` packages (e.g., from Debian `unstable`, Ubuntu `noble`, etc.).
 * Then attempts to run the AppImage on an older distribution (e.g., Debian `stable`, Ubuntu `jammy`) where the required glibc version (e.g., `GLIBC_2.38`) is unavailable.
@@ -100,10 +100,10 @@ This error occurs when the user runs an AppImage in a Linux distribution with an
 
 * Solution:
 
-If you're building a custom AppImage for use outside Nitrux:
+    * If you're building a custom AppImage for use outside Nitrux:
 
-* Use `.deb` packages from a distribution that matches the GNU C Library (glibc) version of your target runtime environment.
-* Do not use packages compiled for newer distributions (e.g., Debian `sid`) if you plan to run the AppImage on older distributions (e.g., Debian `bookworm`).
+        * Use `.deb` packages from a distribution that matches the GNU C Library (glibc) version of your target runtime environment.
+        * Do not use packages compiled for newer distributions (e.g., Debian `sid`) if you plan to run the AppImage on older distributions (e.g., Debian `bookworm`).
 
 To check the glibc version on your target system:
 
