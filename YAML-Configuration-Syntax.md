@@ -317,8 +317,8 @@ You can also specify whether the application is a CLI tool or a GUI application,
 | `--package`            | string | The name of the package (e.g., `mc`, `inkscape`)                            |
 | `--distro`             | string | The base distribution (e.g., `debian`, `ubuntu`, `devuan`, `kde-neon`)     |
 | `--release`            | string | The release codename (e.g., `testing`, `oracular`, `sid`)                   |
-| `--arch`               | string | The CPU architecture (e.g., `amd64`, `arm64`)                               |
-| `--components`         | list   | Space-separated list of APT components (e.g., `main`, `non-free`, `universe`)|
+| `--arch`               | string | The CPU architecture: `amd64` or `arm64` (default: `amd64`)                  |
+| `--components`         | list   | Space-separated list of APT components (e.g., `main`, `non-free`, `universe`, etc.) (default: `main`) |
 | `--output`             | string | Output filename for the YAML file (default: `app.yml`)                      |
 | `--integration-type`   | string | Integration type: `gui`, `cli`, or `wm` (default: `gui`)                    |
 | `--description-output` | string | Output filename for generated app description in Markdown (optional)        |
@@ -327,13 +327,15 @@ You can also specify whether the application is a CLI tool or a GUI application,
 
 ```
 nx-apphub-cli generate \
-  --package <package-name> \
-  --distro <distro> \
-  --release <codename> \
-  --arch <arch> \
-  --components <component1> <component2> ... \
-  --integration-type <gui|cli|wm> \
-  --output <file>
+ --package <package-name> \
+ --distro <distro> \
+ --release <codename> \
+ --arch <arch> \
+ --components <component1> <component2> ... \
+ --output <file> \
+ --description-output <file> \
+ --integration-type <gui|cli|wm> \
+
 ```
 
 1. Open the generated file (e.g., `app.yml`) in a text editor.
