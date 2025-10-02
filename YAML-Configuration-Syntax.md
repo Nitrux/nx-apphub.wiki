@@ -24,6 +24,7 @@ YAML structure (high-level)
 │   ├── setpath
 │   ├── setlibpath
 │   ├── envvars
+│   ├── extra_rpaths
 │   └── prebuild_commands
 ├── sandbox
 │   ├── type
@@ -47,13 +48,13 @@ The `buildinfo` section defines metadata and configuration for building the AppI
 
 | Key          | Type           | Description                                                                                   |
 |--------------|----------------|-----------------------------------------------------------------------------------------------|
-| `name`       | string          | Name of the application                                                                      |
-| `version`    | string          | Version of the package                                                                        |
-| `binarypath` | string          | Path to the application binary inside the Debian package (e.g., `/usr/bin/nano`)              |
-| `desktoppath`| string          | Path to the `.desktop` file inside the Debian package (optional, used if needed)              |
-| `distrorepo` | list or object  | Either a flat list of repositories or an object with `base` and optional `ppas` sections      |
-| `deps`       | list            | List of Debian package dependencies (as strings or as objects with `name` and `repo` fields) |
-| `runtime`    | string          | AppImage runtime to use when packaging: `classic` (FUSE 2/SquashFS), `go` (FUSE 3/SquashFS), or `uruntime` (FUSE 3/DwarFS) |
+| `name`       | string          | Name of the application.                                                                      |
+| `version`    | string          | Version of the package.                                                                        |
+| `binarypath` | string          | Path to the application binary inside the Debian package (e.g., `/usr/bin/nano`).              |
+| `desktoppath`| string          | Path to the `.desktop` file inside the Debian package (optional, used if needed).              |
+| `distrorepo` | list or object  | Either a flat list of repositories or an object with `base` and optional `ppas` sections.      |
+| `deps`       | list            | List of Debian package dependencies (as strings or as objects with `name` and `repo` fields). |
+| `runtime`    | string          | AppImage runtime to use when packaging: `classic` (FUSE 2/SquashFS), `go` (FUSE 3/SquashFS), or `uruntime` (FUSE 3/DwarFS). |
 
 ### 1.1.2 Repository Information
 
@@ -111,11 +112,11 @@ NX AppHub CLI supports specifying a single or multiple repositories in this sect
 
 | Key    | Type   | Description                                                                 |
 |--------|--------|-----------------------------------------------------------------------------|
-| `id`   | string | A unique identifier for the PPA, referenced in `deps.repo`                 |
-| `ppa`  | string | The Launchpad PPA identifier in the format `user/ppa-name`                 |
-| `distro` | string | Must be `ubuntu` when using a Launchpad PPA                                |
-| `release` | string | Ubuntu codename (e.g., `oracular`, `jammy`)                              |
-| `arch` | string | Architecture of the PPA binaries (e.g., `amd64`)                            |
+| `id`   | string | A unique identifier for the PPA, referenced in `deps.repo`.                 |
+| `ppa`  | string | The Launchpad PPA identifier in the format `user/ppa-name`.                 |
+| `distro` | string | Must be `ubuntu` when using a Launchpad PPA.                                |
+| `release` | string | Ubuntu codename (e.g., `oracular`, `jammy`).                              |
+| `arch` | string | Architecture of the PPA binaries (e.g., `amd64`).                            |
 
 NX AppHub CLI supports using Launchpad PPAs as additional package sources.
 
@@ -155,11 +156,15 @@ It controls the execution path, environment variables, binary and library paths,
 
 | Key      | Type   | Description                                                                    |
 |------------|--------|--------------------------------------------------------------------------------|
-| `setpath`    | string | Set PATH environment variable inside the AppImage                              |
-| `setlibpath` | string | Set LD_LIBRARY_PATH for shared libraries                                       |
-| `exec`       | string | Path to the executable inside the AppImage                                     |
-| `envvars`    | object | Key-value pairs of additional environment variables to set inside the AppImage |
+| `setpath`    | string | Set PATH environment variable inside the AppImage.                              |
+| `setlibpath` | string | Set LD_LIBRARY_PATH for shared libraries.                                       |
+| `exec`       | string | Path to the executable inside the AppImage.                                     |
+| `envvars`    | object | Key-value pairs of additional environment variables to set inside the AppImage. |
+| `extra_rpaths` | string \| list | Add extra RPATH entries to ELF binaries (only for the executable in `binarypath`). |
 | `prebuild_commands`    | list | Shell commands to execute during the AppImage build process after dependencies are extracted but before packaging. Useful for symlinks, cleanup, or pre-configuration. |
+
+- The key `envvars` supports adding extra paths for `LD_LIBRARY_PATH`; the paths defined in the YAML will *not overwrite* the default paths set by NX AppHub CLI in the AppRun.
+- The key `extra_rpaths` appends the RPATHs defined in the YAML to the defaults set by NX AppHub CLI; the paths are relative to the path of `binarypath` (`$ORIGIN`).
 
 #### 1.1.3.1 Example #1 - AppRun configuration
 
@@ -170,6 +175,9 @@ apprunconf:
   exec: "/usr/bin/inkscape"
   envvars:
     ENV_VAR: "VALUE"
+  extra_rpaths:
+    - "$ORIGIN/../lib/custom"
+    - "$ORIGIN/../../plugins"
   prebuild_commands:
     - echo "hello world"
 ```
@@ -181,7 +189,7 @@ The `sandbox` section in the application specification YAML defines how the syst
 
 | Key              | Type            | Description                                                                 |
 |------------------|-----------------|-----------------------------------------------------------------------------|
-| `type`           | string          | Required. Must be `none`, `bwrap`, or `firejail` |
+| `type`           | string          | Required. Must be `none`, `bwrap`, or `firejail`. |
 
 
 When generating a YAML template, as noted in [1.2 Generating a template YAML to build an AppImage](https://github.com/Nitrux/nx-apphub/wiki/YAML-Configuration-Syntax#12-generating-a-template-yaml-to-build-an-appimage), the default value for this section is `none`.
@@ -314,14 +322,14 @@ You can also specify whether the application is a CLI tool or a GUI application,
 
 | Key                   | Type   | Description                                                                 |
 |------------------------|--------|-----------------------------------------------------------------------------|
-| `--package`            | string | The name of the package (e.g., `mc`, `inkscape`)                            |
-| `--distro`             | string | The base distribution (e.g., `debian`, `ubuntu`, `devuan`, `kde-neon`)     |
-| `--release`            | string | The release codename (e.g., `testing`, `oracular`, `sid`)                   |
-| `--arch`               | string | The CPU architecture: `amd64` or `arm64` (default: `amd64`)                  |
-| `--components`         | list   | Space-separated list of APT components (e.g., `main`, `non-free`, `universe`, etc.) (default: `main`) |
-| `--output`             | string | Output filename for the YAML file (default: `app.yml`)                      |
-| `--integration-type`   | string | Integration type: `gui`, `cli`, or `wm` (default: `gui`)                    |
-| `--description-output` | string | Output filename for generated app description in Markdown (optional)        |
+| `--package`            | string | The name of the package (e.g., `mc`, `inkscape`).                            |
+| `--distro`             | string | The base distribution (e.g., `debian`, `ubuntu`, `devuan`, `kde-neon`).     |
+| `--release`            | string | The release codename (e.g., `testing`, `oracular`, `sid`).                   |
+| `--arch`               | string | The CPU architecture: `amd64` or `arm64` (default: `amd64`).                  |
+| `--components`         | list   | Space-separated list of APT components (e.g., `main`, `non-free`, `universe`, etc.) (default: `main`). |
+| `--output`             | string | Output filename for the YAML file (default: `app.yml`).                      |
+| `--integration-type`   | string | Integration type: `gui`, `cli`, or `wm` (default: `gui`).                    |
+| `--description-output` | string | Output filename for generated app description in Markdown (optional).        |
 
 #### 1.3.1 Example #1 - Basic syntax to generate template YAML
 
