@@ -179,7 +179,7 @@ apprunconf:
     - "$ORIGIN/../lib/custom"
     - "$ORIGIN/../../plugins"
   prebuild_commands:
-    - echo "hello world"
+    - "touch $APPDIR/hello_world.md"
 ```
 
 ### 1.1.4 Sandbox Configuration
