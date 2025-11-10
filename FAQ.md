@@ -4,7 +4,7 @@ This FAQ digs into naming, usage quirks, and common confusion points.
 
 ## 1. Why are the files called AppBoxes?
 
-We use the "AppBox" term to differentiate AppImages built using NX AppHub CLI and the curated YAML specifications from the Git-based repository ([NX AppHub Apps](https://github.com/Nitrux/nx-apphub-apps)) from AppImages built locally or downloaded from other sources.
+We use the "AppBox" term to differentiate bundles built using NX AppHub CLI and the curated YAML specifications from the Git-based repository ([NX AppHub Apps](https://github.com/Nitrux/nx-apphub-apps)) from AppImages built locally or downloaded from other sources.
 
 Any AppImage manually built, i.e., from a YAML file that isn't available in ([NX AppHub Apps](https://github.com/Nitrux/nx-apphub-apps)), downloaded from elsewhere, or renamed isn't considered an AppBox and won't be managed the same way by the CLI.
 
