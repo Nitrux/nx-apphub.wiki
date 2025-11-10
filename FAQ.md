@@ -168,7 +168,7 @@ No. Existing AppImages will continue to work on Nitrux, and you can run them man
 
 You can still use external AppImages in Nitrux, but they won't be managed or integrated by default. 
 
-  * _♦ Information: We will remove the standard (although optional) AppImage integration daemon, `appimaged`, just like we've already removed Zap and the NX Software Center from Nitrux._
+  * _♦ Information: Nitrux will not include the standard (although optional) AppImage integration daemon, `appimaged`, by default in future releases of the distribution._
 
 We're not deprecating external AppImages—we're adopting AppBoxes as a structured, Nitrux-first way to use them.
 
@@ -378,17 +378,11 @@ This focus ensures NX AppHub CLI and AppBoxes remain lean, maintainable, and foc
 
 ## 20. Which runtimes and compression formats do AppBoxes use?
 
-NX AppHub CLI offers a selection of multiple runtimes, these runtimes use FUSE 2 or FUSE 3 with varying levels of compression when building AppImages. However, AppBoxes, per our definition, should not require FUSE 2; their YAML files should use a FUSE 3 runtime (either `go` or `uruntime`).
+NX AppHub CLI offers a selection of runtimes; these use FUSE 2 or 3, with varying levels of compression during bundle building. However, AppBoxes, per our definition, should not require FUSE 2; their YAML files should use a FUSE 3 runtime (either `go` or `uruntime`).
 
-While AppImages traditionally use a runtime based on FUSE 2 (`libfuse.so.2`) for compatibility purposes, the YAML definitions from NX AppHub Apps should not use the  `classic` runtime. 
+While AppImages traditionally use a FUSE 2 runtime (`libfuse.so.2`) for compatibility, the YAML definitions from NX AppHub Apps do not use the `classic` runtime.
 
-However, NX AppHub CLI allows users to choose between two build modes.
-
-You can specify the runtime in your YAML file under the `buildinfo` section; see [1.1.1 Supported keys for buildinfo](https://github.com/Nitrux/nx-apphub/wiki/YAML-Configuration-Syntax#111-supported-keys-for-buildinfo).
-
-> _⚠️ Important: FUSE 2 is considered obsolete and unmaintained; some distributions no longer ship it by default._
-
-While FUSE 2 can often still be manually installed, we recognize that users and distributions increasingly prefer FUSE 3. Nitrux includes FUSE 2 for compatibility purposes with external AppImages.
+> _⚠️ Important: FUSE 2 is considered obsolete and unmaintained; some distributions no longer ship it by default; we recognize that users and distributions increasingly prefer FUSE 3. Nitrux continues to include FUSE 2 for compatibility purposes with external AppImages._
 
 Adding support for the Go-based `appimagetool` and `uruntime` advances NX AppHub CLI without breaking compatibility with existing setups.
 
@@ -398,7 +392,9 @@ This approach provides:
 - User flexibility.
 - Better alignment with future Linux distribution practices.
 
-For context, here's how much space different runtimes save using the same Inkscape AppDir (314.0 MiB uncompressed); here's a side-by-side comparison:
+Nonetheless, since NX AppHub CLI allows users to choose between two build modes (FUSE 2 or FUSE 3), edit the `buildinfo` section to specify the runtime in the YAML file; see [1.1.1 Supported keys for buildinfo](https://github.com/Nitrux/nx-apphub/wiki/YAML-Configuration-Syntax#111-supported-keys-for-buildinfo).
+
+For context, here's a side-by-side comparison of how much space and startup time different runtimes provide by using the same Inkscape AppDir (314.0 MiB uncompressed) as an example:
 
 ### 20.1 Compression efficiency by runtime: FUSE 2/3+SquashFS vs FUSE 3+DwarFS
 
