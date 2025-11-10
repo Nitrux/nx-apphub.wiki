@@ -410,11 +410,9 @@ For context, here's a side-by-side comparison of how much space and startup time
 
 These results highlight the benefits of migrating away from FUSE 2 and optionally adopting DwarFS for an even better compression-to-startup time ratio.
 
-While compressed AppImages introduce some startup overhead compared to running the application directly from an uncompressed AppDir, this tradeoff is intentional and beneficial.
+While compressed bundles introduce some startup overhead compared to running the application directly from an uncompressed AppDir, this tradeoff is intentional and beneficial.
 
-Compression significantly reduces disk space usage, download size, and distribution bandwidth.
-
-The slight delay on the first launch is generally outweighed by the convenience, reproducibility, and efficiency—especially on systems with modern I/O or SSDs, where the impact is minimal.
+Compression significantly reduces disk space usage, while the slight delay on the first launch is generally outweighed by the convenience, reproducibility, and efficiency—especially on systems with modern I/O or SSDs, where the impact is minimal and also preserves separation and immutability of the root.
 
 ## 21. Can I use PPAs in NX AppHub CLI?
 
