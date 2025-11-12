@@ -58,7 +58,7 @@ It will:
 * Walk through all ELF binaries and `.so` files
 * Find any libraries reported by `ldd` as `=> not found`
 
-### 3.1 Problem: AppImage launches with missing `.so` errors
+### 3.1 Problem: AppBox/AppImage launches with missing `.so` errors
 
 * Symptom:
 
@@ -67,7 +67,7 @@ error while loading shared libraries: libXYZ.so: cannot open shared object file:
 ```
 
 * Cause:
-    * Missing runtime shared libraries inside the AppImage.
+    * Missing runtime shared libraries inside the AppDir.
 
 * Solution:
     * Run `nx-apphub-cli` using the `--appdir-lint` option in the `build` command to find the missing shared libraries.
@@ -92,8 +92,8 @@ nx-apphub-cli build app.yml --appdir-lint squashfs-root/
 
 * Cause:
 
-    * This error occurs when the user runs an AppImage in a Linux distribution with an _older version of the GNU C Library (glibc)_ than the version required by the executable and dynamic libraries inside the AppImage. This error can occur when:
-        * The user builds an AppImage using newer `.deb` packages (e.g., from Debian `unstable`, Ubuntu `noble`, etc.), then attempts to run the AppImage on an older distribution (e.g., Debian `stable`, Ubuntu `jammy`) where the required glibc version (e.g., `GLIBC_2.38`) is unavailable.
+    * This error occurs when the user runs an bundled application in a Linux distribution with an _older version of the GNU C Library (glibc)_ than the version required by the executable and dynamic libraries inside the AppDir. This error can occur when:
+        * The user builds an AppDir using newer `.deb` packages (e.g., from Debian `unstable`, Ubuntu `noble`, etc.), then attempts to run the application in the bundle on an older distribution (e.g., Debian `stable`, Ubuntu `jammy`) where the required glibc version (e.g., `GLIBC_2.38`) is unavailable.
 
 * Solution:
 
@@ -118,7 +118,7 @@ readelf -sW /path/to/binary | grep GLIBC_
 ### 4.1 Error: `distrorepo` must be a list or object
 
 * Symptom:
-    * AppImage fails to build due to the wrong YAML syntax.
+    * AppBox/AppImage fails to build due to the wrong YAML syntax.
 
 * Solution:
     * Ensure your YAML has the correct structure. For example:
@@ -147,9 +147,9 @@ readelf -sW /path/to/binary | grep GLIBC_
 
 ## 5. Testing Process
 
-To include a YAML file in the curated central Git-based repository [NX AppHub Apps](https://github.com/Nitrux/nx-apphub-apps), it's a top priority that the resulting AppImage works in Nitrux so that once installed through `nx-apphub-cli`, we can consider it an AppBox.
+To include a YAML file in the curated central Git-based repository [NX AppHub Apps](https://github.com/Nitrux/nx-apphub-apps), it's a top priority that the resulting bundle works in Nitrux so that once installed through `nx-apphub-cli`, we can consider it an AppBox.
 
-Testing that a YAML produces a functional AppImage for Nitrux is easily achieved in a few steps.
+Testing that a YAML produces a functional bundle for Nitrux is easily achieved in a few steps.
 
 1. Create a work directory, i.e., `~/Build/nx-apphub` and switch to it.
 

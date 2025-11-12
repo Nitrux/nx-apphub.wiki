@@ -4,7 +4,7 @@ This FAQ digs into naming, usage quirks, and common confusion points.
 
 ## 1. Why are the files called AppBoxes?
 
-We use the "AppBox" term to differentiate bundles built using NX AppHub CLI and the curated YAML specifications from the Git-based repository ([NX AppHub Apps](https://github.com/Nitrux/nx-apphub-apps)) from AppImages built locally or downloaded from other sources.
+We use the "AppBox" term to differentiate files built using NX AppHub CLI and the curated YAML specifications from the Git-based repository ([NX AppHub Apps](https://github.com/Nitrux/nx-apphub-apps)) from AppImages built locally or downloaded from other sources.
 
 Any AppImage manually built, i.e., from a YAML file that isn't available in ([NX AppHub Apps](https://github.com/Nitrux/nx-apphub-apps)), downloaded from elsewhere, or renamed isn't considered an AppBox and won't be managed the same way by the CLI.
 
@@ -99,7 +99,7 @@ Nonetheless, the YAML files in [NX AppHub Apps](https://github.com/Nitrux/nx-app
 
 ## 10. Aren't AppBoxes just Debian packages repackaged as AppImages?
 
-Kind of—but that's exactly the point. AppBoxes take existing prebuilt packages (like `.deb` files) and stage them into self-contained application bundles that align with Nitrux's design principles: immutability, minimalism, and user-level application management.
+Kind of—but that's exactly the point. AppBoxes take existing prebuilt packages (like `.deb` files) and stage them into self-contained AppDir that aligns with Nitrux's design principles: immutability, minimalism, and user-level application management.
 
 Debian packages are for systems with a mutable root, tight integration with `dpkg` and APT, and system-wide installations.
 
@@ -158,7 +158,7 @@ No. NX AppHub CLI only manages AppBoxes.
 
 The CLI does not track, update, or integrate existing AppImages downloaded from websites or built manually. Although they may still run on Nitrux, they fall outside the scope of what we design NX AppHub CLI to manage.
 
-If you'd like NX AppHub CLI to manage a bundle, you must create a YAML file that builds it as an AppBox for Nitrux and contribute it to the curated apps repository. To contribute a functional YAML to the curated apps repository, see [NX AppHub Apps → Contributing](https://github.com/Nitrux/nx-apphub-apps?tab=readme-ov-file#contributing).
+If you'd like NX AppHub CLI to manage an application, you must create a YAML file that builds it as an AppBox for Nitrux and contribute it to the curated apps repository. To contribute a functional YAML to the curated apps repository, see [NX AppHub Apps → Contributing](https://github.com/Nitrux/nx-apphub-apps?tab=readme-ov-file#contributing).
 
 Renaming an AppImage to look like an AppBox will not make it manageable by the NX AppHub CLI.
 
@@ -176,7 +176,7 @@ We're not deprecating external AppImages—we're adopting AppBoxes as a structur
 
 No. NX AppHub CLI does not fetch AppImages from external sources. It doesn't download binaries—it builds them.
 
-NX AppHub CLI uses YAML definitions to stage `.deb` packages into an AppDir. The result is a structured, predictable AppImage bundle tailored for Nitrux, not a wrapper around third-party binaries.
+NX AppHub CLI uses YAML definitions to stage `.deb` packages into an AppDir. The result is a structured, predictable file tailored for Nitrux, not a wrapper around third-party binaries.
 
 You may use another AppImage tool to manage existing AppImages, but NX AppHub CLI is not designed to work like that.
 
@@ -186,7 +186,7 @@ While NX AppHub CLI supports running commands through `apprunconf.prebuild_comma
 
 Attempting to build an AppImage by downloading a portable binary complicates the process unnecessarily, requiring manual staging of missing files, libraries, environment adjustments, and integrations that NX AppHub CLI normally handles automatically via Debian packages.
 
-Following the intended workflow—building bundles from distribution packages—ensures simplicity, reliability, and full integration with the Nitrux system environment.
+Following the intended workflow—building an AppDir from distribution packages—ensures simplicity, reliability, and full integration with the Nitrux system environment.
 
 ## 14. Do AppBoxes support sandboxing?
 
@@ -194,7 +194,7 @@ Yes. When creating a YAML for an AppBox, the user can sandbox the application by
 
 - Other AppImages typically rely on tools like `appimaged` to sandbox them during integration. These tools create a `.desktop` launcher that runs the AppImage using Firejail with a generic AppImage profile.
 
-- AppBoxes, by contrast, declare a sandbox policy (e.g., Firejail or Bubblewrap) during the build process. When launched, the resulting AppBox runs with that sandbox, meaning the binary inside the bundle is executed with the sandbox, not the AppBox.
+- AppBoxes, by contrast, declare a sandbox policy (e.g., Firejail or Bubblewrap) during the build process. When launched, the resulting AppBox runs with that sandbox, meaning the binary inside the AppDir is executed with the sandbox, not the AppBox.
 
 The previous means sandboxing is declarative—but with one major difference:
 
@@ -214,7 +214,7 @@ To enable sandboxing, define a `sandbox:` section in the YAML file; see [1.1.4 S
 
 ## 15. How does NX AppHub CLI compare to other AppImage management tools?
 
-NX AppHub CLI is not "just" an "AppImage manager." Unlike tools that aim to aggregate or launch existing AppImages, it focuses on building structured, reproducible application bundles tailored to prioritizing Nitrux.
+NX AppHub CLI is not "just" an "AppImage manager." Unlike tools that aim to aggregate or launch existing AppImages, it focuses on building structured, reproducible application files tailored to prioritizing Nitrux.
 
 It treats AppImages as a format for distributing declaratively built applications, not as a random executable collection.
 
@@ -244,11 +244,11 @@ For example, to clarify how this differs from other general-purpose tools such a
 | **System Scope**            | Nitrux-first; Support for other Linux distributions is not a priority                            | Any Linux distribution                                                                       | Any Linux distribution                                                                                |
 | **File Layout Consistency** | Standardized AppDir structure following the [Filesystem Hierarchy Standard (FHS)](https://en.wikipedia.org/wiki/Filesystem_Hierarchy_Standard) | Varies due to heterogeneous sources            | Varies due to heterogeneous sources                                                                   |
 | **Extensibility**           | Users can contribute YAML specs to [NX AppHub Apps](https://github.com/Nitrux/nx-apphub-apps) or define local builds | Users can add local AppImages files manually via `zap`                   | Users can add install scripts to [AM database](https://portable-linux-apps.github.io/apps) or replace it with a custom repository |
-| **Design Focus**            | Minimal, purpose-built CLI tool to build and manage self-contained, sandboxed application bundles in Nitrux | Command-line package management interface and desktop integration functionality for AppImages | Command-line package management interface and desktop integration functionality for AppImages and portable binaries |
+| **Design Focus**            | Minimal, purpose-built CLI tool to build and manage self-contained, sandboxed application files in Nitrux | Command-line package management interface and desktop integration functionality for AppImages | Command-line package management interface and desktop integration functionality for AppImages and portable binaries |
 
 ***
 
-NX AppHub CLI is part of a broader, modular system **vertically integrated with the Nitrux workflow**. Its role is specific: to build and manage AppBoxes, self—contained application bundles prioritizing Nitrux.
+NX AppHub CLI is part of a broader, modular system **vertically integrated with the Nitrux workflow**. Its role is specific: to build and manage AppBoxes, self—contained application files prioritizing Nitrux.
 
 By contrast, utilities such as AM/AppMan and Zap are general-purpose tools that aggregate and manage various AppImages and portable programs (e.g., tarballs, static or bundled binaries) from upstream sources or third-party GitHub repositories, primarily providing a package management aspect for these files.
 
@@ -318,7 +318,7 @@ The correct way to address the need for an application to be managed by NX AppHu
 
 No. NX AppHub CLI does not attempt to enforce or guarantee C library compatibility across different Linux distributions.
 
-Unlike traditional AppImage practices that aim to target the "lowest common denominator" (e.g., building for the oldest supported Ubuntu LTS release), NX AppHub CLI and AppBoxes are designed to guarantee a self-contained application bundle that prioritizes Nitrux.
+Unlike traditional AppImage practices that aim to target the "lowest common denominator" (e.g., building for the oldest supported Ubuntu LTS release), NX AppHub CLI and AppBoxes are designed to guarantee a self-contained application files that prioritizes Nitrux.
 
 - AppBoxes target the C library and system environment provided in Nitrux (GNU C Library).
 - AppBoxes do not bundle alternative `libc` implementations like `musl` or older versions of `glibc`.
@@ -346,7 +346,7 @@ AppBoxes are intended to guarantee Nitrux users of functional, trusted applicati
 
 ***
 
-It's essential to understand that creating an AppImage using pre-compiled packages is not recommended by the AppImage developers, much less software that is compiled against a newer version of the GNU C Library, because such an AppImage will not work on a distribution with an older version of the GNU C Library due to missing symbols required by the executable and its runtime libraries inside the bundle, that's why the AppImage documentation mentions using the oldest supported version of a Linux distribution, and there's a prevalence for the preference to compile the bundled software instead; see [Reference AppImage documentation → Best practices → Binaries compiled on old enough base system](https://docs.appimage.org/reference/best-practices.html#binaries-compiled-on-old-enough-base-system). 
+It's essential to understand that creating an AppImage using pre-compiled packages is not recommended by the AppImage developers, much less software that is compiled against a newer version of the GNU C Library, because such an AppImage will not work on a distribution with an older version of the GNU C Library due to missing symbols required by the executable and its runtime libraries inside the AppDir, that's why the AppImage documentation mentions using the oldest supported version of a Linux distribution, and there's a prevalence for the preference to compile the bundled software instead; see [Reference AppImage documentation → Best practices → Binaries compiled on old enough base system](https://docs.appimage.org/reference/best-practices.html#binaries-compiled-on-old-enough-base-system). 
 
 The distributions often cited in the AppImage community for this purpose include:
 
@@ -361,7 +361,7 @@ Meanwhile, an AppBox targets Nitrux, not other Linux distributions; thus, NX App
 
 However, when using the `build` command in NX AppHub CLI, users can use a YAML to create an AppImage that precisely targets these older distributions; see [9. Does NX AppHub CLI only generate YAML files that create AppBoxes?](https://github.com/Nitrux/nx-apphub/wiki/FAQ#9-does-nx-apphub-cli-only-generate-yaml-files-that-create-appboxes), using packages compiled against older versions of the GNU C Library. 
 
-Nevertheless, YAML files that create such bundles won't be allowed in the [NX AppHub Apps](https://github.com/Nitrux/nx-apphub-apps) repository; therefore, based on our definition, they don't create an AppBox.
+Nevertheless, YAML files that create such files won't be allowed in the [NX AppHub Apps](https://github.com/Nitrux/nx-apphub-apps) repository; therefore, based on our definition, they don't create an AppBox.
 
 ## 19. Which CPU architectures does NX AppHub CLI support for building AppBoxes?
 
@@ -378,7 +378,7 @@ This focus ensures NX AppHub CLI and AppBoxes remain lean, maintainable, and foc
 
 ## 20. Which runtimes and compression formats do AppBoxes use?
 
-NX AppHub CLI offers a selection of runtimes; these use FUSE 2 or 3, with varying levels of compression during bundle building. However, AppBoxes, per our definition, should not require FUSE 2; their YAML files should use a FUSE 3 runtime (either `go` or `uruntime`).
+NX AppHub CLI offers a selection of runtimes; these use FUSE 2 or 3, with varying levels of compression during building. However, AppBoxes, per our definition, should not require FUSE 2; their YAML files should use a FUSE 3 runtime (either `go` or `uruntime`).
 
 While AppImages traditionally use a FUSE 2 runtime (`libfuse.so.2`) for compatibility, the YAML definitions from NX AppHub Apps do not use the `classic` runtime.
 
@@ -410,15 +410,15 @@ For context, here's a side-by-side comparison of how much space and startup time
 
 These results highlight the benefits of migrating away from FUSE 2 and optionally adopting DwarFS for an even better compression-to-startup time ratio.
 
-While compressed bundles introduce some startup overhead compared to running the application directly from an uncompressed AppDir, this tradeoff is intentional and beneficial.
+While compressed files introduce some startup overhead compared to running the application directly from an uncompressed AppDir, this tradeoff is intentional and beneficial.
 
 Compression significantly reduces disk space usage, while the slight delay on the first launch is generally outweighed by the convenience, reproducibility, and efficiency—especially on systems with modern I/O or SSDs, where the impact is minimal and also preserves separation and immutability of the root.
 
 ## 21. Can I use PPAs in NX AppHub CLI?
 
-Yes. NX AppHub CLI supports using PPAs when building bundles. You can define them in your YAML file under the `buildinfo.distrorepo.ppas` section.
+Yes. NX AppHub CLI supports using PPAs when building files. You can define them in your YAML file under the `buildinfo.distrorepo.ppas` section.
 
-However, YAML definitions submitted to the curated NX AppHub Apps repository must not use a PPA. Therefore, according to our definition, a YAML file that uses a PPA to obtain Debian packages to build a self-contained bundle does not produce an AppBox, but an AppImage. 
+However, YAML definitions submitted to the curated NX AppHub Apps repository must not use a PPA. Therefore, according to our definition, a YAML file that uses a PPA to obtain Debian packages to build a self-contained AppDir does not produce an AppBox, but an AppImage. 
 
 We base our definition of an AppBox on reproducibility and trust: builds must rely on trusted distribution repositories; see [10. Aren't AppBoxes just Debian packages repackaged as AppImages?](https://github.com/Nitrux/nx-apphub/wiki/FAQ#10-arent-appboxes-just-debian-packages-repackaged-as-appimages) and [16. I've heard AppImages are "insecure" and "badly maintained"? Wouldn't an AppBox inherit these defects?](https://github.com/Nitrux/nx-apphub/wiki/FAQ#16-ive-heard-appimages-are-insecure-and-badly-maintained-wouldnt-an-appbox-inherit-these-defects).
 

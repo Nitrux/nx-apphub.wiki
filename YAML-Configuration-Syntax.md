@@ -1,6 +1,6 @@
 # Introduction
 
-NX AppHub CLI builds the AppImages using YAML files. 
+NX AppHub CLI builds the AppBox/AppImage using YAML files. 
 
 The syntax used by NX AppHub is below; we detail each section and key for easier understanding.
 
@@ -42,7 +42,7 @@ YAML structure (high-level)
 
 🔹`buildinfo`
 
-The `buildinfo` section defines metadata and configuration for building the AppImage. This includes the application name, version, executable path, repositories, dependencies, and other relevant settings.
+The `buildinfo` section defines metadata and configuration for building the AppBox/AppImage. This includes the application name, version, executable path, repositories, dependencies, and other relevant settings.
 
 ### 1.1.1 Supported keys for `buildinfo`
 
@@ -54,13 +54,13 @@ The `buildinfo` section defines metadata and configuration for building the AppI
 | `desktoppath`| string          | Path to the `.desktop` file inside the Debian package (optional, used if needed).              |
 | `distrorepo` | list or object  | Either a flat list of repositories or an object with `base` and optional `ppas` sections.      |
 | `deps`       | list            | List of Debian package dependencies (as strings or as objects with `name` and `repo` fields). |
-| `runtime`    | string          | AppImage runtime to use when packaging: `classic` (FUSE 2/SquashFS), `go` (FUSE 3/SquashFS), or `uruntime` (FUSE 3/DwarFS). |
+| `runtime`    | string          | Runtime to use when packaging: `classic` (FUSE 2/SquashFS), `go` (FUSE 3/SquashFS), or `uruntime` (FUSE 3/DwarFS). |
 
 ### 1.1.2 Repository Information
 
 🔹`distrorepo` 
 
-The `distrorepo` key defines the list of package repositories used to retrieve dependencies for building the AppImage.
+The `distrorepo` key defines the list of package repositories used to retrieve dependencies for building an AppBox/AppImage.
 
 It supports a flat list of repository entries or a structured format with separate `base` and `ppas` keys.
 
@@ -150,18 +150,18 @@ To use a PPA, define it in the `ppas` section of `distrorepo`, and assign it an 
 
 🔹 `apprunconf`
 
-The `apprunconf` section defines how the AppImage runtime environment is configured when the application is launched.
+The `apprunconf` section defines how the runtime environment is configured when the application is launched.
 
 It controls the execution path, environment variables, binary and library paths, and optional pre-execution commands to set up the environment correctly.
 
 | Key      | Type   | Description                                                                    |
 |------------|--------|--------------------------------------------------------------------------------|
-| `setpath`    | string | Set PATH environment variable inside the AppImage.                              |
+| `setpath`    | string | Set PATH environment variable inside the AppBox/AppImage.                              |
 | `setlibpath` | string | Set LD_LIBRARY_PATH for shared libraries.                                       |
-| `exec`       | string | Path to the executable inside the AppImage.                                     |
-| `envvars`    | object | Key-value pairs of additional environment variables to set inside the AppImage. |
+| `exec`       | string | Path to the executable inside the AppBox/AppImage.                                     |
+| `envvars`    | object | Key-value pairs of additional environment variables to set inside the AppBox/AppImage. |
 | `extra_rpaths` | string \| list | Add extra RPATH entries to ELF binaries (only for the executable in `binarypath`). |
-| `prebuild_commands`    | list | Shell commands to execute during the AppImage build process after dependencies are extracted but before packaging. Useful for symlinks, cleanup, or pre-configuration. |
+| `prebuild_commands`    | list | Shell commands to execute during the build process after dependencies are extracted but before packaging. Useful for symlinks, cleanup, or pre-configuration. |
 
 - The key `envvars` supports adding extra paths for `LD_LIBRARY_PATH`; the paths defined in the YAML will *not overwrite* the default paths set by NX AppHub CLI in the AppRun.
 - The key `extra_rpaths` appends the RPATHs defined in the YAML to the defaults set by NX AppHub CLI; the paths are relative to the path of `binarypath` (`$ORIGIN`).
@@ -193,7 +193,7 @@ The `sandbox` section in the application specification YAML defines how the syst
 | `type`           | string          | Required. Must be `none`, `bwrap`, or `firejail`. |
 
 
-When generating a YAML template, as noted in [1.2 Generating a template YAML to build an AppImage](https://github.com/Nitrux/nx-apphub/wiki/YAML-Configuration-Syntax#12-generating-a-template-yaml-to-build-an-appimage), the default value for this section is `none`.
+When generating a YAML template, as noted in [1.2 Generating a template YAML](https://github.com/Nitrux/nx-apphub/wiki/YAML-Configuration-Syntax#12-generating-a-template-yaml), the default value for this section is `none`.
 
 ```
 sandbox:
@@ -269,7 +269,7 @@ When set to `firejail`, the application is launched using Firejail with a defaul
 >
 > _♦ Information: Nitrux 4.0.0 and newer, apply an AppArmor profile to Firejail itself to limit what Firejail is allowed to do, even when it runs as a SUID root binary. This does mitigate the risk of privilege escalation from a Firejail vulnerability._
 
-To enhance security when using Firejail to sandbox the executable inside the bundle, you can optionally specify an AppArmor profile using the `aa_profile` key. This profile must match the executable name inside the AppImage or be set to `none` to turn off AppArmor integration with Firejail.
+To enhance security when using Firejail to sandbox the executable inside the AppDir, you can optionally specify an AppArmor profile using the `aa_profile` key. This profile must match the executable name inside the AppDir or be set to `none` to turn off AppArmor integration with Firejail.
 
 If `aa_profile` is omitted, it defaults to `none`.
 
@@ -315,7 +315,7 @@ integration:
   type: cli
 ```
 
-### 1.3 Generating a template YAML to build an AppImage
+### 1.3 Generating a template YAML
 
 The `generate` command creates a YAML template for building an AppBox (AppImage). This saves time by automatically filling in the package name, version, dependencies, and repository information.
 
@@ -351,7 +351,7 @@ nx-apphub-cli generate \
 2. Replace the `binarypath` and `exec` values with the actual path to the app's executable (e.g., `/usr/bin/mc`).
 3. Optional fill-in environment variables or pre-build commands.
 
-### 1.4 Building an AppImage to validate a YAML file
+### 1.4 Building and validating a YAML file
 
 Use a valid YAML file (e.g., example-app.yaml) and pass it to NX AppHub CLI as an argument.
 
@@ -359,5 +359,5 @@ Use a valid YAML file (e.g., example-app.yaml) and pass it to NX AppHub CLI as a
 ```
 nx-apphub-cli build example-app.yaml
 ```
-2. Wait for `nx-apphub-cli` to build the AppImage.
-3. Find the output AppImage in the specified location.
+2. Wait for `nx-apphub-cli` to build the file.
+3. Find the output file in the specified location.
