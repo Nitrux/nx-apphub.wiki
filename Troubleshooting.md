@@ -58,7 +58,7 @@ It will:
 * Walk through all ELF binaries and `.so` files
 * Find any libraries reported by `ldd` as `=> not found`
 
-### 3.1 Problem: AppBox/AppImage launches with missing `.so` errors
+### 3.1 Problem: AppBox or AppImage launches with missing `.so` errors
 
 * Symptom:
 
