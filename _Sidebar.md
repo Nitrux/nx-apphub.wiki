@@ -42,7 +42,7 @@
             * [2.1 Error: Invalid PPA format: <value>. Expected format: <user>/<ppa-name> ](https://github.com/Nitrux/nx-apphub/wiki/Troubleshooting#21-error-invalid-ppa-format-value-expected-format-userppa-name)
             * [2.2 Error: Unknown repo ID <id> for package ](https://github.com/Nitrux/nx-apphub/wiki/Troubleshooting#22-error-unknown-repo-id-id-for-package-)
         * [3. Runtime Missing Libraries](https://github.com/Nitrux/nx-apphub/wiki/Troubleshooting#3-runtime-missing-libraries)
-            * [3.1 Problem: AppBox/AppImage launches with missing](https://github.com/Nitrux/nx-apphub/wiki/Troubleshooting#31-problem-appbox-appimage-launches-with-missing-so-errors)
+            * [3.1 Problem: AppBox or AppImage launches with missing](https://github.com/Nitrux/nx-apphub/wiki/Troubleshooting#31-problem-appbox-or-appimage-launches-with-missing-so-errors)
             * [3.2 Error: version 'GLIBC_X.XX' not found](https://github.com/Nitrux/nx-apphub/wiki/Troubleshooting#32-error-version-glibc_xxx-not-found)
         * [4. YAML Validation & Schema Errors](https://github.com/Nitrux/nx-apphub/wiki/Troubleshooting#4-yaml-validation--schema-errors)
             * [4.1 Error: distrorepo must be a list or object](https://github.com/Nitrux/nx-apphub/wiki/Troubleshooting#41-error-distrorepo-must-be-a-list-or-object)
