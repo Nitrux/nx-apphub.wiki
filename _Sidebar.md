@@ -47,7 +47,7 @@
         * [4. YAML Validation & Schema Errors](https://github.com/Nitrux/nx-apphub/wiki/Troubleshooting#4-yaml-validation--schema-errors)
             * [4.1 Error: distrorepo must be a list or object](https://github.com/Nitrux/nx-apphub/wiki/Troubleshooting#41-error-distrorepo-must-be-a-list-or-object)
         * [5. Testing Process](https://github.com/Nitrux/nx-apphub/wiki/Troubleshooting#5-testing-process)
-            * [5.1 Ensuring AppImage Portability](https://github.com/Nitrux/nx-apphub/wiki/Troubleshooting#51-ensuring-appimage-portability)
+            * [5.1 Ensuring AppDir Portability](https://github.com/Nitrux/nx-apphub/wiki/Troubleshooting#51-ensuring-appdir-portability)
 * [FAQ](https://github.com/Nitrux/nx-apphub/wiki/FAQ)
     * [Overview](https://github.com/Nitrux/nx-apphub/wiki/FAQ#1-faq-overview)
         * [1. Why are the files called AppBoxes?](https://github.com/Nitrux/nx-apphub/wiki/FAQ#1-why-are-the-files-called-appboxes)

@@ -170,7 +170,7 @@ mkdir -p ~/Build/nx-apphub && ~/Build/nx-apphub
 
 To contribute a functional YAML to the curated apps repository see [NX AppHub Apps → Contributing](https://github.com/Nitrux/nx-apphub-apps?tab=readme-ov-file#contributing).
 
-### 5.1 Ensuring AppImage Portability
+### 5.1 Ensuring AppDir Portability
 
 While we don't guarantee that the YAML definitions fetched by NX AppHub CLI from [NX AppHub Apps](https://github.com/Nitrux/nx-apphub-apps) will work in other Linux distributions, as noted in [4. Do AppBoxes work on other Linux distributions?](https://github.com/Nitrux/nx-apphub/wiki/FAQ#4-do-appboxes-work-on-other-linux-distributions). We recognize that some users reasonably expect AppImages to work across Linux distributions.
 
