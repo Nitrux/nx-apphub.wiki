@@ -34,8 +34,9 @@ YAML structure (high-level)
 │   ├── ro_binds
 │   └── ...
 └── integration
-    ├── gui_app
-    └── cli_app
+    ├── gui
+    └── cli
+    └── wm
 ```
 
 ## 1.1 Core Package Information
