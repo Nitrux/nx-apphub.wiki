@@ -48,7 +48,7 @@
             * [4.1 Setting environment variables inside AppRun](https://github.com/Nitrux/nx-apphub/wiki/Troubleshooting#41-setting-environment-variables-inside-apprun)
             * [4.2 Unsetting host environment variables inside Bubblewrap](https://github.com/Nitrux/nx-apphub/wiki/Troubleshooting#42-unsetting-host-environment-variables-inside-bubblewrap)
             * [4.3 Detecting “KDE Session” inside AppImages](https://github.com/Nitrux/nx-apphub/wiki/Troubleshooting#43-detecting-kde-session-inside-appimages)
-            * [4.4 Ensuring Qt/MauiKit/Kirigami apps load their bundled plugins](https://github.com/Nitrux/nx-apphub/wiki/Troubleshooting#44-ensuring-qtmauikitkirigami-apps-load-their-bundled-plugins)
+            * [4.4 Ensuring Qt, MauiKit, and Kirigami apps load their bundled plugins](https://github.com/Nitrux/nx-apphub/wiki/Troubleshooting#44-ensuring-qt-mauikit-and-kirigami-apps-load-their-bundled-plugins)
         * [5. YAML Validation & Schema Errors](https://github.com/Nitrux/nx-apphub/wiki/Troubleshooting#4-yaml-validation--schema-errors)
             * [5.1 Error: distrorepo must be a list or object](https://github.com/Nitrux/nx-apphub/wiki/Troubleshooting#41-error-distrorepo-must-be-a-list-or-object)
         * [6. Testing Process](https://github.com/Nitrux/nx-apphub/wiki/Troubleshooting#5-testing-process)
