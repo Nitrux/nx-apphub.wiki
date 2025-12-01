@@ -201,7 +201,7 @@ apprunconf:
 
 This solution allows Qt/KF/Maui applications to load the correct theme engine even when running on non-KDE environments.
 
-### 4.4 Ensuring Qt/MauiKit/Kirigami apps load their bundled plugins
+### 4.4 Ensuring Qt, MauiKit, and Kirigami apps load their bundled plugins
 
 * Symptom:
 
