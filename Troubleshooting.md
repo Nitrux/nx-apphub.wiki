@@ -113,9 +113,120 @@ To check the required glibc version for a binary:
 readelf -sW /path/to/binary | grep GLIBC_
 ```
 
-## 4. YAML Validation & Schema Errors
+## 4. Environment Variables in YAML (Theme, QPA Platform, Qt Paths, etc.)
 
-### 4.1 Error: `distrorepo` must be a list or object
+Some desktop environments (DEs) and toolkits rely heavily on environment variables to detect the session type, load the correct style plugin, or pick up theme configuration. When building an AppBox or AppImage with NX AppHub CLI, these executables inside may need environment variables that do not automatically match the host system, especially when a sandbox, such as `bwrap`.
+
+This use case can lead to issues such as:
+
+* Applications are not picking up the expected theme.
+* KDE/Kirigami/Maui applications defaulting to their fallback style
+* Incorrect Qt plugin or QML import paths
+* Wayland/X11 mismatches
+* Icon theme discrepancies despite bundling the icons
+
+This section explains how to correctly set environment variables inside your YAML file to ensure that the AppImage behaves consistently across different desktop environments.
+
+### 4.1 Setting environment variables inside AppRun
+
+Any environment variables added under `apprunconf.envvars` are exported inside the AppDir runtime, before launching the application:
+
+```
+apprunconf:
+  envvars:
+    QT_QPA_PLATFORM: "wayland;xcb"
+    QT_PLUGIN_PATH: "$APPDIR/usr/lib/x86_64-linux-gnu/qt6/plugins"
+    QT_QPA_PLATFORMTHEME: ""
+```
+
+### 4.2 Unsetting host environment variables inside Bubblewrap
+
+* Symptom:
+
+    * Some applications will work correctly only when unsetting some of the host environment variables or overrding them, for example:
+
+```
+QT_QPA_PLATFORMTHEME=kde
+```
+
+* Cause:
+
+    * If the AppBox or AppImage does not contain a matching platform theme plugin, the application may fail to style properly.
+
+
+* Solution:
+
+    * To prevent this, unset such variables in the sandbox:
+
+```
+sandbox:
+  type: bwrap
+  bwrap_unset-env:
+    - DISPLAY
+    - QT_QPA_PLATFORMTHEME
+```
+
+This ensures the sandboxed AppBox or AppImage only sees values defined inside `apprunconf`.
+
+### 4.3 Detecting “KDE Session” inside AppImages
+
+* Symptom:
+
+    * Some toolkits, such as Qt6, KDE Frameworks 6, Kirigami, and MauiKit, rely on certain environment variables to detect whether they are running in a "KDE-compatible environment." For example, KDE Plasma automatically sets these variables:
+
+```
+XDG_CURRENT_DESKTOP=KDE
+KDE_FULL_SESSION=true
+KDE_SESSION_VERSION=6
+XDG_CONFIG_DIRS=/home/user/.config/kdedefaults:/etc/xdg
+```
+
+* Cause:
+
+    * In other sessions (e.g., Hyprland, GNOME, Sway, i3, etc.), these variables do not exist, causing Qt/KF/Maui apps to fall back to a generic style, even if icons and plugins are present in the AppBox or AppImage.
+
+* Solution:
+
+    * Provide KDE session hints inside the AppRun:
+
+```
+apprunconf:
+  envvars:
+    XDG_CURRENT_DESKTOP: "KDE"
+    KDE_FULL_SESSION: "true"
+    KDE_SESSION_VERSION: "6"
+    XDG_CONFIG_DIRS: "$HOME/.config/kdedefaults:/etc/xdg"
+    QT_QPA_PLATFORMTHEME: ""
+```
+
+This solution allows Qt/KF/Maui applications to load the correct theme engine even when running on non-KDE environments.
+
+### 4.4 Ensuring Qt/MauiKit/Kirigami apps load their bundled plugins
+
+* Symptom:
+
+Some applications fail to load the correct Qt style plugin (Breeze, Maui, Kirigami).
+
+* Cause:
+    
+    * Plugin paths and import paths are set in the runtime environment.
+
+* Solution:
+
+    * Add the necessary environment variables to the AppRun.
+
+```
+apprunconf:
+  envvars:
+    QT_PLUGIN_PATH: "$APPDIR/usr/lib/x86_64-linux-gnu/qt6/plugins"
+    QT_QML_IMPORT_PATH: "$APPDIR/usr/lib/x86_64-linux-gnu/qt6/qml"
+    QML_IMPORT_PATH: "$APPDIR/usr/lib/x86_64-linux-gnu/qt6/qml"
+    QML2_IMPORT_PATH: "$APPDIR/usr/lib/x86_64-linux-gnu/qt5/qml"
+```
+
+## 5. YAML Validation & Schema Errors
+
+### 5.1 Error: `distrorepo` must be a list or object
 
 * Symptom:
     * AppBox/AppImage fails to build due to the wrong YAML syntax.
@@ -145,7 +256,7 @@ readelf -sW /path/to/binary | grep GLIBC_
       arch: amd64
 ```
 
-## 5. Testing Process
+## 6. Testing Process
 
 To include a YAML file in the curated central Git-based repository [NX AppHub Apps](https://github.com/Nitrux/nx-apphub-apps), it's a top priority that the resulting bundle works in Nitrux so that once installed through `nx-apphub-cli`, we can consider it an AppBox.
 
@@ -170,7 +281,7 @@ mkdir -p ~/Build/nx-apphub && ~/Build/nx-apphub
 
 To contribute a functional YAML to the curated apps repository see [NX AppHub Apps → Contributing](https://github.com/Nitrux/nx-apphub-apps?tab=readme-ov-file#contributing).
 
-### 5.1 Ensuring AppDir Portability
+### 6.1 Ensuring AppDir Portability
 
 While we don't guarantee that the YAML definitions fetched by NX AppHub CLI from [NX AppHub Apps](https://github.com/Nitrux/nx-apphub-apps) will work in other Linux distributions, as noted in [4. Do AppBoxes work on other Linux distributions?](https://github.com/Nitrux/nx-apphub/wiki/FAQ#4-do-appboxes-work-on-other-linux-distributions). We recognize that some users reasonably expect AppImages to work across Linux distributions.
 
