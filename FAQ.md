@@ -382,7 +382,8 @@ NX AppHub CLI offers a selection of runtimes; these use FUSE 2 or 3, with varyin
 
 While AppImages traditionally use a FUSE 2 runtime (`libfuse.so.2`) for compatibility, the YAML definitions from NX AppHub Apps do not use the `classic` runtime.
 
-> _⚠️ Important: FUSE 2 is considered obsolete and unmaintained; some distributions no longer ship it by default; we recognize that users and distributions increasingly prefer FUSE 3. Nitrux continues to include FUSE 2 for compatibility purposes with external AppImages._
+> [!WARNING]
+> FUSE 2 is considered obsolete and unmaintained; some distributions no longer ship it by default; we recognize that users and distributions increasingly prefer FUSE 3. Nitrux continues to include FUSE 2 for compatibility purposes with external AppImages._
 
 Adding support for the Go-based `appimagetool` and `uruntime` advances NX AppHub CLI without breaking compatibility with existing setups.
 

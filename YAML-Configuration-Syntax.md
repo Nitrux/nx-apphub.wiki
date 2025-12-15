@@ -76,7 +76,8 @@ Each entry specifies the target Linux distribution, its release codename, archit
 | `arch`    | string | Target architecture (`amd64` or `arm64`)                   |
 | `components` | list  | Optional list of APT components like `main`, `universe`, `non-free`, etc. |
 
-> _⚠️ Important: When using `ubuntu`, the only architecture available is `amd64`. Likewise, when using `ubuntu-ports`, the only architecture available is `arm64`._
+> [!WARNING]
+> When using `ubuntu`, the only architecture available is `amd64`. Likewise, when using `ubuntu-ports`, the only architecture available is `arm64`._
 
 NX AppHub CLI supports specifying a single or multiple repositories in this section.
 
@@ -207,9 +208,11 @@ When using `bwrap`, you can declaratively enable fine-grained namespace isolatio
 
 These are expressed as boolean flags or structured lists, allowing precise configuration of the sandbox environment.
 
-> _⚠️ Important: Mounting host directories like `/usr` or `/lib64` inside the sandbox may override the AppBox's bundled libraries, leading to conflicts._
+> [!WARNING]
+> Mounting host directories like `/usr` or `/lib64` inside the sandbox may override the AppBox's bundled libraries, leading to conflicts._
 
-> _⚠️ Important: Only mount these paths if: The AppBox requires shared libraries from the host, or you're intentionally relying on the host's dynamic linker or ABI._
+> [!WARNING]
+> Only mount these paths if: The AppBox requires shared libraries from the host, or you're intentionally relying on the host's dynamic linker or ABI._
 
 | Key               | Type                  | Description                                                                |
 |-------------------|-----------------------|----------------------------------------------------------------------------|
@@ -266,7 +269,8 @@ sandbox:
 
 When set to `firejail`, the application is launched using Firejail with a default sandboxing profile. However,  **Firejail sandboxing is only supported for CLI apps**. 
 
-> _⚠️ Important: Firejail is a SUID binary, while it enables powerful sandboxing features, it can lead to privilege escalation if exploited. Firejail is **not** inherently bad, but it's a powerful, sharp tool, and it cuts both ways, but anything using SUID root is inherently dangerous._
+> [!WARNING]
+> Firejail is a SUID binary, while it enables powerful sandboxing features, it can lead to privilege escalation if exploited. Firejail is **not** inherently bad, but it's a powerful, sharp tool, and it cuts both ways, but anything using SUID root is inherently dangerous._
 >
 > _♦ Information: Nitrux 4.0.0 and newer, apply an AppArmor profile to Firejail itself to limit what Firejail is allowed to do, even when it runs as a SUID root binary. This does mitigate the risk of privilege escalation from a Firejail vulnerability._
 
@@ -294,7 +298,8 @@ sandbox:
 
 The `integration` section in the YAML specification defines how the daemon integrates applications into the system. This section determines whether the daemon adds an Appbox to the app launcher or only as shell aliases.
 
-> _⚠️ Important: When using `integration.type` with the value `wm`, `sandbox.type` must be set to none._
+> [!WARNING]
+> When using `integration.type` with the value `wm`, `sandbox.type` must be set to none._
 
 > _♦ Information: For `wm` entries, if the session launcher does not include an icon, the integration will default to using `preferences-system-windows`._
 
