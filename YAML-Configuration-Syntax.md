@@ -334,7 +334,7 @@ You can also specify whether the application is a CLI tool or a GUI application,
 | Key                   | Type   | Description                                                                 |
 |------------------------|--------|-----------------------------------------------------------------------------|
 | `--package`            | string | The name of the package (e.g., `mc`, `inkscape`).                            |
-| `--distro`             | string | The base distribution (e.g., `debian`, `ubuntu`, `devuan`, `kde-neon`).     |
+| `--distro`             | string | The base distribution (e.g., `debian`, `ubuntu`, `devuan`, `kde-neon`, `nitrux`).     |
 | `--release`            | string | The release codename (e.g., `testing`, `oracular`, `sid`).                   |
 | `--arch`               | string | The CPU architecture: `amd64` or `arm64` (default: `amd64`).                  |
 | `--components`         | list   | Space-separated list of APT components (e.g., `main`, `non-free`, `universe`, etc.) (default: `main`). |
