@@ -353,8 +353,7 @@ nx-apphub-cli generate \
  --components <component1> <component2> ... \
  --output <file> \
  --description-output <file> \
- --integration-type <gui|cli|wm> \
-
+ --integration-type <gui|cli|wm> 
 ```
 
 1. Open the generated file (e.g., `app.yml`) in a text editor.
