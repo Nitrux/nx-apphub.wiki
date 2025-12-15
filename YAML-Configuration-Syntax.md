@@ -327,7 +327,7 @@ integration:
 
 ### 1.3 Generating a template YAML
 
-The `generate` command creates a YAML template for building an AppBox (AppImage). This saves time by automatically filling in the package name, version, dependencies, and repository information.
+The `generate` command creates a YAML template for building an AppBox (AppImage). This command saves time by automatically filling in the package name, version, dependencies, and repository information. NX AppHub CLI creates the files in the working directory.
 
 You can also specify whether the application is a CLI tool or a GUI application, which affects how it will be integrated.
 
