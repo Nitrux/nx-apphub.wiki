@@ -44,4 +44,5 @@ NX AppHub CLI isn't a traditional package manager or an AppImage runtime—it's 
 - **A closed or proprietary ecosystem or a cross-distro utility**. While NX AppHub CLI is designed specifically for Nitrux and doesn't aim for compatibility with other distributions (even if AppImages themselves do), it remains fully open-source. Users can manually build applications from their own YAML definitions, and we have licensed both the utility and its curated app definitions under a 100% FOSS license. PRs are welcome.
 
 - **Not a container, runtime, VM hypervisor, Live USB creator, Linux distro, desktop environment, emulator, abstraction layer, or—for the record—proprietary software.**
-> **Note**: We don't know why anyone would think that, but one can never know, so let's clarify that.
+> [!NOTE]
+> We don't know why anyone would think that, but one can never know, so let's clarify that.

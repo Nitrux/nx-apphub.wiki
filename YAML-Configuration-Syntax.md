@@ -77,7 +77,7 @@ Each entry specifies the target Linux distribution, its release codename, archit
 | `components` | list  | Optional list of APT components like `main`, `universe`, `non-free`, etc. |
 
 > [!WARNING]
-> When using `ubuntu`, the only architecture available is `amd64`. Likewise, when using `ubuntu-ports`, the only architecture available is `arm64`._
+> When using `ubuntu`, the only architecture available is `amd64`. Likewise, when using `ubuntu-ports`, the only architecture available is `arm64`.
 
 NX AppHub CLI supports specifying a single or multiple repositories in this section.
 
@@ -124,7 +124,8 @@ NX AppHub CLI supports using Launchpad PPAs as additional package sources.
 
 To use a PPA, define it in the `ppas` section of `distrorepo`, and assign it an `id`. Then reference that `id` in the `repo` field for any dependency on the `deps` list.
 
-> _Note: PPAs are only supported when `distro: ubuntu` is specified._
+> [!NOTE]
+> PPAs are only supported when `distro: ubuntu` is specified.
 
 #### 1.1.2.5 Example #3 - Base repository and PPA repository
 
@@ -209,10 +210,10 @@ When using `bwrap`, you can declaratively enable fine-grained namespace isolatio
 These are expressed as boolean flags or structured lists, allowing precise configuration of the sandbox environment.
 
 > [!WARNING]
-> Mounting host directories like `/usr` or `/lib64` inside the sandbox may override the AppBox's bundled libraries, leading to conflicts._
+> Mounting host directories like `/usr` or `/lib64` inside the sandbox may override the AppBox's bundled libraries, leading to conflicts.
 
 > [!WARNING]
-> Only mount these paths if: The AppBox requires shared libraries from the host, or you're intentionally relying on the host's dynamic linker or ABI._
+> Only mount these paths if: The AppBox requires shared libraries from the host, or you're intentionally relying on the host's dynamic linker or ABI.
 
 | Key               | Type                  | Description                                                                |
 |-------------------|-----------------------|----------------------------------------------------------------------------|
@@ -270,15 +271,17 @@ sandbox:
 When set to `firejail`, the application is launched using Firejail with a default sandboxing profile. However,  **Firejail sandboxing is only supported for CLI apps**. 
 
 > [!WARNING]
-> Firejail is a SUID binary, while it enables powerful sandboxing features, it can lead to privilege escalation if exploited. Firejail is **not** inherently bad, but it's a powerful, sharp tool, and it cuts both ways, but anything using SUID root is inherently dangerous._
+> Firejail is a SUID binary, while it enables powerful sandboxing features, it can lead to privilege escalation if exploited. Firejail is **not** inherently bad, but it's a powerful, sharp tool, and it cuts both ways, but anything using SUID root is inherently dangerous.
 >
-> _♦ Information: Nitrux 4.0.0 and newer, apply an AppArmor profile to Firejail itself to limit what Firejail is allowed to do, even when it runs as a SUID root binary. This does mitigate the risk of privilege escalation from a Firejail vulnerability._
+> [!NOTE]
+> Nitrux 4.0.0 and newer, apply an AppArmor profile to Firejail itself to limit what Firejail is allowed to do, even when it runs as a SUID root binary. This does mitigate the risk of privilege escalation from a Firejail vulnerability.
 
 To enhance security when using Firejail to sandbox the executable inside the AppDir, you can optionally specify an AppArmor profile using the `aa_profile` key. This profile must match the executable name inside the AppDir or be set to `none` to turn off AppArmor integration with Firejail.
 
 If `aa_profile` is omitted, it defaults to `none`.
 
-> _♦ Information: Firejail's integration with AppArmor is separate from the AppArmor profile applied by Nitrux to Firejail. In other words: AppArmor profile on Firejail itself → Firejail launches the actual executable inside the AppImage/AppBox → Optional AppArmor profile applied to the executable inside the sandbox._
+> [!NOTE]
+> Firejail's integration with AppArmor is separate from the AppArmor profile applied by Nitrux to Firejail. In other words: AppArmor profile on Firejail itself → Firejail launches the actual executable inside the AppImage/AppBox → Optional AppArmor profile applied to the executable inside the sandbox.
 
 | Key          | Type   | Description                                                                                   |
 |--------------|--------|-----------------------------------------------------------------------------------------------|
@@ -299,9 +302,10 @@ sandbox:
 The `integration` section in the YAML specification defines how the daemon integrates applications into the system. This section determines whether the daemon adds an Appbox to the app launcher or only as shell aliases.
 
 > [!WARNING]
-> When using `integration.type` with the value `wm`, `sandbox.type` must be set to none._
+> When using `integration.type` with the value `wm`, `sandbox.type` must be set to none.
 
-> _♦ Information: For `wm` entries, if the session launcher does not include an icon, the integration will default to using `preferences-system-windows`._
+> [!NOTE]
+> For `wm` entries, if the session launcher does not include an icon, the integration will default to using `preferences-system-windows`.
 
 
 | Key     | Type    | Description                                       |
