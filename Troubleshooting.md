@@ -268,7 +268,7 @@ Testing that a YAML produces a functional bundle for Nitrux is easily achieved i
 mkdir -p ~/Build/nx-apphub && ~/Build/nx-apphub
 ```
 
-2. Generate a YAML file, see [1.3 Generating a template YAM](https://github.com/Nitrux/nx-apphub/wiki/YAML-Configuration-Syntax#13-generating-a-template-yaml) and build it, see [1.4 Building and validating a YAML file](https://github.com/Nitrux/nx-apphub/wiki/YAML-Configuration-Syntax#14-building-and-validating-a-yaml-file).
+2. Generate a YAML file, see [1.3 Generating a template YAML](https://github.com/Nitrux/nx-apphub/wiki/YAML-Configuration-Syntax#13-generating-a-template-yaml) and build it, see [1.4 Building and validating a YAML file](https://github.com/Nitrux/nx-apphub/wiki/YAML-Configuration-Syntax#14-building-and-validating-a-yaml-file).
 
 3. Once NX AppHub CLI builds an AppBox, simply run the AppBox within the container.
     * For finding missing libraries, see [3.1 Problem: AppBox launches with missing .so errors](https://github.com/Nitrux/nx-apphub/wiki/Troubleshooting#31-problem-appbox-launches-with-missing-so-errors).
@@ -324,15 +324,15 @@ For Fedora:
     - sudo dnf install fuse fuse3 fuse-libs
 ```
 
-4. Generate a YAML file, see [1.3 Generating a template YAML to build an AppBox](https://github.com/Nitrux/nx-apphub/wiki/YAML-Configuration-Syntax#13-generating-a-template-yaml) and build it, see [1.4 Building and validating a YAML file](https://github.com/Nitrux/nx-apphub/wiki/YAML-Configuration-Syntax#14-building-and-validating-a-yaml-file).
+5. Generate a YAML file, see [1.3 Generating a template YAML to build an AppBox](https://github.com/Nitrux/nx-apphub/wiki/YAML-Configuration-Syntax#13-generating-a-template-yaml) and build it, see [1.4 Building and validating a YAML file](https://github.com/Nitrux/nx-apphub/wiki/YAML-Configuration-Syntax#14-building-and-validating-a-yaml-file).
 
-5. Once NX AppHub CLI builds an AppBox, simply run the AppBox within the container.
+6. Once NX AppHub CLI builds an AppBox, simply run the AppBox within the container.
     * For finding missing libraries, see [3.1 Problem: AppBox launches with missing .so errors](https://github.com/Nitrux/nx-apphub/wiki/Troubleshooting#31-problem-appbox-launches-with-missing-so-errors).
 
 ```
 ./my-application-1.0.1-x86_64.AppBox
 ```
 
-6. Repeat steps 4 and 5 until the AppBox launches in the container(s).
+7. Repeat steps 4 and 5 until the AppBox launches in the container(s).
 
 To contribute a functional YAML to the curated apps repository see [NX AppHub Apps → Contributing](https://github.com/Nitrux/nx-apphub-apps?tab=readme-ov-file#contributing).
