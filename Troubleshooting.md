@@ -2,7 +2,7 @@
 
 This page provides solutions and diagnostic steps for common issues encountered when using NX AppHub CLI. 
 
-Whether you're experiencing build failures, missing dependencies in your AppImages, or problems with PPA integration, this guide will help you identify and resolve the most frequent errors. 
+Whether you're experiencing build failures, missing dependencies in your AppBoxes, or problems with PPA integration, this guide will help you identify and resolve the most frequent errors. 
 
 For best results, please ensure you're using the latest version of the tool and that your YAML configuration follows the correct schema.
 
@@ -48,7 +48,7 @@ Use tools like `apt search` or `apt-file` in a Distrobox container (see our tuto
 
 ## 3. Runtime Missing Libraries
 
-NX AppHub CLI includes a linter that scans an extracted AppImage directory (like `squashfs-root/)` and:
+NX AppHub CLI includes a linter that scans an extracted AppBox directory (like `squashfs-root/)` and:
 
 * Detects missing shared libraries (i.e., those that would break the app at runtime).
 
@@ -58,7 +58,7 @@ It will:
 * Walk through all ELF binaries and `.so` files
 * Find any libraries reported by `ldd` as `=> not found`
 
-### 3.1 Problem: AppBox or AppImage launches with missing `.so` errors
+### 3.1 Problem: AppBox launches with missing .so errors
 
 * Symptom:
 
@@ -97,9 +97,9 @@ nx-apphub-cli build app.yml --appdir-lint squashfs-root/
 
 * Solution:
 
-    * If you're building a custom AppImage for use outside Nitrux:
+    * If you're building a custom AppBox for use outside Nitrux:
         * Use `.deb` packages from a distribution that matches the GNU C Library (glibc) version of your target runtime environment.
-        * Do not use packages compiled for newer distributions (e.g., Debian `sid`) if you plan to run the AppImage on older distributions (e.g., Debian `bookworm`).
+        * Do not use packages compiled for newer distributions (e.g., Debian `sid`) if you plan to run the AppBox on older distributions (e.g., Debian `bookworm`).
 
 To check the glibc version on your target system:
 
@@ -115,7 +115,7 @@ readelf -sW /path/to/binary | grep GLIBC_
 
 ## 4. Environment Variables in YAML (Theme, QPA Platform, Qt Paths, etc.)
 
-Some desktop environments (DEs) and toolkits rely heavily on environment variables to detect the session type, load the correct style plugin, or pick up theme configuration. When building an AppBox or AppImage with NX AppHub CLI, these executables inside may need environment variables that do not automatically match the host system, especially when a sandbox, such as `bwrap`.
+Some desktop environments (DEs) and toolkits rely heavily on environment variables to detect the session type, load the correct style plugin, or pick up theme configuration. When building an AppBox with NX AppHub CLI, these executables inside may need environment variables that do not automatically match the host system, especially when a sandbox, such as `bwrap`.
 
 This use case can lead to issues such as:
 
@@ -125,7 +125,7 @@ This use case can lead to issues such as:
 * Wayland/X11 mismatches
 * Icon theme discrepancies despite bundling the icons
 
-This section explains how to correctly set environment variables inside your YAML file to ensure that the AppImage behaves consistently across different desktop environments.
+This section explains how to correctly set environment variables inside your YAML file to ensure that the AppBox behaves consistently across different desktop environments.
 
 ### 4.1 Setting environment variables inside AppRun
 
@@ -151,7 +151,7 @@ QT_QPA_PLATFORMTHEME=kde
 
 * Cause:
 
-    * If the AppBox or AppImage does not contain a matching platform theme plugin, the application may fail to style properly.
+    * If the AppBox does not contain a matching platform theme plugin, the application may fail to style properly.
 
 
 * Solution:
@@ -166,9 +166,9 @@ sandbox:
     - QT_QPA_PLATFORMTHEME
 ```
 
-This ensures the sandboxed AppBox or AppImage only sees values defined inside `apprunconf`.
+This ensures the sandboxed AppBox only sees values defined inside `apprunconf`.
 
-### 4.3 Detecting “KDE Session” inside AppImages
+### 4.3 Detecting “KDE Session” inside AppBoxes
 
 * Symptom:
 
@@ -183,7 +183,7 @@ XDG_CONFIG_DIRS=/home/user/.config/kdedefaults:/etc/xdg
 
 * Cause:
 
-    * In other sessions (e.g., Hyprland, GNOME, Sway, i3, etc.), these variables do not exist, causing Qt/KF/Maui apps to fall back to a generic style, even if icons and plugins are present in the AppBox or AppImage.
+    * In other sessions (e.g., Hyprland, GNOME, Sway, i3, etc.), these variables do not exist, causing Qt/KF/Maui apps to fall back to a generic style, even if icons and plugins are present in the AppBox.
 
 * Solution:
 
@@ -224,12 +224,12 @@ apprunconf:
     QML2_IMPORT_PATH: "$APPDIR/usr/lib/x86_64-linux-gnu/qt5/qml"
 ```
 
-## 5. YAML Validation & Schema Errors
+## 5. YAML Validation and Schema Errors
 
 ### 5.1 Error: `distrorepo` must be a list or object
 
 * Symptom:
-    * AppBox/AppImage fails to build due to the wrong YAML syntax.
+    * AppBox fails to build due to the wrong YAML syntax.
 
 * Solution:
     * Ensure your YAML has the correct structure. For example:
@@ -268,30 +268,30 @@ Testing that a YAML produces a functional bundle for Nitrux is easily achieved i
 mkdir -p ~/Build/nx-apphub && ~/Build/nx-apphub
 ```
 
-2. Generate a YAML file, see [1.2 Generating a template YAML to build an AppImage](https://github.com/Nitrux/nx-apphub/wiki/YAML-Configuration-Syntax#12-generating-a-template-yaml-to-build-an-appimage) and build it, see [1.3 Building an AppImage to validate a YAML file](https://github.com/Nitrux/nx-apphub/wiki/YAML-Configuration-Syntax#13-building-an-appimage-to-validate-a-yaml-file).
+2. Generate a YAML file, see [1.3 Generating a template YAML to build an AppBox](https://github.com/Nitrux/nx-apphub/wiki/YAML-Configuration-Syntax#13-generating-a-template-yaml-to-build-an-appimage) and build it, see [1.4 Building an AppBox to validate a YAML file](https://github.com/Nitrux/nx-apphub/wiki/YAML-Configuration-Syntax#14-building-an-appimage-to-validate-a-yaml-file).
 
-3. Once NX AppHub CLI builds an AppImage, simply run the AppImage within the container.
-    * For finding missing libraries, see [3.1 Problem: AppImage launches with missing .so errors](https://github.com/Nitrux/nx-apphub/wiki/Troubleshooting#31-problem-appimage-launches-with-missing-so-errors).
+3. Once NX AppHub CLI builds an AppBox, simply run the AppBox within the container.
+    * For finding missing libraries, see [3.1 Problem: AppBox launches with missing .so errors](https://github.com/Nitrux/nx-apphub/wiki/Troubleshooting#31-problem-appbox-launches-with-missing-so-errors).
 
 ```
-./my-application-1.0.1-x86_64.AppImage
+./my-application-1.0.1-x86_64.AppBox
 ```
 
-4. Repeat steps 2 and 3 until the AppImage launches in Nitrux.
+4. Repeat steps 2 and 3 until the AppBox launches in Nitrux.
 
 To contribute a functional YAML to the curated apps repository see [NX AppHub Apps → Contributing](https://github.com/Nitrux/nx-apphub-apps?tab=readme-ov-file#contributing).
 
 ### 6.1 Ensuring AppDir Portability
 
-While we don't guarantee that the YAML definitions fetched by NX AppHub CLI from [NX AppHub Apps](https://github.com/Nitrux/nx-apphub-apps) will work in other Linux distributions, as noted in [4. Do AppBoxes work on other Linux distributions?](https://github.com/Nitrux/nx-apphub/wiki/FAQ#4-do-appboxes-work-on-other-linux-distributions). We recognize that some users reasonably expect AppImages to work across Linux distributions.
+While we don't guarantee that the YAML definitions fetched by NX AppHub CLI from [NX AppHub Apps](https://github.com/Nitrux/nx-apphub-apps) will work in other Linux distributions, as noted in [4. Do AppBoxes work on other Linux distributions?](https://github.com/Nitrux/nx-apphub/wiki/FAQ#4-do-appboxes-work-on-other-linux-distributions). We recognize that some users reasonably expect AppBoxes to work across Linux distributions.
 
 Since NX AppHub CLI allows users to define their own YAML files, users are free to test and adapt their builds for broader portability, but doing so is optional and outside the core goals of this project.
 
 Regardless, below is our recommended process for testing their portability.
 
-First, create a container of another distribution using Distrobox (see our tutorial on [how to use Distrobox](https://nxos.org/tutorial/how-to-use-distrobox-in-nitrux/)), then run the AppImage in that container.
+First, create a container of another distribution using Distrobox (see our tutorial on [how to use Distrobox](https://nxos.org/tutorial/how-to-use-distrobox-in-nitrux/)), then run the AppBox in that container.
 
-For example, use Arch Linux and Fedora to test the AppImage:
+For example, use Arch Linux and Fedora to test the AppBox:
 
 1. Create both containers.
 
@@ -313,7 +313,7 @@ mkdir -p ~/Build/nx-apphub && ~/Build/nx-apphub
 [Tab #2] distrobox enter fedora-dbox
 ```
 
-4. Install the required dependencies to run AppImages.
+4. Install the required dependencies to run AppBoxes.
     * _♦ Information: Refer to each distribution's package index or search tools to find the correct FUSE packages._
 
 ```
@@ -324,15 +324,15 @@ For Fedora:
     - sudo dnf install fuse fuse3 fuse-libs
 ```
 
-4. Generate a YAML file, see [1.2 Generating a template YAML to build an AppImage](https://github.com/Nitrux/nx-apphub/wiki/YAML-Configuration-Syntax#12-generating-a-template-yaml-to-build-an-appimage) and build it, see [1.3 Building an AppImage to validate a YAML file](https://github.com/Nitrux/nx-apphub/wiki/YAML-Configuration-Syntax#13-building-an-appimage-to-validate-a-yaml-file).
+4. Generate a YAML file, see [1.3 Generating a template YAML to build an AppBox](https://github.com/Nitrux/nx-apphub/wiki/YAML-Configuration-Syntax#13-generating-a-template-yaml-to-build-an-appimage) and build it, see [1.4 Building an AppBox to validate a YAML file](https://github.com/Nitrux/nx-apphub/wiki/YAML-Configuration-Syntax#14-building-an-appimage-to-validate-a-yaml-file).
 
-5. Once NX AppHub CLI builds an AppImage, simply run the AppImage within the container.
-    * For finding missing libraries, see [3.1 Problem: AppImage launches with missing .so errors](https://github.com/Nitrux/nx-apphub/wiki/Troubleshooting#31-problem-appimage-launches-with-missing-so-errors).
+5. Once NX AppHub CLI builds an AppBox, simply run the AppBox within the container.
+    * For finding missing libraries, see [3.1 Problem: AppBox launches with missing .so errors](https://github.com/Nitrux/nx-apphub/wiki/Troubleshooting#31-problem-appbox-launches-with-missing-so-errors).
 
 ```
-./my-application-1.0.1-x86_64.AppImage
+./my-application-1.0.1-x86_64.AppBox
 ```
 
-6. Repeat steps 4 and 5 until the AppImage launches in the container(s).
+6. Repeat steps 4 and 5 until the AppBox launches in the container(s).
 
 To contribute a functional YAML to the curated apps repository see [NX AppHub Apps → Contributing](https://github.com/Nitrux/nx-apphub-apps?tab=readme-ov-file#contributing).

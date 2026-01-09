@@ -6,14 +6,14 @@ Each application is self-contained and built on demand, giving users full visibi
 
 ## 1. Key Features
 
-* Build and manage AppBoxes (AppImages prioritizing Nitrux) locally from curated or custom YAML definitions—no containers or compiling required.
+* Build and manage AppBoxes (Nitrux-native application bundles based on the AppImage format) locally from curated or custom YAML definitions; no containers or compiling required.
 * No root needed—installs apps in your user directory without touching the base system.
 * Uses declarative YAML definitions from Git-based app repository ([NX AppHub Apps](https://github.com/Nitrux/nx-apphub-apps)).
 * Optional integrity checks to detect missing shared libraries in AppBoxes.
 * Supports updates, rollbacks, and manual builds for full control.
 * Cleans up after itself to keep your system tidy.
 
-NX AppHub CLI isn't a traditional package manager or an AppImage runtime—it's a purpose-built tool for fast, clean, and reliable building and managing AppBoxes: AppImages that prioritize Nitrux.
+NX AppHub CLI isn't a traditional package manager or an AppImage runtime; it's a purpose-built tool for fast, clean, and reliable building and managing AppBoxes: Nitrux-native application bundles based on the AppImage format.
 
 ***
 
@@ -26,7 +26,7 @@ NX AppHub CLI isn't a traditional package manager or an AppImage runtime—it's 
 
 - **A fully automated builder** that handles the entire process—from fetching Debian packages via metadata defined in YAML files to assembling complete files locally, without requiring manual intervention.
 
-  * NX AppHub CLI builds AppBoxes, an AppImage prioritizing Nitrux. However, these files differ in key ways to conventional AppImages; see [1. Why are the files called AppBoxes?](https://github.com/Nitrux/nx-apphub/wiki/FAQ#1-why-are-the-files-called-appboxes), [2. Are AppBoxes the same as AppImages?](https://github.com/Nitrux/nx-apphub/wiki/FAQ#2-are-appboxes-the-same-as-appimages), and [3. Do AppBoxes follow the official AppImage specification?](https://github.com/Nitrux/nx-apphub/wiki/FAQ#3-do-appboxes-follow-the-official-appimage-specification).
+  * NX AppHub CLI builds AppBoxes: Nitrux-native application bundles based on the AppImage format. While they utilize this format, these files differ in key ways from conventional AppImages; see [1. Why are the files called AppBoxes?](https://github.com/Nitrux/nx-apphub/wiki/FAQ#1-why-are-the-files-called-appboxes), [2. Are AppBoxes the same as AppImages?](https://github.com/Nitrux/nx-apphub/wiki/FAQ#2-are-appboxes-the-same-as-appimages), and [3. Do AppBoxes follow the official AppImage specification?](https://github.com/Nitrux/nx-apphub/wiki/FAQ#3-do-appboxes-follow-the-official-appimage-specification).
 
 - **A simple, flexible tool that prioritizes ease of use over complexity**. It supports manual builds from user-provided YAML definitions, includes built-in backup handling for safe rollbacks, and maintains application integrity without complicated configuration.
 
@@ -37,7 +37,7 @@ NX AppHub CLI isn't a traditional package manager or an AppImage runtime—it's 
   * Unlike traditional package managers, it doesn't interact with a system-wide package database, doesn't require root, and doesn't modify the root filesystem.
   * It does not perform runtime dependency management since we designed it for AppBoxes (AppImages). Any dependencies are resolved during the build process using the YAML definition and bundled into the final AppBox.
 
-- **An AppImage runtime and integration environment**. Unlike Flatpak, which includes runtime management, sandboxing, and full desktop integration, NX AppHub CLI focuses solely on building and managing AppBoxes (AppImages prioritizing Nitrux) with a lightweight, straightforward approach, without imposing a full runtime or environment.
+- **An AppImage runtime and integration environment**. Unlike Flatpak, which includes runtime management, sandboxing, and full desktop integration, NX AppHub CLI focuses solely on building and managing AppBoxes (Nitrux-native application bundles) with a lightweight, straightforward approach, without imposing a full runtime or environment.
 
   * For desktop integration, we use [NX AppHub Daemon](https://github.com/Nitrux/nx-apphubd).
 

@@ -1,6 +1,6 @@
 # Introduction
 
-NX AppHub CLI builds the AppBox/AppImage using YAML files. 
+NX AppHub CLI builds the AppBox using YAML files. 
 
 The syntax used by NX AppHub is below; we detail each section and key for easier understanding.
 
@@ -43,7 +43,7 @@ YAML structure (high-level)
 
 🔹`buildinfo`
 
-The `buildinfo` section defines metadata and configuration for building the AppBox/AppImage. This includes the application name, version, executable path, repositories, dependencies, and other relevant settings.
+The `buildinfo` section defines metadata and configuration for building the AppBox. This includes the application name, version, executable path, repositories, dependencies, and other relevant settings.
 
 ### 1.1.1 Supported keys for `buildinfo`
 
@@ -61,7 +61,7 @@ The `buildinfo` section defines metadata and configuration for building the AppB
 
 🔹`distrorepo` 
 
-The `distrorepo` key defines the list of package repositories used to retrieve dependencies for building an AppBox/AppImage.
+The `distrorepo` key defines the list of package repositories used to retrieve dependencies for building an AppBox.
 
 It supports a flat list of repository entries or a structured format with separate `base` and `ppas` keys.
 
@@ -159,10 +159,10 @@ It controls the execution path, environment variables, binary and library paths,
 
 | Key      | Type   | Description                                                                    |
 |------------|--------|--------------------------------------------------------------------------------|
-| `setpath`    | string | Set PATH environment variable inside the AppBox/AppImage.                              |
+| `setpath`    | string | Set PATH environment variable inside the AppBox.                              |
 | `setlibpath` | string | Set LD_LIBRARY_PATH for shared libraries.                                       |
-| `exec`       | string | Path to the executable inside the AppBox/AppImage.                                     |
-| `envvars`    | object | Key-value pairs of additional environment variables to set inside the AppBox/AppImage. |
+| `exec`       | string | Path to the executable inside the AppBox.                                     |
+| `envvars`    | object | Key-value pairs of additional environment variables to set inside the AppBox. |
 | `extra_rpaths` | string \| list | Add extra RPATH entries to ELF binaries (only for the executable in `binarypath`). |
 | `prebuild_commands`    | list | Shell commands to execute during the build process after dependencies are extracted but before packaging. Useful for symlinks, cleanup, or pre-configuration. |
 
@@ -196,7 +196,7 @@ The `sandbox` section in the application specification YAML defines how the syst
 | `type`           | string          | Required. Must be `none`, `bwrap`, or `firejail`. |
 
 
-When generating a YAML template, as noted in [1.2 Generating a template YAML](https://github.com/Nitrux/nx-apphub/wiki/YAML-Configuration-Syntax#12-generating-a-template-yaml), the default value for this section is `none`.
+When generating a YAML template, as noted in [1.3 Generating a template YAML](https://github.com/Nitrux/nx-apphub/wiki/YAML-Configuration-Syntax#13-generating-a-template-yaml), the default value for this section is `none`.
 
 ```
 sandbox:
@@ -327,7 +327,7 @@ integration:
 
 ### 1.3 Generating a template YAML
 
-The `generate` command creates a YAML template for building an AppBox (AppImage). This command saves time by automatically filling in the package name, version, dependencies, and repository information. NX AppHub CLI creates the files in the working directory.
+The `generate` command creates a YAML template for building an AppBox. This command saves time by automatically filling in the package name, version, dependencies, and repository information. NX AppHub CLI creates the files in the working directory.
 
 You can also specify whether the application is a CLI tool or a GUI application, which affects how it will be integrated.
 
