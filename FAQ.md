@@ -37,7 +37,7 @@ Our goal in Nitrux is reliability and integration, not adherence to cross-distro
 
 Not necessarily. While AppBoxes use the portable AppImage format, the binary packages rely on Nitrux system libraries (including modern glibc). They are not guaranteed or intended to run on other distributions, particularly those with older base systems. 
 
-The YAML files in the curated apps repository are guaranteed to generate a file that is specifically functional in Nitrux, ergo an AppBox.
+The YAML files in the curated apps repository generate AppBoxes; files specifically designed and guaranteed to be functional in Nitrux.
 
 However, nothing about NX AppHub CLI "locks" them to Nitrux and from working elsewhere, except for old Linux distributions or distributions not using the GNU C Library; see [3. Do AppBoxes follow the official AppImage specification?](https://github.com/Nitrux/nx-apphub/wiki/FAQ#3-do-appboxes-follow-the-official-appimage-specification) and [18. Does NX AppHub CLI handle C library compatibility?](https://github.com/Nitrux/nx-apphub/wiki/FAQ#18-does-nx-apphub-cli-handle-c-library-compatibility). The goal is reliability and integration within Nitrux, not portability as a universal rule.
 
@@ -51,7 +51,7 @@ It's important to understand how the portability aspect of an AppImage works; wh
 
 For evident reasons, we cannot know or guarantee the content of the root directory of other Linux distributions; thus, other Linux distributions are likely not to include the same files in their root.
 
-Since Nitrux already includes many libraries, the number of files necessary for the AppImage to work in Nitrux is less; therefore, while a YAML file creates an AppImage that prioritizes Nitrux—ergo, it's an AppBox—the same AppImage may not work in other Linux distributions immediately.
+Since Nitrux provides a specific set of system libraries, AppBoxes are built to rely on them rather than bundling redundant or older copies. Therefore, while the file utilizes the AppImage format, it is structurally a Nitrux-native application bundle (AppBox), and it may not work on other distributions that lack this specific library baseline.
 
 ## 5. Can I rename an AppBox?
 
@@ -330,7 +330,7 @@ Unlike traditional AppImage practices that aim to target the "lowest common deno
 
 - AppBoxes target the C library and system environment provided in Nitrux (GNU C Library).
 - AppBoxes do not bundle alternative `libc` implementations like `musl` or older versions of `glibc`.
-- NX AppHub CLI does not enforce compatibility workarounds for other distributions, such as those using an older version of the GNU C Library than the version we use in Nitrux; ergo, AppBoxes prioritize Nitrux.
+- NX AppHub CLI does not enforce compatibility workarounds for other distributions, such as those using an older version of the GNU C Library than the version we use in Nitrux.
 
 This is intentional.
 
