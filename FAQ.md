@@ -176,7 +176,8 @@ No. Existing AppImages will continue to work on Nitrux, and you can run them man
 
 You can still use external AppImages in Nitrux, but they won't be managed or integrated by default. 
 
-  * _♦ Information: Nitrux will not include the standard (although optional) AppImage integration daemon, `appimaged`, by default in future releases of the distribution._
+> [!NOTE]
+> Nitrux will not include the standard (although optional) AppImage integration daemon, `appimaged`, by default in future releases of the distribution._
 
 We're not deprecating external AppImages—we're adopting AppBoxes as a structured, Nitrux-first way to use them.
 
