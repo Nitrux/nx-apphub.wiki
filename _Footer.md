@@ -1,1 +1,1 @@
-©2025 Nitrux Latinoamericana S.C.
+©2026 Nitrux Latinoamericana S.C.
