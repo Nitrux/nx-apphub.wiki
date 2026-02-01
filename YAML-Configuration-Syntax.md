@@ -168,6 +168,9 @@ It controls the execution path, environment variables, binary and library paths,
 
 - The key `envvars` supports adding extra paths for `LD_LIBRARY_PATH`; the paths defined in the YAML will *not overwrite* the default paths set by NX AppHub CLI in the AppRun.
 - The key `extra_rpaths` appends the RPATHs defined in the YAML to the defaults set by NX AppHub CLI; the paths are relative to the path of `binarypath` (`$ORIGIN`).
+  - `$ORIGIN` = `AppDir/usr/bin` (binary location)
+  - `$ORIGIN/../..` = `AppDir`
+  - `$ORIGIN/../../usr/lib/x86_64-linux-gnu/blas` = `AppDir/usr/lib/x86_64-linux-gnu/blas`
 - It's necessary to include the extra RPATHs in `LD_LIBRARY_PATH`; otherwise, while NX AppHub CLI patches the executable, the linker (`ld-linux.so`) won't look into the specified paths.
 
 #### 1.1.3.1 Example #1 - AppRun configuration
