@@ -21,7 +21,6 @@ AppBoxes diverge from the traditional AppImage specification in key ways:
 * AppBoxes are sandboxed by default(*) and are built to use either Firejail, Firejail+AppArmor, or Bubblewrap.
 * AppBoxes use a FUSE 3 runtime (`go` or `uruntime`) in their YAML definitions.
 
-
 ## 3. Do AppBoxes follow the official AppImage specification?
 
 Not entirely. An AppBox does not aim to follow the AppImage specification—rather, it uses the AppImage format as a delivery mechanism for applications, with functionality in Nitrux as the top priority; this reflects an important philosophical distinction.
@@ -52,7 +51,9 @@ It's important to understand how AppImage portability works: anything not in the
 
 For evident reasons, we cannot know or guarantee the content of the root directory of other Linux distributions; thus, other Linux distributions are likely not to include the same files in their root.
 
-Since Nitrux provides a specific set of system libraries, AppBoxes rely on them rather than bundling redundant or older copies. Therefore, while the file uses the AppImage format, it is structurally a Nitrux-native application bundle (AppBox) and may not work on other distributions that lack this specific library baseline.
+Since Nitrux provides a specific set of system libraries, AppBoxes rely on them rather than bundling redundant or older copies; you know exactly what is *inside the box* because your system built it using only the components Nitrux was missing.
+
+Therefore, while the file uses the AppImage format, it is structurally a Nitrux-native application bundle (AppBox) and may not work on other distributions that lack this specific library baseline.
 
 ## 5. Can I rename an AppBox?
 
