@@ -13,7 +13,7 @@ Each application is self-contained and built on demand, giving users full visibi
 * Supports updates, rollbacks, and manual builds for full control.
 * Cleans up after itself to keep your system tidy.
 
-NX AppHub CLI isn't a traditional package manager or an AppImage runtime; it's a purpose-built tool for fast, clean, and reliable building and managing AppBoxes: Nitrux-native application bundles.
+NX AppHub CLI isn't a traditional package manager or an AppImage runtime; it's a purpose-built tool for fast, clean, and reliable building and managing AppBoxes.
 
 ***
 
@@ -26,18 +26,17 @@ NX AppHub CLI isn't a traditional package manager or an AppImage runtime; it's a
 
 - **A fully automated builder** that handles the entire process—from fetching Debian packages via metadata defined in YAML files to assembling complete files locally, without requiring manual intervention.
 
-  * NX AppHub CLI builds AppBoxes: Nitrux-native application bundles. While they utilize this format, these files differ in key ways from conventional AppImages; see [1. Why are the files called AppBoxes?](https://github.com/Nitrux/nx-apphub/wiki/FAQ#1-why-are-the-files-called-appboxes), [2. Are AppBoxes the same as AppImages?](https://github.com/Nitrux/nx-apphub/wiki/FAQ#2-are-appboxes-the-same-as-appimages), and [3. Do AppBoxes follow the official AppImage specification?](https://github.com/Nitrux/nx-apphub/wiki/FAQ#3-do-appboxes-follow-the-official-appimage-specification).
+  * NX AppHub CLI builds **AppBoxes**. These files differ in key ways from conventional AppImages; see [1. Why are the files called AppBoxes?](https://github.com/Nitrux/nx-apphub/wiki/FAQ#1-why-are-the-files-called-appboxes), [2. Are AppBoxes the same as AppImages?](https://github.com/Nitrux/nx-apphub/wiki/FAQ#2-are-appboxes-the-same-as-appimages), and [3. Do AppBoxes follow the official AppImage specification?](https://github.com/Nitrux/nx-apphub/wiki/FAQ#3-do-appboxes-follow-the-official-appimage-specification).
 
 - **A simple, flexible tool that prioritizes ease of use over complexity**. It supports manual builds from user-provided YAML definitions, includes built-in backup handling for safe rollbacks, and maintains application integrity without complicated configuration.
 
 ## 3. What isn't NX AppHub CLI?
 
-- **A traditional package manager**. Using a YAML definition, it parses and downloads `.deb` packages directly using APT-style metadata and mirrors, bypassing and not requiring APT or `dpkg` to function; it's best thought of as *"a builder and installer for self-contained applications—more like Homebrew meets AppImage—not APT for AppImages."*
+- **A traditional package manager**. While it consumes standard Debian packages, it completely bypasses APT and `dpkg`. It does not interact with a system-wide database, requires no root privileges, and never touches the root filesystem.
 
-  * Unlike traditional package managers, it doesn't interact with a system-wide package database, doesn't require root, and doesn't modify the root filesystem.
-  * It does not perform runtime dependency management since we designed it for AppBoxes. Any dependencies are resolved during the build process using the YAML definition and bundled into the final AppBox.
+  * NX AppHub is a builder, not just an installer. It resolves dependencies declaratively at build time using a YAML definition, bundling them into the final self-contained AppBox. It's best thought of as a declarative builder for portable applications. It takes a YAML definition and assembles a self-contained AppBox, similar to how container builders work, but optimized for desktop applications.
 
-- **An AppImage runtime and integration environment**. Unlike Flatpak, which includes runtime management, sandboxing, and full desktop integration, NX AppHub CLI focuses solely on building and managing AppBoxes (Nitrux-native application bundles) with a lightweight, straightforward approach, without imposing a full runtime or environment.
+- **An AppImage runtime and integration environment**. Unlike Flatpak, which includes runtime management, sandboxing, and full desktop integration, NX AppHub CLI focuses solely on building and managing AppBoxes with a lightweight, straightforward approach, without imposing a full runtime or environment.
 
   * For desktop integration, we use [NX AppHub Daemon](https://github.com/Nitrux/nx-apphubd).
 
