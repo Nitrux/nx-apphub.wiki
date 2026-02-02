@@ -21,7 +21,6 @@ AppBoxes diverge from the traditional AppImage specification in key ways:
 * AppBoxes are sandboxed by default(*) and are built to use either Firejail, Firejail+AppArmor, or Bubblewrap.
 * AppBoxes use a FUSE 3 runtime (`go` or `uruntime`) in their YAML definitions.
 
-
 ## 3. Do AppBoxes follow the official AppImage specification?
 
 Not entirely. An AppBox does not aim to follow the AppImage specification—rather, it uses the AppImage format as a delivery mechanism for applications, with functionality in Nitrux as the top priority; this reflects an important philosophical distinction.
@@ -272,7 +271,7 @@ Technically, no. By design, an AppBox would not inherit those perceived defects.
 
 However, regarding *external AppImages*, as with any technical question, _it depends_.
 
-This use case may apply depending on the source of the AppImage. While some upstream developers distribute their software via AppImages, third parties distributing software in AppImage format may not have transparent build processes or eventually stop maintaining the AppImage they build, which can lead to this perception. 
+This use case may apply depending on the source of the AppImage. While some upstream developers distribute their software via AppImages, third parties that distribute software in AppImage format may not have transparent build processes or may eventually stop maintaining the AppImage they build, which can lead to this perception. 
 
 In addition, generally speaking, since the files may not come from a centralized repository or an authoritative site, which is out of the norm for the traditional expectation of software acquisition in a Linux distribution, critics of AppImages consider this to be a contention point in favor of invalidating their proliferation.
 
