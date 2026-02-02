@@ -43,7 +43,7 @@ YAML structure (high-level)
 
 🔹`buildinfo`
 
-The `buildinfo` section defines metadata and configuration for building the AppBox. This includes the application name, version, executable path, repositories, dependencies, and other relevant settings.
+The `buildinfo` section defines metadata and configuration for building the AppBox, which includes the application name, version, executable path, repositories, dependencies, and other relevant settings.
 
 ### 1.1.1 Supported keys for `buildinfo`
 
@@ -153,7 +153,7 @@ To use a PPA, define it in the `ppas` section of `distrorepo`, and assign it an 
 
 🔹 `apprunconf`
 
-The `apprunconf` section defines how the runtime environment is configured when the application is launched.
+The `apprunconf` section defines how the runtime environment is configured at application launch.
 
 It controls the execution path, environment variables, binary and library paths, and optional pre-execution commands to set up the environment correctly.
 
@@ -213,7 +213,7 @@ When using `bwrap`, you can declaratively enable fine-grained namespace isolatio
 These are expressed as boolean flags or structured lists, allowing precise configuration of the sandbox environment.
 
 > [!WARNING]
-> Mounting host directories like `/usr` or `/lib64` inside the sandbox may override the AppBox's bundled libraries, leading to conflicts.
+Mounting host directories such as `/usr` or `/lib64` within the sandbox may override the AppBox's bundled libraries, causing conflicts.
 
 > [!WARNING]
 > Only mount these paths if: The AppBox requires shared libraries from the host, or you're intentionally relying on the host's dynamic linker or ABI.
@@ -271,15 +271,15 @@ sandbox:
 
 #### 1.1.4.2 Firejail
 
-When set to `firejail`, the application is launched using Firejail with a default sandboxing profile. However,  **Firejail sandboxing is only supported for CLI apps**. 
+When set to `firejail`, the application is launched with Firejail using the default sandboxing profile. However,  **only CLI apps use Firejail sandboxing**. 
 
 > [!WARNING]
-> Firejail is a SUID binary, while it enables powerful sandboxing features, it can lead to privilege escalation if exploited. Firejail is **not** inherently bad, but it's a powerful, sharp tool, and it cuts both ways, but anything using SUID root is inherently dangerous.
+> Firejail is a SUID binary; while it provides powerful sandboxing capabilities, it can lead to privilege escalation if exploited. Firejail is not inherently bad, but it's a powerful, sharp tool that cuts both ways; anything that uses SUID root is inherently dangerous.
 
 > [!NOTE]
-> Nitrux 5.0.0 and newer, apply an AppArmor profile to Firejail itself to limit what Firejail is allowed to do, even when it runs as a SUID root binary. This does mitigate the risk of privilege escalation from a Firejail vulnerability.
+> Nitrux 5.0.0 and newer, apply an AppArmor profile to Firejail itself to limit what Firejail is allowed to do, even when it runs as a SUID root binary, which does mitigate the risk of privilege escalation from a Firejail vulnerability.
 
-To enhance security when using Firejail to sandbox the executable inside the AppDir, you can optionally specify an AppArmor profile using the `aa_profile` key. This profile must match the executable name inside the AppDir or be set to `none` to turn off AppArmor integration with Firejail.
+To enhance security when using Firejail to sandbox the executable inside the AppDir, you can optionally specify an AppArmor profile using the `aa_profile` key. This profile must match the executable name within the AppDir, or set to `none` to disable AppArmor integration with Firejail.
 
 If `aa_profile` is omitted, it defaults to `none`.
 
@@ -319,7 +319,7 @@ The `integration` section in the YAML specification defines how the daemon integ
 - `gui`: The application appears in application menus.
 - `cli`: The application is available only as a command-line alias.
 - `wm`: The application is a window manager. It is not sandboxed and is available only as a command-line alias.
-  - _♦ Information: For more information about this use-case; see [1. Trade-offs and design limitations under a rootless model: Desktops in an AppBox?](https://github.com/Nitrux/nx-apphub/wiki/Limitations#1-trade-offs-and-design-limitations-under-a-rootless-model-desktops-in-an-appbox)_
+  - _♦ Information: For more information about this use-case, see [1. Trade-offs and design limitations under a rootless model: Desktops in an AppBox?](https://github.com/Nitrux/nx-apphub/wiki/Limitations#1-trade-offs-and-design-limitations-under-a-rootless-model-desktops-in-an-appbox)_
 
 #### 1.2.1 Example #1 - Integrating a command-line app
 
@@ -332,7 +332,7 @@ integration:
 
 The `generate` command creates a YAML template for building an AppBox. This command saves time by automatically filling in the package name, version, dependencies, and repository information. NX AppHub CLI creates the files in the working directory.
 
-You can also specify whether the application is a CLI tool or a GUI application, which affects how it will be integrated.
+You can also specify whether the application is a CLI tool or a GUI application, which affects how the daemon integrates them.
 
 | Key                   | Type   | Description                                                                 |
 |------------------------|--------|-----------------------------------------------------------------------------|
@@ -365,7 +365,7 @@ nx-apphub-cli generate \
 
 ### 1.4 Building and validating a YAML file
 
-Use a valid YAML file (e.g., example-app.yaml) and pass it to NX AppHub CLI as an argument.
+Use a valid YAML file (e.g., example-app.yaml) and pass it to the NX AppHub CLI as an argument.
 
 1. Run `nx-apphub-cli` with the `build` command and input the path to the YAML file:
 ```
