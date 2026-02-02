@@ -4,7 +4,7 @@ While AppBoxes and NX AppHub CLI offer a flexible, user-centric application mana
 
 ## 1. Trade-offs and design limitations under a rootless model: Desktops in an AppBox?
 
-While it's technically possible to package standalone window managers (like Blackbox (X11), Openbox (X11), Sway (Wayland), or Hyprland (Wayland), etcetera) or even full desktop environments (like Plasma with KWin or GNOME with Mutter) into AppBoxes, session-based integration presents clear limitations for both.
+While it's technically possible to package standalone window managers (like Blackbox (X11), Openbox (X11), Sway (Wayland), or Hyprland (Wayland), etc.) or even full desktop environments (like Plasma with KWin or GNOME with Mutter) into AppBoxes, session-based integration presents clear limitations for both.
 
 Still, they are now better defined rather than categorically excluded.
 
@@ -12,13 +12,13 @@ AppBoxes as defined in [FAQ → 2. Are AppBoxes the same as AppImages?](https://
 
 - **Rootless operation**: AppBoxes are built and managed entirely in user space without requiring elevated privileges at any stage—installation, update, or removal.
 - **Immutable system integrity**: AppBoxes never write to or depend on modifying the base system. They respect the read-only nature of Nitrux's root filesystem and avoid tampering with system directories like `/usr `or `/etc`.
-- **Predictable lifecycle**: Every AppBox is registered, tracked, and updated via the NX AppHub CLI. This ensures consistent management and avoids the fragmented behavior of ad-hoc AppImage deployment.
+- **Predictable lifecycle**: Every AppBox is registered, tracked, and updated via the NX AppHub CLI, which ensures consistent management and avoids the fragmentation of ad hoc AppImage deployments.
 - **Built from curated packages**: AppBoxes are constructed from trusted prebuilt `.deb` packages using a formal YAML specification, not improvised staging or source builds.
 - **Isolated execution**: AppBoxes are default sandboxed using Bubblewrap or Firejail to limit their access to system resources.
 
-While AppBoxes' design philosophy supports a wide range of user-level software, one specific category presents a unique challenge: **window managers** and **desktop environments**.
+While AppBoxes' design philosophy supports a wide range of user-level software, one category poses a unique challenge: window managers and desktop environments.
 
-Most applications integrate cleanly into user space and can be safely sandboxed. However, standalone window managers and desktop environments (e.g., desktop shell+window manager) operate differently; they interact deeply with display servers, control input/output, and often must run outside of sandbox environments to function correctly.
+Most applications integrate cleanly into the user space and can use a sandbox. However, standalone window managers and desktop environments (e.g., desktop shell + window manager) operate differently; they interact deeply with display servers, manage input/output, and often must run outside sandbox environments to function correctly.
 
 Additionally, session-based integration (e.g., for login managers like SDDM) requires placing `.desktop` files in privileged system directories such as `/usr/share/xsessions` or `/usr/share/wayland-sessions`; NX AppHub CLI and its integration daemon do not and will never write to these directories during the integration process of an AppBox.
 
@@ -51,7 +51,7 @@ TryExec=<Path to Appbox>
 Type=Application
 ```
 
-This is the only exception to AppBoxes being sandboxed by default, and it exists solely to support the niche case of packaging this software.
+This edge case is the only exception to AppBoxes using a sandbox by default, and it exists solely to support the niche case of packaging this software.
 
 > _The issue isn't technical feasibility; it's philosophical and design coherence; it's a deliberate safeguard to preserve a clean separation of system and user space._
 
