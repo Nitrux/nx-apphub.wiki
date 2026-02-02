@@ -106,18 +106,9 @@ Nonetheless, the YAML files in [NX AppHub Apps](https://github.com/Nitrux/nx-app
 
 **No. Think of AppBoxes as a declarative evolution of the package.**. AppBoxes use Debian packages purely as raw materials (trusted binaries), but the resulting file behaves fundamentally differently. We strip away the legacy requirements of `dpkg` (root access, system mutation) and repackage the binaries into a modern, immutable Nitrux-native bundle.
 
-AppBoxes take existing prebuilt packages (like `.deb` files) and stage them into a self-contained AppDir that aligns with Nitrux's design principles: immutability, minimalism, and user-level application management.
+AppBoxes repurpose the binary packages and stage them into a self-contained AppDir that aligns with Nitrux's design principles: immutability, minimalism, and user-level application management.
 
-Debian packages are for systems with a mutable root, tight integration with `dpkg` and APT, and system-wide installations.
-
-AppBoxes, on the other hand, assume none of that. Instead, they:
-
-- Run without root, installable per user.
-- Integrate cleanly into the desktop without modifying the base system.
-- Support declarative rebuilds from YAML.
-- Enable sandboxing via Firejail or Bubblewrap.
-
-So, while AppBoxes leverage `.deb` packages, they recontextualize them for a modern, immutable, user-centric environment, and they reimagine what it means to use them in a system built around AppImage, not `dpkg` and APT.
+Debian packages are for systems with a mutable root, tight integration with `dpkg` and APT, and system-wide installations. AppBoxes, on the other hand, assume none of that, shifting the paradigm from system-wide package management to user-level application portability.
 
 ----
 
@@ -155,7 +146,7 @@ AppBoxes are not technically bound to the `.deb` format.
 
 The AppBox model could be adapted to support other packaging systems, such as `.rpm`, `.apk`, `.eopkg`, `.xbps`, and staged tarballs. What matters most is not the source format but the reproducible, auditable, and user-centric philosophy behind how applications are built and managed.
 
-We deliberately chose Debian packages as our primary source to leverage the massive, audited supply chain of the Debian/Ubuntu ecosystem. This strategy allows us to focus on the management model (AppHub) rather than wasting resources on repackaging binaries that already work perfectly.
+We deliberately chose Debian packages as our primary source to leverage the massive, audited supply chain of the Debian ecosystem (the package format, not the distribution exclusively). This strategy allows us to focus on the management model (AppHub) rather than wasting resources on repackaging binaries that already work perfectly.
 
 It's not a technical limitation—it's a strategic decision focused on consistency, simplicity, and tight integration with the distribution we build and maintain.
 
