@@ -207,15 +207,13 @@ To enable sandboxing, define a `sandbox:` section in the YAML file; see [1.1.4 S
 
 ## 15. How does NX AppHub CLI compare to other AppImage management tools?
 
-NX AppHub CLI is not "just" an "AppImage manager." Unlike tools that aim to aggregate or launch existing AppImages, it focuses on building structured, reproducible application files tailored to prioritizing Nitrux.
+NX AppHub CLI is not "just" an "AppImage manager." Unlike tools that aim to aggregate or launch existing AppImages, it treats AppBoxes as declaratively built applications, not as a random collection of executables.
 
-It treats AppImages as a format for distributing declaratively built applications, not as a random collection of executables.
+While it is true that traditional AppImages do not require a package management interface, NX AppHub CLI introduces one intentionally for AppBoxes:
 
-While it is true that traditional AppImages (and, by extension, AppBoxes) do not require a package management interface, NX AppHub CLI introduces one intentionally:
+- To provide a familiar, structured, and predictable experience but tailored to the context of our distribution.
 
-- To provide a familiar, structured, and predictable experience in a modern Linux distribution context.
-
-In this sense, AppBoxes use the AppImage format to deliver a more streamlined, integrated user experience while respecting both AppImages' freedom and users' desktop expectations.
+In this sense, AppBoxes deliver a more streamlined, integrated user experience in Nitrux while respecting both AppImages' freedom and users' desktop expectations.
 
 AppBoxes aren't just files you manually download and guess about; they are declaratively built, reproducibly integrated, and managed cleanly through NX AppHub CLI.
 
@@ -241,7 +239,7 @@ For example, to clarify how this differs from other general-purpose tools such a
 
 ----
 
-NX AppHub CLI is part of a broader, modular system **vertically integrated with the Nitrux workflow**. Its role is specific: to build and manage AppBoxes, self-contained application files prioritizing Nitrux.
+NX AppHub CLI is part of a broader, modular system **vertically integrated with the Nitrux workflow**. Its role is specific: to **build and manage AppBoxes**.
 
 By contrast, utilities such as AM/AppMan and Zap are general-purpose tools that aggregate and manage various AppImages and portable programs (e.g., tarballs, static or bundled binaries) from upstream sources or third-party GitHub repositories, primarily providing a package-management layer for these files.
 
