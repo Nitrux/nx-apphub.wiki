@@ -185,12 +185,13 @@ Following the intended workflow: building an AppDir from distribution packages e
 
 Yes. When creating a YAML for an AppBox, the user can sandbox the application by default—not at runtime, but at build time, using the configuration specified in the YAML definition; this is a key distinction from traditional AppImages:
 
-- Other AppImages typically rely on tools like `appimaged` to sandbox them during integration. These tools create a `.desktop` launcher that runs the AppImage using Firejail with a generic AppImage profile.
+- AppImages do not use sandboxing by default since they typically rely on tools like `appimaged` to sandbox them during integration, i.e., creating a custom `.desktop` launcher that runs the AppImage using Firejail with a generic AppImage profile.
 
-- AppBoxes, by contrast, declare a sandbox policy (e.g., Firejail or Bubblewrap) during the build process. When launched, the resulting AppBox runs in that sandbox, meaning the binary inside the AppDir is executed within the sandbox, not by the AppBox.
+- AppBoxes, by contrast, declare a sandbox policy (e.g., Firejail or Bubblewrap) during the build process. When launched, the resulting AppBox runs in that sandbox, meaning the application payload is launched directly into the sandbox by the AppBox itself.
 
-The previous means sandboxing is declarative—but with one major difference:
+Which means sandboxing is declarative, but with one major difference:
 
+> [!NOTE]
 > _AppBoxes do not rely on a centralized runtime or background daemon to enforce sandboxing._
 
 Whether an AppBox uses sandboxing depends on the target system's capabilities:
@@ -203,7 +204,6 @@ Whether an AppBox uses sandboxing depends on the target system's capabilities:
 To enable sandboxing, define a `sandbox:` section in the YAML file; see [1.1.4 Sandbox Configuration](https://github.com/Nitrux/nx-apphub/wiki/YAML-Configuration-Syntax#114-sandbox-configuration) for more details.
 
 > _While defining `sandbox.type` in the YAML file is optional for personal use, **submissions to the curated apps repository must include sandbox support.**_
-
 
 ## 15. How does NX AppHub CLI compare to other AppImage management tools?
 
