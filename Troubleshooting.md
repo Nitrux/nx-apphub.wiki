@@ -338,7 +338,7 @@ For Fedora:
 To contribute a functional YAML to the curated apps repository, see [NX AppHub Apps → Contributing](https://github.com/Nitrux/nx-apphub-apps?tab=readme-ov-file#contributing).
 
 > [!WARNING]
-> **Portability does not include management.**
+> **Portability ≠ management.**
 >
 > Moving an adapted AppBox to another Linux distribution means leaving the NX AppHub ecosystem.
 >
