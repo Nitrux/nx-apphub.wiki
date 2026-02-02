@@ -167,7 +167,7 @@ It controls the execution path, environment variables, binary and library paths,
 | `prebuild_commands`    | list | Shell commands to execute during the build process after dependencies are extracted but before packaging. Useful for symlinks, cleanup, or pre-configuration. |
 
 - The key `envvars` supports adding extra paths for `LD_LIBRARY_PATH`; the paths defined in the YAML will *not overwrite* the default paths set by NX AppHub CLI in the AppRun.
-- The key `extra_rpaths` appends the RPATHs defined in the YAML to the defaults set by NX AppHub CLI; the paths are relative to the path of `binarypath` (`$ORIGIN`).
+- The key `extra_rpaths` appends the RPATHs defined in the YAML to the defaults set by NX AppHub CLI; the paths are relative to the path of `binarypath` (`$ORIGIN`). For example, if the application requires `/usr/lib/x86_64-linux-gnu/blas/libblas.so.3`:
   - `$ORIGIN` = `AppDir/usr/bin` (binary location)
   - `$ORIGIN/../..` = `AppDir`
   - `$ORIGIN/../../usr/lib/x86_64-linux-gnu/blas` = `AppDir/usr/lib/x86_64-linux-gnu/blas`
