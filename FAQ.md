@@ -271,6 +271,8 @@ The difference isn't just technical—it's architectural. NX AppHub CLI aims to 
 
 Technically, no. By design, an AppBox would not inherit those perceived defects.
 
+***
+
 However, regarding *external AppImages*, as with any technical question, _it depends_.
 
 This use case may apply depending on the source of the AppImage. While some upstream developers distribute their software via AppImages, third parties that distribute software in AppImage format may not have transparent build processes or may eventually stop maintaining the AppImage they build, which can lead to this perception. 
