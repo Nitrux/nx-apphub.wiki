@@ -21,6 +21,7 @@ AppBoxes diverge from the traditional AppImage specification in key ways:
 * AppBoxes are sandboxed by default(*) and are built to use either Firejail, Firejail+AppArmor, or Bubblewrap.
 * AppBoxes use a FUSE 3 runtime (`go` or `uruntime`) in their YAML definitions.
 
+
 ## 3. Do AppBoxes follow the official AppImage specification?
 
 Not entirely. An AppBox does not aim to follow the AppImage specification—rather, it uses the AppImage format as a delivery mechanism for applications, with functionality in Nitrux as the top priority; this reflects an important philosophical distinction.
@@ -39,7 +40,7 @@ Not necessarily. While AppBoxes use the portable AppImage format, the binary pac
 
 The YAML files in the curated apps repository generate AppBoxes; files specifically designed and guaranteed to be functional in Nitrux.
 
-However, nothing about NX AppHub CLI "locks" them to Nitrux and from working elsewhere, except for old Linux distributions or distributions not using the GNU C Library; see [3. Do AppBoxes follow the official AppImage specification?](https://github.com/Nitrux/nx-apphub/wiki/FAQ#3-do-appboxes-follow-the-official-appimage-specification) and [18. Does NX AppHub CLI handle C library compatibility?](https://github.com/Nitrux/nx-apphub/wiki/FAQ#18-does-nx-apphub-cli-handle-c-library-compatibility). The goal is reliability and integration within Nitrux, not portability as a universal rule.
+However, nothing about NX AppHub CLI "locks" them to Nitrux and prevents them from working elsewhere, except for old Linux distributions or distributions not using the GNU C Library; see [3. Do AppBoxes follow the official AppImage specification?](https://github.com/Nitrux/nx-apphub/wiki/FAQ#3-do-appboxes-follow-the-official-appimage-specification) and [18. Does NX AppHub CLI handle C library compatibility?](https://github.com/Nitrux/nx-apphub/wiki/FAQ#18-does-nx-apphub-cli-handle-c-library-compatibility). The goal is reliability and integration within Nitrux, not portability as a universal rule.
 
 Ensuring portability requires additional testing steps using other target Linux distributions; see [6.1 Ensuring AppDir Portability](https://github.com/Nitrux/nx-apphub/wiki/Troubleshooting#61-ensuring-appdir-portability).
 
@@ -164,7 +165,7 @@ It's not a technical limitation—it's a strategic decision focused on consisten
 
 No. NX AppHub CLI only manages AppBoxes.
 
-The CLI does not track, update, or integrate existing AppImages downloaded from websites or built manually. Although they may still run on Nitrux, they fall outside the scope of what the NX AppHub CLI is designed to manage.
+The CLI does not track, update, or integrate existing AppImages downloaded from websites or built manually. Although they may still run on Nitrux, they fall outside the scope of the NX AppHub CLI.
 
 If you'd like NX AppHub CLI to manage an application, you must create a YAML file that builds it as an AppBox for Nitrux and contribute it to the curated apps repository. To contribute a functional YAML to the curated apps repository, see [NX AppHub Apps → Contributing](https://github.com/Nitrux/nx-apphub-apps?tab=readme-ov-file#contributing).
 
@@ -187,7 +188,7 @@ No. NX AppHub CLI does not fetch AppImages from external sources. It doesn't dow
 
 NX AppHub CLI uses YAML definitions to stage `.deb` packages into an AppDir. The result is a structured, predictable file tailored for Nitrux, not a wrapper around third-party binaries.
 
-You may use another AppImage tool to manage existing AppImages, but NX AppHub CLI is not designed to work like that.
+You may use another AppImage tool to manage existing AppImages, but we didn't design NX AppHub CLI to work like that.
 
 ***
 
@@ -315,7 +316,7 @@ No. AppBoxes can't be "repacked," "converted," or renamed from existing AppImage
 
 > _We don't develop NX AppHub CLI with support for this in mind._
 
-An AppBox differs from other AppImages, from both a design and a philosophical standpoint, in that it is built from scratch using staged Debian packages and a declarative YAML configuration. This design ensures that every AppBox is reproducible, auditable, and built from trusted sources.
+An AppBox differs from other AppImages, both in design and philosophy, in that it is built from scratch using staged Debian packages and a declarative YAML configuration. This design ensures that every AppBox is reproducible, auditable, and built from trusted sources.
 
 Given that, we can't guarantee or validate the build processes of external AppImages, their bundled libraries, or any potential security risks.
 
@@ -365,7 +366,7 @@ The distributions often cited in the AppImage community for this purpose include
  
 The AppImage developers' recommendation is to maximize compatibility, meaning AppImage is forward-compatible, which is part of what makes it "universal."
 
-Meanwhile, an AppBox targets Nitrux, not other Linux distributions; thus, NX AppHub CLI builds them from `.deb` packages that link against the distribution's version of the GNU C Library, which will be newer than the version included in those distributions. As we mentioned earlier, this is a significant difference in our definition of AppBox, and it's one reason they diverge.
+Meanwhile, an AppBox targets Nitrux, not other Linux distributions; thus, NX AppHub CLI builds them from `.deb` packages that link against the distribution's version of the GNU C Library, which will be newer than the version included in those distributions. As noted earlier, this is a significant difference in our definition of AppBox, which is one reason they diverge.
 
 However, when using the `build` command in NX AppHub CLI, users can use a YAML to create an AppImage that precisely targets these older distributions; see [9. Does NX AppHub CLI only generate YAML files that create AppBoxes?](https://github.com/Nitrux/nx-apphub/wiki/FAQ#9-does-nx-apphub-cli-only-generate-yaml-files-that-create-appboxes), using packages compiled against older versions of the GNU C Library. 
 
@@ -417,7 +418,7 @@ For context, here's a side-by-side comparison of how much space and startup time
 
 ***
 
-These results highlight the benefits of migrating away from FUSE 2 and, optionally, adopting DwarFS to achieve a better compression-to-startup-time ratio.
+These results highlight the benefits of migrating away from FUSE 2 and, optionally, adopting DwarFS to improve the compression-to-startup-time ratio.
 
 While compressed files introduce some startup overhead compared to running the application directly from an uncompressed AppDir, this tradeoff is intentional and beneficial.
 
