@@ -59,7 +59,7 @@
         * [2. Are AppBoxes the same as AppImages?](https://github.com/Nitrux/nx-apphub/wiki/FAQ#2-are-appboxes-the-same-as-appimages)
         * [3. Do AppBoxes follow the official AppImage specification?](https://github.com/Nitrux/nx-apphub/wiki/FAQ#3-do-appboxes-follow-the-official-appimage-specification)
         * [4. Do AppBoxes work on other Linux distributions?](https://github.com/Nitrux/nx-apphub/wiki/FAQ#4-do-appboxes-work-on-other-linux-distributions)
-        * [5. Can I rename an AppBox?](https://github.com/Nitrux/nx-apphub/wiki/FAQ#5-can-i-rename-an-appbox)
+        * [5. Can I rename an AppImage to look like an AppBox?](https://github.com/Nitrux/nx-apphub/wiki/FAQ#5-can-i-rename-an-appimage-to-look-like-an-appbox)
         * [6. Where are AppBoxes stored?](https://github.com/Nitrux/nx-apphub/wiki/FAQ#6-where-are-appboxes-stored)
         * [7. Why does NX AppHub CLI specifically target Nitrux?](https://github.com/Nitrux/nx-apphub/wiki/FAQ#7-why-does-nx-apphub-cli-specifically-target-nitrux)
         * [8. Can I use NX AppHub CLI on other Linux distributions?](https://github.com/Nitrux/nx-apphub/wiki/FAQ#8-can-i-use-nx-apphub-cli-on-other-linux-distributions)

@@ -55,11 +55,11 @@ Since Nitrux provides a specific set of system libraries, AppBoxes rely on them 
 
 Therefore, while the file uses the AppImage format, it is structurally a Nitrux-native application bundle (AppBox) and may not work on other distributions that lack this specific library baseline.
 
-## 5. Can I rename an AppBox?
+## 5. Can I rename an AppImage to look like an AppBox?
 
 Yes, but we do not recommend doing that as it may break auto-detection and integration. AppBoxes follow a standard naming format so the CLI can manage, update, and remove them correctly.
 
-You may want to do this if you're thinking of running the generated AppImage(s) on other Linux distributions; however, renaming an AppBox will not automatically make it work on other Linux distributions. See [4]. Do AppBoxes work on other Linux distributions?](https://github.com/Nitrux/nx-apphub/wiki/FAQ#4-do-appboxes-work-on-other-linux-distributions).
+You may want to do this if you're thinking of running a custom application bundle built with NX AppHub CLI on other Linux distributions; however, doing so will not automatically make it work on other Linux distributions. See [4]. Do AppBoxes work on other Linux distributions?](https://github.com/Nitrux/nx-apphub/wiki/FAQ#4-do-appboxes-work-on-other-linux-distributions).
 
 ----
 
