@@ -153,7 +153,7 @@ To use a PPA, define it in the `ppas` section of `distrorepo`, and assign it an 
 
 🔹 `apprunconf`
 
-The `apprunconf` section defines how the runtime environment is configured at application launch.
+The `apprunconf` section defines the runtime environment configuration at application launch.
 
 It controls the execution path, environment variables, binary and library paths, and optional pre-execution commands to set up the environment correctly.
 
@@ -164,14 +164,15 @@ It controls the execution path, environment variables, binary and library paths,
 | `exec`       | string | Path to the executable inside the AppBox.                                     |
 | `envvars`    | object | Key-value pairs of additional environment variables to set inside the AppBox. |
 | `extra_rpaths` | string \| list | Add extra RPATH entries to ELF binaries (only for the executable in `binarypath`). |
-| `prebuild_commands`    | list | Shell commands to execute during the build process after dependencies are extracted but before packaging. Useful for symlinks, cleanup, or pre-configuration. |
+| `prebuild_commands`    | list | Shell commands to execute during the build process after extracting dependencies but before packaging. Useful for symlinks, cleanup, or pre-configuration. |
 
 - The key `envvars` supports adding extra paths for `LD_LIBRARY_PATH`; the paths defined in the YAML will *not overwrite* the default paths set by NX AppHub CLI in the AppRun.
-- The key `extra_rpaths` appends the RPATHs defined in the YAML to the defaults set by NX AppHub CLI; the paths are relative to the path of `binarypath` (`$ORIGIN`). For example, if the application requires `/usr/lib/x86_64-linux-gnu/blas/libblas.so.3`:
-  - `$ORIGIN` = `AppDir/usr/bin` (binary location)
-  - `$ORIGIN/../..` = `AppDir`
-  - `$ORIGIN/../../usr/lib/x86_64-linux-gnu/blas` = `AppDir/usr/lib/x86_64-linux-gnu/blas`
-- It's necessary to include the extra RPATHs in `LD_LIBRARY_PATH`; otherwise, while NX AppHub CLI patches the executable, the linker (`ld-linux.so`) won't look into the specified paths.
+- The key `extra_rpaths` appends the `RPATH` paths defined in the YAML to the defaults set by NX AppHub CLI; the paths are relative to the path of `binarypath` (`$ORIGIN`).
+  - For example, if an application requires `libblas.so.3` which is in the directory `/usr/lib/x86_64-linux-gnu/blas/`:
+    - `$ORIGIN` = `AppDir/usr/bin` (binary location)
+    - `$ORIGIN/../..` = `AppDir`
+    - `$ORIGIN/../../usr/lib/x86_64-linux-gnu/blas` = `AppDir/usr/lib/x86_64-linux-gnu/blas`
+  - NX AppHub CLI ensures that `RPATH` takes priority over `LD_LIBRARY_PATH`.
 
 #### 1.1.3.1 Example #1 - AppRun configuration
 
