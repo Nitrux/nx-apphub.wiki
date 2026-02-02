@@ -6,7 +6,7 @@ This FAQ covers naming, usage quirks, and common points of confusion.
 
 We use the "AppBox" term to differentiate files built using NX AppHub CLI and the curated YAML specifications from the Git-based repository ([NX AppHub Apps](https://github.com/Nitrux/nx-apphub-apps)) from AppImages built locally or downloaded from other sources.
 
-Any AppImage manually built, i.e., from a YAML file that isn't available in ([NX AppHub Apps](https://github.com/Nitrux/nx-apphub-apps)), downloaded from elsewhere, or renamed isn't considered an AppBox and won't be managed the same way by the CLI.
+Any bundle manually built, i.e., from a YAML file that isn't available in ([NX AppHub Apps](https://github.com/Nitrux/nx-apphub-apps)), downloaded from elsewhere, or renamed, isn't considered an AppBox and won't be managed the same way by the CLI.
 
 ## 2. Are AppBoxes the same as AppImages?
 
@@ -366,7 +366,7 @@ The distributions often cited in the AppImage community for this purpose include
  
 The AppImage developers' recommendation is to maximize compatibility, meaning AppImage is forward-compatible, which is part of what makes it "universal."
 
-Meanwhile, an AppBox targets Nitrux, not other Linux distributions; thus, NX AppHub CLI builds them from `.deb` packages that link against the distribution's version of the GNU C Library, which will be newer than the version included in those distributions. As noted earlier, this is a significant difference in our definition of AppBox, which is one reason they diverge.
+Meanwhile, an AppBox targets Nitrux, not other Linux distributions; thus, NX AppHub CLI builds them from `.deb` packages that link against the distribution's version of the GNU C Library, which will be newer than the version included in those distributions. As noted earlier, this is a significant difference in our definition of AppBox, which is one reason for the divergence.
 
 However, when using the `build` command in NX AppHub CLI, users can use a YAML to create an AppImage that precisely targets these older distributions; see [9. Does NX AppHub CLI only generate YAML files that create AppBoxes?](https://github.com/Nitrux/nx-apphub/wiki/FAQ#9-does-nx-apphub-cli-only-generate-yaml-files-that-create-appboxes), using packages compiled against older versions of the GNU C Library. 
 
