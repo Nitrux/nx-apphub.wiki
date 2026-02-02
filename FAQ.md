@@ -433,7 +433,7 @@ Compression significantly reduces disk space usage, while the slight delay on fi
 
 Yes. NX AppHub CLI supports using PPAs when building files. You can define them in your YAML file under the `buildinfo.distrorepo.ppas` section.
 
-However, YAML definitions submitted to the curated NX AppHub Apps repository must not use a PPA. Therefore, according to our definition, a YAML file that uses a PPA to obtain Debian packages to build a self-contained AppDir does not produce an AppBox, but an AppImage. 
+However, YAML definitions submitted to the curated NX AppHub Apps repository must not use a PPA. Therefore, according to our definition, a YAML file that uses a PPA to obtain Debian packages to build a self-contained AppDir does not produce an AppBox, but an **unmanaged binary**. 
 
 We base our definition of an AppBox on reproducibility and trust: builds must rely on trusted distribution repositories; see [10. Aren't AppBoxes just Debian packages repackaged as AppImages?](https://github.com/Nitrux/nx-apphub/wiki/FAQ#10-arent-appboxes-just-debian-packages-repackaged-as-appimages) and [16. I heard AppImages are "insecure" and "badly maintained"? Wouldn't an AppBox inherit these defects?](https://github.com/Nitrux/nx-apphub/wiki/FAQ#16-i-heard-appimages-are-insecure-and-badly-maintained-wouldnt-an-appbox-inherit-these-defects).
 
