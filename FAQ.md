@@ -102,9 +102,9 @@ Nonetheless, the YAML files in [NX AppHub Apps](https://github.com/Nitrux/nx-app
 
 **In short: All AppBoxes are AppImages, but strictly speaking, an AppImage built by NX AppHub CLI is only considered an "AppBox" if it targets the Nitrux stack and is defined in the curated repository.**
 
-## 10. Aren't AppBoxes just Debian packages repackaged as AppImages?
+## 10. Aren't AppBoxes just Debian packages repackaged as "AppImages"?
 
-**No, they are a _declarative transformation_ of them**. AppBoxes use Debian packages as raw materials (trusted binaries), but the resulting file behaves fundamentally differently from a Debian package.
+**No. Think of AppBoxes as a declarative evolution of the package.**. AppBoxes use Debian packages purely as raw materials (trusted binaries), but the resulting file behaves fundamentally differently. We strip away the legacy requirements of `dpkg` (root access, system mutation) and repackage the binaries into a modern, immutable Nitrux-native bundle.
 
 AppBoxes take existing prebuilt packages (like `.deb` files) and stage them into a self-contained AppDir that aligns with Nitrux's design principles: immutability, minimalism, and user-level application management.
 
@@ -147,7 +147,7 @@ In other words:
 - The source of the binaries (Debian, Ubuntu, Devuan, KDE Neon) provides trusted, audited packages.
 - The management model (NX AppHub CLI and AppBoxes) breaks from Debian completely.
 
-But AppBoxes aren't tied to `.deb` packages as a sacred technical truth.
+AppBoxes are not technically bound to the `.deb` format.
 
 ----
 
@@ -155,7 +155,7 @@ But AppBoxes aren't tied to `.deb` packages as a sacred technical truth.
 
 The AppBox model could be adapted to support other packaging systems, such as `.rpm`, `.apk`, `.eopkg`, `.xbps`, and staged tarballs. What matters most is not the source format but the reproducible, auditable, and user-centric philosophy behind how applications are built and managed.
 
-However, we deliberately use Debian packages for NX AppHub CLI and NX AppHub Apps because of Nitrux's existing build systems, tooling, and ecosystem. This choice minimizes complexity, avoids redundant work, and keeps maintenance streamlined.
+We deliberately chose Debian packages as our primary source to leverage the massive, audited supply chain of the Debian/Ubuntu ecosystem. This strategy allows us to focus on the management model (AppHub) rather than wasting resources on repackaging binaries that already work perfectly. It is a strategic choice for efficiency, not a technical limitation.
 
 It's not a technical limitation—it's a strategic decision focused on consistency, simplicity, and tight integration with the distribution we build and maintain.
 
