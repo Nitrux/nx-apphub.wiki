@@ -279,7 +279,8 @@ mkdir -p ~/Build/nx-apphub && ~/Build/nx-apphub
 
 4. Repeat steps 2 and 3 until the AppBox launches in Nitrux.
 
-To contribute a functional YAML to the curated apps repository, see [NX AppHub Apps → Contributing](https://github.com/Nitrux/nx-apphub-apps?tab=readme-ov-file#contributing).
+> [!TIP]
+> To contribute a functional YAML to the curated apps repository, see [NX AppHub Apps → Contribution Workflow Guidelines](https://github.com/Nitrux/nx-apphub-apps/wiki/Contribution-Workflow-Guidelines).
 
 ### 6.1 Ensuring AppDir Portability
 
@@ -334,8 +335,6 @@ For Fedora:
 ```
 
 7. Repeat steps 4 and 5 until the AppBox launches in the container(s).
-
-To contribute a functional YAML to the curated apps repository, see [NX AppHub Apps → Contribution Workflow Guidelines](https://github.com/Nitrux/nx-apphub-apps/wiki/Contribution-Workflow-Guidelines).
 
 > [!WARNING]
 > **Portability != management.**
