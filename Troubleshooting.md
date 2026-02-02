@@ -336,3 +336,12 @@ For Fedora:
 7. Repeat steps 4 and 5 until the AppBox launches in the container(s).
 
 To contribute a functional YAML to the curated apps repository, see [NX AppHub Apps → Contributing](https://github.com/Nitrux/nx-apphub-apps?tab=readme-ov-file#contributing).
+
+> [!WARNING]
+> **Portability does not include management.**
+>
+> Moving an adapted AppBox to another Linux distribution means leaving the NX AppHub ecosystem.
+>
+> * *No Updates:* NX AppHub CLI is not present on other systems to manage updates. You must manually rebuild and replace the file to update it.
+> * *No Integration:* NX AppHub Daemon is not present, so it can't integrate the file into desktop menus. You must handle desktop integration manually.
+> * *No Support:* AppBoxes adapted for other systems are unmanaged binaries. We do not support using AppImageUpdate or other third-party tools to maintain them.
