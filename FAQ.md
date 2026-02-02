@@ -57,18 +57,15 @@ Therefore, while the file uses the AppImage format, it is structurally a Nitrux-
 
 ## 5. Can I rename an AppImage to look like an AppBox?
 
-Yes, but we do not recommend doing that as it may break auto-detection and integration. AppBoxes follow a standard naming format so the CLI can manage, update, and remove them correctly.
+Technically yes, but we strongly advise against it.
 
-You may want to do this if you're thinking of running a custom application bundle built with NX AppHub CLI on other Linux distributions; however, doing so will not automatically make it work on other Linux distributions. See [4]. Do AppBoxes work on other Linux distributions?](https://github.com/Nitrux/nx-apphub/wiki/FAQ#4-do-appboxes-work-on-other-linux-distributions).
-
-----
-
-Renaming an unrelated AppImage to match the AppBox naming format (e.g., `xemu.AppImage` → `xemu.AppBox`) and placing it in the AppBox directory may cause it to appear as an installed AppBox. However, this is not a supported workflow:
+Renaming an unrelated AppImage to match the AppBox naming format (e.g., `xemu.AppImage` → `xemu.AppBox`) and placing it in the AppBox directory may cause it to appear as an installed AppBox. However, it remains a standard AppImage and lacks the specific metadata and internal structure required by Nitrux. 
 
 * The CLI will be unable to update the file (there's no associated YAML).
 * The daemon may attempt to integrate it, but it bypasses the intended curation and reproducibility model.
 
-> _This behavior is not guaranteed to remain usable. We discourage it._
+> [!WARNING]
+> _This behavior is not supported in the workflow, and it is not guaranteed to remain usable. We discourage it._
 
 ## 6. Where are AppBoxes stored?
 
