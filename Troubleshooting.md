@@ -335,7 +335,7 @@ For Fedora:
 
 7. Repeat steps 4 and 5 until the AppBox launches in the container(s).
 
-To contribute a functional YAML to the curated apps repository, see [NX AppHub Apps → Contributing](https://github.com/Nitrux/nx-apphub-apps/wiki/Contribution-Workflow-Guidelines).
+To contribute a functional YAML to the curated apps repository, see [NX AppHub Apps → Contribution Workflow Guidelines](https://github.com/Nitrux/nx-apphub-apps/wiki/Contribution-Workflow-Guidelines).
 
 > [!WARNING]
 > **Portability != management.**
