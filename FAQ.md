@@ -156,9 +156,7 @@ No. NX AppHub CLI only manages AppBoxes.
 
 The CLI does not track, update, or integrate existing AppImages downloaded from websites or built manually. Although they may still run on Nitrux, they fall outside the scope of the NX AppHub CLI.
 
-If you'd like NX AppHub CLI to manage an application, you must create a YAML file that builds it as an AppBox for Nitrux and contribute it to the curated apps repository. To contribute a functional YAML to the curated apps repository, see [NX AppHub Apps → Contributing](https://github.com/Nitrux/nx-apphub-apps?tab=readme-ov-file#contributing).
-
-Renaming an AppImage to look like an AppBox will not make it manageable by the NX AppHub CLI.
+If you'd like NX AppHub CLI to manage an application, you must create a YAML file that builds it as an AppBox for Nitrux and contribute it to the curated apps repository.
 
 ## 12. Will my existing AppImages conflict with AppBoxes?
 
@@ -169,23 +167,19 @@ You can still use external AppImages in Nitrux, but they won't be managed or int
 > [!NOTE]
 > Nitrux no longer includes the standard (though optional) AppImage integration daemon, `appimaged`, by default.
 
-We're not deprecating external AppImages—we're adopting AppBoxes as a structured, Nitrux-first way to use them.
-
 ## 13. Does NX AppHub CLI download existing AppImages from sources other than the NX AppHub, such as the developer's website or GitHub Releases?
 
-No. NX AppHub CLI does not fetch AppImages from external sources. It doesn't download binaries—it builds them.
+No. NX AppHub CLI does not fetch AppImages from external sources. It doesn't download binaries, it builds them.
 
 NX AppHub CLI uses YAML definitions to stage `.deb` packages into an AppDir. The result is a structured, predictable file tailored for Nitrux, not a wrapper around third-party binaries.
-
-You may use another AppImage tool to manage existing AppImages, but we didn't design NX AppHub CLI to work like that.
 
 ----
 
 While NX AppHub CLI supports running commands through `apprunconf.prebuild_commands`, this feature is intended for configuration steps, not for downloading standalone binaries.
 
-Attempting to build an AppImage by downloading a portable binary complicates the process unnecessarily, requiring manual staging of missing files, libraries, environment adjustments, and integrations that NX AppHub CLI normally handles automatically via Debian packages.
+Attempting to build an AppImage by downloading a portable binary unnecessarily complicates the process, requiring manual staging of missing files and libraries, environment adjustments, and integrations that NX AppHub CLI normally handles automatically.
 
-Following the intended workflow—building an AppDir from distribution packages—ensures simplicity, reliability, and full integration with the Nitrux system environment.
+Following the intended workflow: building an AppDir from distribution packages ensures simplicity, reliability, and full integration with the Nitrux system environment.
 
 ## 14. Do AppBoxes support sandboxing?
 
