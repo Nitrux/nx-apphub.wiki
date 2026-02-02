@@ -155,7 +155,7 @@ AppBoxes are not technically bound to the `.deb` format.
 
 The AppBox model could be adapted to support other packaging systems, such as `.rpm`, `.apk`, `.eopkg`, `.xbps`, and staged tarballs. What matters most is not the source format but the reproducible, auditable, and user-centric philosophy behind how applications are built and managed.
 
-We deliberately chose Debian packages as our primary source to leverage the massive, audited supply chain of the Debian/Ubuntu ecosystem. This strategy allows us to focus on the management model (AppHub) rather than wasting resources on repackaging binaries that already work perfectly. It is a strategic choice for efficiency, not a technical limitation.
+We deliberately chose Debian packages as our primary source to leverage the massive, audited supply chain of the Debian/Ubuntu ecosystem. This strategy allows us to focus on the management model (AppHub) rather than wasting resources on repackaging binaries that already work perfectly.
 
 It's not a technical limitation—it's a strategic decision focused on consistency, simplicity, and tight integration with the distribution we build and maintain.
 
