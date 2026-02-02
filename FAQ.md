@@ -199,7 +199,7 @@ Whether an AppBox uses sandboxing depends on the target system's capabilities:
 - On **Nitrux**, AppBoxes run sandboxed by default using either:
   - `Firejail` (with or without additional AppArmor profiles)
   - `Bubblewrap` (with declarative binds and permissions)
-- On **other distributions**, sandboxing still works **if** those tools are available in the system path.
+- On **other distributions**, custom bundles use sandboxing **if** those tools are available in the system path.
 
 To enable sandboxing, define a `sandbox:` section in the YAML file; see [1.1.4 Sandbox Configuration](https://github.com/Nitrux/nx-apphub/wiki/YAML-Configuration-Syntax#114-sandbox-configuration) for more details.
 
