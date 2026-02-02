@@ -2,7 +2,7 @@
 
 This page provides solutions and diagnostic steps for common issues encountered when using NX AppHub CLI. 
 
-Whether you're experiencing build failures, missing dependencies in your AppBoxes, or problems with PPA integration, this guide will help you identify and resolve the most frequent errors. 
+Whether you're encountering build failures, missing dependencies in your AppBoxes, or issues with PPA integration, this guide will help you identify and resolve the most common errors. 
 
 For best results, please ensure you're using the latest version of the tool and that your YAML configuration follows the correct schema.
 
@@ -92,7 +92,7 @@ nx-apphub-cli build app.yml --appdir-lint squashfs-root/
 
 * Cause:
 
-    * This error occurs when the user runs an bundled application in a Linux distribution with an _older version of the GNU C Library (glibc)_ than the version required by the executable and dynamic libraries inside the AppDir. This error can occur when:
+    * This error occurs when the user runs a bundled application in a Linux distribution with an _older version of the GNU C Library (glibc)_ than the version required by the executable and dynamic libraries inside the AppDir. This error can occur when:
         * The user builds an AppDir using newer `.deb` packages (e.g., from Debian `unstable`, Ubuntu `noble`, etc.), then attempts to run the application in the bundle on an older distribution (e.g., Debian `stable`, Ubuntu `jammy`) where the required glibc version (e.g., `GLIBC_2.38`) is unavailable.
 
 * Solution:
@@ -125,7 +125,7 @@ This use case can lead to issues such as:
 * Wayland/X11 mismatches
 * Icon theme discrepancies despite bundling the icons
 
-This section explains how to correctly set environment variables inside your YAML file to ensure that the AppBox behaves consistently across different desktop environments.
+This section explains how to set environment variables correctly in your YAML file to ensure AppBox behaves consistently across desktop environments.
 
 ### 4.1 Setting environment variables inside AppRun
 
@@ -143,7 +143,7 @@ apprunconf:
 
 * Symptom:
 
-    * Some applications will work correctly only when unsetting some of the host environment variables or overrding them, for example:
+    * Some applications will work correctly only when unsetting some of the host environment variables or overriding them, for example:
 
 ```
 QT_QPA_PLATFORMTHEME=kde
@@ -166,9 +166,9 @@ sandbox:
     - QT_QPA_PLATFORMTHEME
 ```
 
-This ensures the sandboxed AppBox only sees values defined inside `apprunconf`.
+Ensuring the sandboxed AppBox only sees values defined inside `apprunconf`.
 
-### 4.3 Detecting “KDE Session” inside AppBoxes
+### 4.3 Detecting "KDE Session" inside AppBoxes
 
 * Symptom:
 
@@ -279,7 +279,7 @@ mkdir -p ~/Build/nx-apphub && ~/Build/nx-apphub
 
 4. Repeat steps 2 and 3 until the AppBox launches in Nitrux.
 
-To contribute a functional YAML to the curated apps repository see [NX AppHub Apps → Contributing](https://github.com/Nitrux/nx-apphub-apps?tab=readme-ov-file#contributing).
+To contribute a functional YAML to the curated apps repository, see [NX AppHub Apps → Contributing](https://github.com/Nitrux/nx-apphub-apps?tab=readme-ov-file#contributing).
 
 ### 6.1 Ensuring AppDir Portability
 
@@ -335,4 +335,4 @@ For Fedora:
 
 7. Repeat steps 4 and 5 until the AppBox launches in the container(s).
 
-To contribute a functional YAML to the curated apps repository see [NX AppHub Apps → Contributing](https://github.com/Nitrux/nx-apphub-apps?tab=readme-ov-file#contributing).
+To contribute a functional YAML to the curated apps repository, see [NX AppHub Apps → Contributing](https://github.com/Nitrux/nx-apphub-apps?tab=readme-ov-file#contributing).
