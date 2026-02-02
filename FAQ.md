@@ -61,7 +61,7 @@ Yes, but we do not recommend doing that as it may break auto-detection and integ
 
 You may want to do this if you're thinking of running the generated AppImage(s) on other Linux distributions; however, renaming an AppBox will not automatically make it work on other Linux distributions. See [4]. Do AppBoxes work on other Linux distributions?](https://github.com/Nitrux/nx-apphub/wiki/FAQ#4-do-appboxes-work-on-other-linux-distributions).
 
----
+----
 
 Renaming an unrelated AppImage to match the AppBox naming format (e.g., `xemu.AppImage` → `xemu.AppBox`) and placing it in the AppBox directory may cause it to appear as an installed AppBox. However, this is not a supported workflow:
 
@@ -122,7 +122,7 @@ AppBoxes, on the other hand, assume none of that. Instead, they:
 
 So, while AppBoxes leverage `.deb` packages, they recontextualize them for a modern, immutable, user-centric environment, and they reimagine what it means to use them in a system built around AppImage, not `dpkg` and APT.
 
-***
+----
 
 > _"If you use .deb packages, doesn't that make you just Debian with extra steps?"_
 
@@ -152,7 +152,7 @@ In other words:
 
 But AppBoxes aren't tied to `.deb` packages as a sacred technical truth.
 
-***
+----
 
 > _Why not use RPMs, staged tarballs, or other formats instead?_
 
@@ -191,7 +191,7 @@ NX AppHub CLI uses YAML definitions to stage `.deb` packages into an AppDir. The
 
 You may use another AppImage tool to manage existing AppImages, but we didn't design NX AppHub CLI to work like that.
 
-***
+----
 
 While NX AppHub CLI supports running commands through `apprunconf.prebuild_commands`, this feature is intended for configuration steps, not for downloading standalone binaries.
 
@@ -257,7 +257,7 @@ For example, to clarify how this differs from other general-purpose tools such a
 | **Extensibility**           | Users can contribute YAML specs to [NX AppHub Apps](https://github.com/Nitrux/nx-apphub-apps) or define local builds | Users can add local AppImages files manually via `zap`                   | Users can add install scripts to [AM database](https://portable-linux-apps.github.io/apps) or replace it with a custom repository |
 | **Design Focus**            | Minimal, purpose-built CLI tool to build and manage self-contained, sandboxed application files in Nitrux | Command-line package management interface and desktop integration functionality for AppImages | Command-line package management interface and desktop integration functionality for AppImages and portable binaries |
 
-***
+----
 
 NX AppHub CLI is part of a broader, modular system **vertically integrated with the Nitrux workflow**. Its role is specific: to build and manage AppBoxes, self-contained application files prioritizing Nitrux.
 
@@ -271,7 +271,7 @@ The difference isn't just technical—it's architectural. NX AppHub CLI aims to 
 
 Technically, no. By design, an AppBox would not inherit those perceived defects.
 
-***
+----
 
 However, regarding *external AppImages*, as with any technical question, _it depends_.
 
@@ -356,7 +356,7 @@ Additionally, by not attempting to solve cross-distro compatibility, NX AppHub C
 
 We designed AppBoxes to ensure Nitrux users have access to functional, trusted applications. Their ability to run on other Linux distributions is purely incidental; it is not a priority, a guarantee, or part of the project goals.
 
-***
+----
 
 It's essential to understand that creating an AppImage using pre-compiled packages is not recommended by the AppImage developers, much less software that is compiled against a newer version of the GNU C Library, because such an AppImage will not work on a distribution with an older version of the GNU C Library due to missing symbols required by the executable and its runtime libraries inside the AppDir, that's why the AppImage documentation mentions using the oldest supported version of a Linux distribution, and there's a prevalence for the preference to compile the bundled software instead; see [Reference AppImage documentation → Best practices → Binaries compiled on old enough base system](https://docs.appimage.org/reference/best-practices.html#binaries-compiled-on-old-enough-base-system). 
 
