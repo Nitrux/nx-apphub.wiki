@@ -135,7 +135,7 @@ Instead, we:
 
 In other words:
 
-- The source of the binaries (Debian, Ubuntu, Devuan, KDE Neon) provides trusted, audited packages.
+- The source of the binaries (Debian, Ubuntu, Devuan, KDE Neon, and Nitrux) provides trusted, audited packages.
 - The management model (NX AppHub CLI and AppBoxes) breaks from Debian completely.
 
 AppBoxes are not technically bound to the `.deb` format.
