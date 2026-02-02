@@ -337,7 +337,7 @@ For Fedora:
 7. Repeat steps 4 and 5 until the AppBox launches in the container(s).
 
 > [!WARNING]
-> **Portability != management.**
+> **Portability != Management.**
 >
 > Moving an adapted AppBox to another Linux distribution means leaving the NX AppHub ecosystem.
 >

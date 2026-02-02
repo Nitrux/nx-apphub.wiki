@@ -241,7 +241,7 @@ For example, to clarify how this differs from other general-purpose tools such a
 
 NX AppHub CLI is part of a broader, modular system **vertically integrated with the Nitrux workflow**. Its role is specific: to **build and manage AppBoxes**.
 
-By contrast, utilities such as AM/AppMan and Zap are general-purpose tools that aggregate and manage various AppImages and portable programs (e.g., tarballs, static or bundled binaries) from upstream sources or third-party GitHub repositories, primarily providing a package-management layer for these files.
+By contrast, utilities such as AM/AppMan and Zap are general-purpose tools that aggregate and manage various executables, including AppImages and other types of portable programs (e.g., tarballs, static or bundled binaries) from upstream sources or third-party GitHub repositories, primarily providing a package-management layer for these files.
 
 **TL;DR**
 
@@ -253,7 +253,7 @@ Technically, no. By design, an AppBox would not inherit those perceived defects.
 
 ----
 
-However, regarding *external AppImages*, as with any technical question, _it depends_.
+Regarding *AppImages*, as with any technical question, _it depends_.
 
 This use case may apply depending on the source of the AppImage. While some upstream developers distribute their software via AppImages, third parties that distribute software in AppImage format may not have transparent build processes or may eventually stop maintaining the AppImage they build, which can lead to this perception. 
 
