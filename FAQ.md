@@ -297,7 +297,7 @@ At the same time, it reinforces Nitrux's ethos of root immutability and user-cen
 
 ## 17. Can I convert an existing AppImage into an AppBox?
 
-No. AppBoxes can't be "repacked," "converted," or renamed from existing AppImages, as mentioned in [5. Can I rename an AppBox?](https://github.com/Nitrux/nx-apphub/wiki/FAQ#5-can-i-rename-an-appbox).
+No. AppBoxes can't be "repacked," "converted," or renamed from existing AppImages, as mentioned in [5. Can I rename an AppImage to look like an AppBox?](https://github.com/Nitrux/nx-apphub/wiki/FAQ#5-can-i-rename-an-appimage-to-look-like-an-appbox).
 
 > _We don't develop NX AppHub CLI with support for this in mind._
 
