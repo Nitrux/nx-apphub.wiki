@@ -59,7 +59,7 @@ However, we designed AppBoxes with a different priority: Nitrux.
 * **AppBoxes**: Prioritizes efficiency over portability. It bundles only what is uniquely required, relying on the guaranteed Nitrux library stack to stay small, fast, and secure.
 
 > [!IMPORTANT]
-An AppBox failing to run on other Linux distributions isn't a defect; it is a consequence of its specialized design.
+> An AppBox failing to run on other Linux distributions isn't a defect; it is a consequence of its specialized design.
 
 For evident reasons, we cannot know or guarantee the content of the root directory of other Linux distributions; thus, other Linux distributions are likely not to include the same files in their root.
 
@@ -77,7 +77,7 @@ Renaming an unrelated AppImage to match the AppBox naming format (e.g., `xemu.Ap
 * The daemon may attempt to integrate it, but it bypasses the intended curation and reproducibility model.
 
 > [!WARNING]
-> _This behavior is not supported in the workflow, and it is not guaranteed to remain usable. We discourage it._
+> This behavior is not supported in the workflow, and it is not guaranteed to remain usable. We discourage it.
 
 ## 6. Where are AppBoxes stored?
 

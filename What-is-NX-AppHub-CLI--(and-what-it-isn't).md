@@ -41,4 +41,4 @@ Each application is self-contained and built on demand, giving users full visibi
 - **Not a container, runtime, VM hypervisor, Live USB creator, Linux distro, desktop environment, emulator, abstraction layer, or—for the record—proprietary software.**
 
 > [!NOTE]
-We don't know why anyone would think that, but you can never know, so let's clarify.
+> We don't know why anyone would think that, but you can never know, so let's clarify.
