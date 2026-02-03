@@ -47,7 +47,7 @@ The AppBoxes might still be portable, i.e., they might work in other Linux distr
 
 ----
 
-> _If it uses the format and I take it to Ubuntu or Fedora, it crashes because it doesn't bundle everything. Isn't it just a 'bad' or 'broken' AppImage?_
+> _"If it uses the format and I take it to Ubuntu or Fedora, it crashes because it doesn't bundle everything. Isn't it just a 'bad' or 'broken' AppImage?"_
 
 No. It is a **specialized** AppBox.
 
@@ -154,7 +154,7 @@ AppBoxes are not technically bound to the `.deb` format.
 
 ----
 
-> _Why not use RPMs, staged tarballs, or other formats instead?_
+> _"Why not use RPMs, staged tarballs, or other formats instead?"_
 
 The AppBox model could be adapted to support other packaging systems, such as `.rpm`, `.apk`, `.eopkg`, `.xbps`, and staged tarballs. What matters most is not the source format but the reproducible, auditable, and user-centric philosophy behind how applications are built and managed.
 
