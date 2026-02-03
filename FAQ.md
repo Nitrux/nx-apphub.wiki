@@ -41,11 +41,15 @@ The YAML files in the curated apps repository generate AppBoxes; files specifica
 
 However, nothing about NX AppHub CLI "locks" them to Nitrux and prevents them from working elsewhere, except for old Linux distributions or distributions not using the GNU C Library; see [3. Do AppBoxes follow the official AppImage specification?](https://github.com/Nitrux/nx-apphub/wiki/FAQ#3-do-appboxes-follow-the-official-appimage-specification) and [18. Does NX AppHub CLI handle C library compatibility?](https://github.com/Nitrux/nx-apphub/wiki/FAQ#18-does-nx-apphub-cli-handle-c-library-compatibility). 
 
-The goal is reliability and integration within Nitrux, not portability as a universal rule. It is a clean "overlay" that fills the gaps, rather than a "kitchen sink" that duplicates the OS.
+The goal is reliability and integration within Nitrux, not portability as a universal rule. An AppBox is a clean "overlay" that fills the gaps, rather than a "kitchen sink" that duplicates the OS.
 
-Ensuring portability requires additional testing steps using other target Linux distributions; see [6.1 Ensuring AppDir Portability](https://github.com/Nitrux/nx-apphub/wiki/Troubleshooting#61-ensuring-appdir-portability).
+----
 
-The AppBoxes might still be portable, i.e., they might work in other Linux distributions, but it's not the project's priority.
+> _"If it 'uses' the portable AppImage format, then it can be made portable, right?"_
+
+Potentially. Ensuring portability requires additional testing steps using other target Linux distributions; see [6.1 Ensuring AppDir Portability](https://github.com/Nitrux/nx-apphub/wiki/Troubleshooting#61-ensuring-appdir-portability).
+
+The AppBoxes might still be portable, i.e., they might work with other Linux distributions, but it's not a priority for the project.
 
 ----
 
