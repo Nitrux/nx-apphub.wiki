@@ -338,7 +338,7 @@ Additionally, by not attempting to solve cross-distro compatibility, NX AppHub C
 
 **TL;DR**
 
-We designed AppBoxes to ensure Nitrux users have access to functional, trusted applications. Their ability to run on other Linux distributions is purely incidental; it is not a priority, a guarantee, or part of the project goals.
+We designed the NX AppHub ecosystem to ensure Nitrux users have access to functional, trusted applications. An AppBox's ability to run on other Linux distributions is purely incidental; it is neither a priority nor a guarantee, and it is not part of the project goals.
 
 ----
 
