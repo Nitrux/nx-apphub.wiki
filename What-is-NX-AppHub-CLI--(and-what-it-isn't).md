@@ -28,7 +28,7 @@ Each application is self-contained and built on demand, giving users full visibi
 
   * NX AppHub bundles explicitly defined `.deb` packages declaratively at build time using a YAML definition, creating a final self-contained AppBox, similar to how container builders work, but optimized for desktop applications.
 
-- **An AppImage runtime and integration environment**. Unlike Flatpak, which relies on large runtime environments that duplicate system libraries, NX AppHub CLI focuses solely on building and managing AppBoxes with a lightweight, straightforward approach, without imposing a full runtime or environment.
+- **A runtime or integration environment**. Unlike traditional AppImages that bundle redundant libraries to ensure they run on the oldest possible Linux base (universality), or Flatpak, which relies on large runtime environments, both of which duplicate system libraries, NX AppHub CLI focuses solely on building and managing AppBoxes with a lightweight, straightforward approach, without imposing a full runtime or environment.
 
   * For desktop integration, we use [NX AppHub Daemon](https://github.com/Nitrux/nx-apphubd).
 
