@@ -19,9 +19,9 @@ Each application is self-contained and built on demand, giving users full visibi
   * These definitions are YAML files, one per app, stored in `~/.local/share/nx-apphub-cli/apps/`.
   * No actual `.deb`, `.AppImage`, or `.AppBox` files are stored in Git.
 
-- **A fully automated builder** that handles the entire process—from fetching Debian packages via metadata defined in YAML files to assembling complete files locally, without requiring manual intervention.
+- **A fully automated builder** that handles the entire process—from fetching Debian packages via metadata defined in YAML files to assembling complete application bundles locally, without requiring manual intervention.
 
-- **A simple, flexible tool that prioritizes ease of use over complexity**. It supports manual builds from user-provided YAML definitions, includes built-in backup handling for safe rollbacks, and maintains application integrity without complicated configuration.
+- **A simple, flexible tool that prioritizes ease of use over complexity**. It supports manual builds of custom bundles from user-provided YAML definitions, includes built-in backup handling for safe rollbacks, and maintains application integrity without complicated configuration.
 
 ## 3. What isn't NX AppHub CLI?
 
