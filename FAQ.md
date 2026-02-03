@@ -49,7 +49,7 @@ The goal is reliability and integration within Nitrux, not portability as a univ
 
 Potentially. Ensuring portability requires additional testing steps using other target Linux distributions; see [6.1 Ensuring AppDir Portability](https://github.com/Nitrux/nx-apphub/wiki/Troubleshooting#61-ensuring-appdir-portability). 
 
-However, custom application bundles are not, by definition, AppBoxes. The correct way to ensure NX AppHub CLI manages the application is to contribute it to the NX AppHub Apps repository; see [NX AppHub Apps → Contribution Workflow Guidelines](https://github.com/Nitrux/nx-apphub-apps/wiki/Contribution-Workflow-Guidelines).
+However, _custom application bundles_ are not, by definition, AppBoxes. The correct way to ensure NX AppHub CLI manages the application is to contribute it to the NX AppHub Apps repository; see [NX AppHub Apps → Contribution Workflow Guidelines](https://github.com/Nitrux/nx-apphub-apps/wiki/Contribution-Workflow-Guidelines).
 
 ----
 
