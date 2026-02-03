@@ -97,7 +97,7 @@ nx-apphub-cli build app.yml --appdir-lint squashfs-root/
 
 * Solution:
 
-    * If you're building a custom AppBox for use outside Nitrux:
+    * If you're building a custom bundle for use outside Nitrux:
         * Use `.deb` packages from a distribution that matches the GNU C Library (glibc) version of your target runtime environment.
         * Do not use packages compiled for newer distributions (e.g., Debian `sid`) if you plan to run the AppBox on older distributions (e.g., Debian `bookworm`).
 
@@ -229,7 +229,7 @@ apprunconf:
 ### 5.1 Error: `distrorepo` must be a list or object
 
 * Symptom:
-    * AppBox fails to build due to the wrong YAML syntax.
+    * Bundle fails to build due to the wrong YAML syntax.
 
 * Solution:
     * Ensure your YAML has the correct structure. For example:
