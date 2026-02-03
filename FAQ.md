@@ -47,7 +47,7 @@ The AppBoxes might still be portable, i.e., they might work in other Linux distr
 
 ----
 
-> If it uses the format and I take it to Ubuntu or Fedora, it crashes because it doesn't bundle everything. Isn't it just a 'bad' or 'broken' AppImage?
+> _If it uses the format and I take it to Ubuntu or Fedora, it crashes because it doesn't bundle everything. Isn't it just a 'bad' or 'broken' AppImage?_
 
 No. It is a **specialized** AppBox.
 
