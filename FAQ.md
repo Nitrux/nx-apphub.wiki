@@ -291,7 +291,7 @@ AppBoxes empower users to:
 - Build and rebuild applications on their systems.
 - Retain freedom and reproducibility without sacrificing simplicity.
 
-By assembling applications locally from trusted distribution repositories (such as Debian, Ubuntu, Devuan, or KDE Neon), NX AppHub CLI ensures that Nitrux users inherit the strong trust models of existing Linux distributions.
+By assembling applications locally from trusted distribution repositories (such as Debian, Ubuntu, Devuan, KDE Neon, and Nitrux), NX AppHub CLI ensures that Nitrux users inherit the strong trust models of existing Linux distributions.
 
 At the same time, it reinforces Nitrux's ethos of root immutability and user-centric application management—giving users the flexibility and freedom that AppImages originally promised, but with stronger transparency and reproducibility.
 
