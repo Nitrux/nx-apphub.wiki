@@ -18,7 +18,7 @@ AppBoxes diverge from the traditional AppImage specification in key ways:
 * AppBoxes are built using prebuilt packages (e.g., Debian packages), not from source code. They are assembled by extracting and staging `.deb` packages into an AppDir fetched from trusted, audited sources (Debian, Ubuntu, Devuan, KDE Neon, and Nitrux).
 * AppBoxes do not embed AppImageUpdate metadata—they don't support AppImageUpdate since we do not embed update URLs in the files, and we do not serve or fetch binaries from a web host. Instead, updates are handled explicitly by the CLI because we believe users benefit more from predictable updates through the CLI than from per-file embedded metadata. 
 * AppBoxes are guaranteed to work on Nitrux and are integrated with Nitrux's app lifecycle management—they're tracked and managed consistently via the `nx-apphub-cli` commands.
-* AppBoxes are sandboxed by default(*) and are built to use either Firejail, Firejail+AppArmor, or Bubblewrap.
+* AppBoxes define a sandbox by default; depending on their type, they can use either Firejail, Firejail+AppArmor, or Bubblewrap.
 * AppBoxes use a FUSE 3 runtime (`go` or `uruntime`) in their YAML definitions.
 
 ## 3. Do AppBoxes follow the official AppImage specification?
@@ -75,7 +75,7 @@ Therefore, while the file uses the AppImage format, it is structurally a Nitrux-
 
 ## 5. Can I rename an AppImage to look like an AppBox?
 
-Technically yes, but we strongly advise against it.
+Technically, yes, but we strongly advise against it.
 
 Renaming an unrelated AppImage to match the AppBox naming format (e.g., `xemu.AppImage` → `xemu.AppBox`) and placing it in the AppBox directory may cause it to appear as an installed AppBox. However, it remains a standard AppImage and lacks the specific metadata and internal structure required by Nitrux. 
 
@@ -205,7 +205,7 @@ Yes. When creating a YAML for an AppBox, the user can sandbox the application by
 
 - AppImages do not use sandboxing by default since they typically rely on tools like `appimaged` to sandbox them during integration, i.e., creating a custom `.desktop` launcher that runs the AppImage using Firejail with a generic AppImage profile.
 
-- AppBoxes, by contrast, declare a sandbox policy (e.g., Firejail or Bubblewrap) during the build process. When launched, the resulting AppBox runs in that sandbox, meaning the application payload is launched directly into the sandbox by the AppBox itself.
+- AppBoxes, by contrast, declare a sandbox policy (e.g., Firejail or Bubblewrap) during the build process. When launched, the resulting AppBox runs in that sandbox, meaning the application payload is executed directly within the sandbox by the AppBox.
 
 Which means sandboxing is declarative, but with one major difference:
 
@@ -262,7 +262,7 @@ For example, to clarify how this differs from other general-purpose tools such a
 
 NX AppHub CLI is part of a broader, modular system **vertically integrated with the Nitrux workflow**. Its role is specific: to **build and manage AppBoxes**.
 
-By contrast, utilities such as AM/AppMan and Zap are general-purpose tools that aggregate and manage various executables, including AppImages and other types of portable programs (e.g., tarballs, static or bundled binaries) from upstream sources or third-party GitHub repositories, primarily providing a package-management layer for these files.
+By contrast, utilities such as AM/AppMan and Zap are general-purpose tools that aggregate and manage executables, including AppImages and other portable formats (e.g., tarballs, static or bundled binaries), sourced rom upstream repositories or third-party GitHub repositories, primarily providing a package-management layer for these files.
 
 **TL;DR**
 
@@ -290,7 +290,7 @@ AppBoxes resolve these concerns by changing the model: they are not binaries fro
 
 This approach preserves the user freedom envisioned by AppImage while restoring a strong, verifiable chain of trust.
 
-With AppBox, we articulate a philosophically coherent position around AppBox trust model, addressing one of the AppImage ecosystem's perceived "ironies":
+With AppBox, we articulate a philosophically coherent position around AppBox's trust model, addressing one of the AppImage ecosystem's perceived "ironies":
 
 > _One of the characteristics of the AppImage format is its emphasis on decentralization, as its creator strongly advocates. While this philosophy promotes freedom and flexibility, critics argue that it also weakens the traditional chain of trust, making provenance and maintenance harder to guarantee._
 
@@ -322,7 +322,7 @@ No. AppBoxes can't be "repacked," "converted," or renamed from existing AppImage
 
 > _We don't develop NX AppHub CLI with support for this in mind._
 
-An AppBox differs from a traditional AppImage, both in design and philosophy, in that it is built from scratch using staged Debian packages and a declarative YAML configuration. This design ensures that every AppBox is reproducible, auditable, and built from trusted sources.
+An AppBox differs from a traditional AppImage in both design and philosophy: it is built from scratch using staged Debian packages and a declarative YAML configuration. This design ensures that every AppBox is reproducible, auditable, and built from trusted sources.
 
 Given that, we can't guarantee or validate the build processes of external AppImages, their bundled libraries, or any potential security risks.
 
@@ -334,7 +334,7 @@ The correct way to address the need for an application to be managed by NX AppHu
 
 No. NX AppHub CLI does not attempt to enforce or guarantee C library compatibility across different Linux distributions.
 
-Unlike traditional AppImage practices that aim to target the "lowest common denominator" (e.g., building for the oldest supported Ubuntu LTS release), we designed NX AppHub ecosystem to guarantee application bundles that target the Nitrux stack.
+Unlike traditional AppImage practices that target the "lowest common denominator" (e.g., building for the oldest supported Ubuntu LTS release), we designed the NX AppHub ecosystem to ensure applications are built for the Nitrux stack.
 
 - AppBoxes target the C library and system environment provided in Nitrux (GNU C Library).
 - AppBoxes do not bundle alternative `libc` implementations like `musl` or older versions of `glibc`.
@@ -363,11 +363,11 @@ We designed the NX AppHub ecosystem to ensure Nitrux users have access to functi
 
 ----
 
-It's essential to understand that creating an AppImage using pre-compiled packages is not recommended by the AppImage developers—especially software compiled against a newer version of the GNU C Library.
+It's essential to understand that creating an AppImage from pre-compiled packages is not recommended by AppImage developers—especially when developers compile software against a newer version of the GNU C Library.
 
-Such an AppImage will not work on a distribution with an older version of the GNU C Library due to missing symbols required by the executable and its runtime libraries inside the AppDir.
+Such an AppImage will not work on a distribution with an older version of the GNU C Library because the executable and its runtime libraries in the AppDir require symbols that are missing.
 
-This is why the AppImage documentation recommends using the oldest supported version of a Linux distribution and compiling the software from source to maximize forward compatibility; see [Reference AppImage documentation → Best practices → Binaries compiled on old enough base system](https://docs.appimage.org/reference/best-practices.html#binaries-compiled-on-old-enough-base-system). 
+This reasoning is why the AppImage documentation recommends using the oldest supported version of a Linux distribution and compiling the software from source to maximize forward compatibility; see [Reference AppImage documentation → Best practices → Binaries compiled on old enough base system](https://docs.appimage.org/reference/best-practices.html#binaries-compiled-on-old-enough-base-system). 
 
 The distributions often cited in the AppImage community for this purpose include:
 
