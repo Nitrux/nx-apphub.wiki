@@ -205,7 +205,7 @@ Yes. When creating a YAML for an AppBox, the user can sandbox the application by
 
 - AppImages do not use sandboxing by default since they typically rely on tools like `appimaged` to sandbox them during integration, i.e., creating a custom `.desktop` launcher that runs the AppImage using Firejail with a generic AppImage profile.
 
-- AppBoxes, by contrast, declare a sandbox policy (e.g., Firejail or Bubblewrap) during the build process. When launched, the resulting AppBox runs in that sandbox, meaning the application payload is executed directly within the sandbox by the AppBox.
+- AppBoxes, by contrast, declare a sandbox policy (e.g., Firejail or Bubblewrap) during the build process. When launched, the resulting AppBox runs in that sandbox, so the application payload is executed directly within it.
 
 Which means sandboxing is declarative, but with one major difference:
 
