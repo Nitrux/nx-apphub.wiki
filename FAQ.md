@@ -47,7 +47,19 @@ The AppBoxes might still be portable, i.e., they might work in other Linux distr
 
 ----
 
-It's important to understand how AppImage portability works: anything not in the target Linux distribution's root directory must exist in the AppImage.
+> If it uses the format and I take it to Ubuntu or Fedora, it crashes because it doesn't bundle everything. Isn't it just a 'bad' or 'broken' AppImage?
+
+No. It is a **specialized** AppBox.
+
+From the perspective of the traditional "Universal AppImage" philosophy, which prioritizes running anywhere at the cost of file size and redundancy, an AppBox might seem "incomplete."
+
+However, we designed AppBoxes with a different priority: Nitrux.
+
+* **Universal AppImages**: Prioritizes portability over efficiency. It bundles redundant libraries to ensure it runs on the oldest possible Linux base.
+* **AppBoxes**: Prioritizes efficiency over portability. It bundles only what is uniquely required, relying on the guaranteed Nitrux library stack to stay small, fast, and secure.
+
+> [!IMPORTANT]
+An AppBox failing to run on other Linux distributions isn't a defect; it is a consequence of its specialized design.
 
 For evident reasons, we cannot know or guarantee the content of the root directory of other Linux distributions; thus, other Linux distributions are likely not to include the same files in their root.
 
