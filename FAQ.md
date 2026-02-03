@@ -154,7 +154,7 @@ AppBoxes are not technically bound to the `.deb` format.
 
 ----
 
-> _"Why not use RPMs, staged tarballs, or other formats instead?"_
+> _"Why not use RPMs, staged tarballs, or other packaging systems instead?"_
 
 The AppBox model could be adapted to support other packaging systems, such as `.rpm`, `.apk`, `.eopkg`, `.xbps`, and staged tarballs. What matters most is not the source format but the reproducible, auditable, and user-centric philosophy behind how applications are built and managed.
 
