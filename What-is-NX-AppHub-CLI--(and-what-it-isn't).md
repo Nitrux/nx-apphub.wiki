@@ -12,8 +12,6 @@ Each application is self-contained and built on demand, giving users full visibi
 * Supports updates, rollbacks, and manual builds for full control.
 * Cleans up after itself to keep your system tidy.
 
-NX AppHub CLI isn't a traditional package manager or an AppImage runtime; it's a purpose-built tool for fast, clean, and reliable building and managing AppBoxes.
-
 ## 2. What is NX AppHub CLI?
 
 - **A lightweight application manager** for Nitrux that builds, installs, updates, downgrades, and removes AppBoxes using a Git-based system that fetches application definitions from a curated Git repository using YAML files, ensuring consistency and quality.
