@@ -313,7 +313,7 @@ The correct way to address the need for an application to be managed by NX AppHu
 
 No. NX AppHub CLI does not attempt to enforce or guarantee C library compatibility across different Linux distributions.
 
-Unlike traditional AppImage practices that aim to target the "lowest common denominator" (e.g., building for the oldest supported Ubuntu LTS release), we designed NX AppHub CLI and AppBoxes to guarantee application bundles that target the Nitrux stack.
+Unlike traditional AppImage practices that aim to target the "lowest common denominator" (e.g., building for the oldest supported Ubuntu LTS release), we designed NX AppHub ecosystem to guarantee application bundles that target the Nitrux stack.
 
 - AppBoxes target the C library and system environment provided in Nitrux (GNU C Library).
 - AppBoxes do not bundle alternative `libc` implementations like `musl` or older versions of `glibc`.
