@@ -357,6 +357,8 @@ The distributions often cited in the AppImage community for this purpose include
  
 The AppImage developers' recommendation is to maximize compatibility, meaning AppImage is forward-compatible, which is part of what makes it "universal."
 
+----
+
 When using the `build` command in NX AppHub CLI, users can use a YAML to create a custom bundle that precisely targets these older distributions; see [9. Does NX AppHub CLI only generate YAML files that create AppBoxes?](https://github.com/Nitrux/nx-apphub/wiki/FAQ#9-does-nx-apphub-cli-only-generate-yaml-files-that-create-appboxes), using packages compiled against older versions of the GNU C Library. 
 
 Nevertheless, YAML files that create such files aren't allowed in the [NX AppHub Apps](https://github.com/Nitrux/nx-apphub-apps) repository; therefore, by our definition, they don't create an AppBox.
