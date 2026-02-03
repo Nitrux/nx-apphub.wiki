@@ -284,15 +284,15 @@ mkdir -p ~/Build/nx-apphub && ~/Build/nx-apphub
 
 ### 6.1 Ensuring AppDir Portability
 
-While we don't guarantee that the YAML definitions fetched by NX AppHub CLI from [NX AppHub Apps](https://github.com/Nitrux/nx-apphub-apps) will work in other Linux distributions, as noted in [4. Do AppBoxes work on other Linux distributions?](https://github.com/Nitrux/nx-apphub/wiki/FAQ#4-do-appboxes-work-on-other-linux-distributions). We recognize that some users reasonably expect AppBoxes to work across Linux distributions.
+While we don't guarantee that the YAML definitions fetched by NX AppHub CLI from [NX AppHub Apps](https://github.com/Nitrux/nx-apphub-apps) will work in other Linux distributions, as noted in [4. Do AppBoxes work on other Linux distributions?](https://github.com/Nitrux/nx-apphub/wiki/FAQ#4-do-appboxes-work-on-other-linux-distributions). We recognize that some users reasonably expect their custom bundles to work across Linux distributions.
 
 Since NX AppHub CLI allows users to define their own YAML files, users are free to test and adapt their builds for broader portability, but doing so is optional and outside the core goals of this project.
 
 Regardless, below is our recommended process for testing their portability.
 
-First, create a container of another distribution using Distrobox (see our tutorial on [how to use Distrobox](https://nxos.org/tutorial/how-to-use-distrobox-in-nitrux/)), then run the AppBox in that container.
+First, create a container of another distribution using Distrobox (see our tutorial on [how to use Distrobox](https://nxos.org/tutorial/how-to-use-distrobox-in-nitrux/)), then run the custom bundle in that container.
 
-For example, use Arch Linux and Fedora to test the AppBox:
+For example, use Arch Linux and Fedora to test the bundle:
 
 1. Create both containers.
 
@@ -327,14 +327,14 @@ For Fedora:
 
 5. Generate a YAML file, see [1.3 Generating a template YAML to build an AppBox](https://github.com/Nitrux/nx-apphub/wiki/YAML-Configuration-Syntax#13-generating-a-template-yaml) and build it, see [1.4 Building and validating a YAML file](https://github.com/Nitrux/nx-apphub/wiki/YAML-Configuration-Syntax#14-building-and-validating-a-yaml-file).
 
-6. Once NX AppHub CLI builds an AppBox, simply run the AppBox within the container.
+6. Once NX AppHub CLI builds a custom bundle, simply run the file within the container.
     * For finding missing libraries, see [3.1 Problem: AppBox launches with missing .so errors](https://github.com/Nitrux/nx-apphub/wiki/Troubleshooting#31-problem-appbox-launches-with-missing-so-errors).
 
 ```
-./my-application-1.0.1-x86_64.AppBox
+./my-application-1.0.1-x86_64.AppImage
 ```
 
-7. Repeat steps 4 and 5 until the AppBox launches in the container(s).
+7. Repeat steps 4 and 5 until the custom bundle launches in the container(s).
 
 > [!WARNING]
 > **Portability != Management.**
