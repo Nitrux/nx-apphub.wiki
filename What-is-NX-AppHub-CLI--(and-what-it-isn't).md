@@ -26,7 +26,7 @@ Each application is self-contained and built on demand, giving users full visibi
 
 - **A traditional package manager**. While it consumes standard Debian packages, it completely bypasses APT and `dpkg`. It does not interact with a system-wide database, requires no root privileges, and never touches the root filesystem.
 
-  * NX AppHub bundles defined `.deb` packages declaratively at build time using a YAML definition, bundling them into the final self-contained AppBox using a YAML definition, similar to how container builders work, but optimized for desktop applications.
+  * NX AppHub bundles explicitly defined `.deb` packages declaratively at build time using a YAML definition, creating a final self-contained AppBox, similar to how container builders work, but optimized for desktop applications.
 
 - **An AppImage runtime and integration environment**. Unlike Flatpak, which relies on large runtime environments that duplicate system libraries, NX AppHub CLI focuses solely on building and managing AppBoxes with a lightweight, straightforward approach, without imposing a full runtime or environment.
 
