@@ -215,13 +215,16 @@ Which means sandboxing is declarative, but with one major difference:
 Whether an AppBox uses sandboxing depends on the target system's capabilities:
 
 - On **Nitrux**, AppBoxes run sandboxed by default using either:
-  - `Firejail` (with or without additional AppArmor profiles)
-  - `Bubblewrap` (with declarative binds and permissions)
+  - `Firejail` (with or without additional AppArmor profiles) for CLI AppBoxes
+  - `Bubblewrap` (with declarative binds and permissions) for GUI AppBoxes
 - On **other distributions**, custom bundles use sandboxing **if** those tools are available in the system path.
 
 To enable sandboxing, define a `sandbox:` section in the YAML file; see [1.1.4 Sandbox Configuration](https://github.com/Nitrux/nx-apphub/wiki/YAML-Configuration-Syntax#114-sandbox-configuration) for more details.
 
 > _While defining `sandbox.type` in the YAML file is optional for personal use, **submissions to the curated apps repository must include sandbox support.**_
+
+> [!IMPORTANT]
+> Window managers are the only exception to AppBoxes using a sandbox by default due to their deeper integration with display servers and D-Bus.
 
 ## 15. How does NX AppHub CLI compare to other AppImage management tools?
 
