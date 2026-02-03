@@ -6,16 +6,13 @@ Each application is self-contained and built on demand, giving users full visibi
 
 ## 1. Key Features
 
-* Build and manage AppBoxes (Nitrux-native application bundles) locally from curated or custom YAML definitions; no containers or compiling required.
+* Build and manage AppBoxes (Nitrux-native application bundles) locally using curated YAML definitions from [NX AppHub Apps](https://github.com/Nitrux/nx-apphub-apps), or build custom bundles from user-provided specifications; no containers or compiling required.
 * No root needed—installs apps in your user directory without touching the base system.
-* Uses declarative YAML definitions from Git-based app repository ([NX AppHub Apps](https://github.com/Nitrux/nx-apphub-apps)).
 * Optional integrity checks to detect missing shared libraries in AppBoxes.
 * Supports updates, rollbacks, and manual builds for full control.
 * Cleans up after itself to keep your system tidy.
 
 NX AppHub CLI isn't a traditional package manager or an AppImage runtime; it's a purpose-built tool for fast, clean, and reliable building and managing AppBoxes.
-
-***
 
 ## 2. What is NX AppHub CLI?
 
