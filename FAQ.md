@@ -104,7 +104,7 @@ Nonetheless, the YAML files in [NX AppHub Apps](https://github.com/Nitrux/nx-app
 
 ## 10. Aren't AppBoxes just Debian packages repackaged as "AppImages"?
 
-**No. Think of AppBoxes as a declarative evolution of the package.**. AppBoxes use Debian packages purely as raw materials (trusted binaries), but the resulting file behaves fundamentally differently. We strip away the legacy requirements of `dpkg` (root access, system mutation) and repackage the binaries into a modern, immutable Nitrux-native bundle.
+**No. Think of AppBoxes as a declarative evolution of the package**. AppBoxes use Debian packages purely as raw materials (trusted binaries), but the resulting file behaves fundamentally differently. We strip away the legacy requirements of `dpkg` (root access, system mutation) and repackage the binaries into a modern, immutable Nitrux-native bundle.
 
 AppBoxes repurpose the binary packages and stage them into a self-contained AppDir that aligns with Nitrux's design principles: immutability, minimalism, and user-level application management.
 
