@@ -204,7 +204,7 @@ Yes. When creating a YAML for an AppBox, the user can sandbox the application by
 Which means sandboxing is declarative, but with one major difference:
 
 > [!NOTE]
-> _AppBoxes do not rely on a centralized runtime or background daemon to enforce sandboxing._
+> AppBoxes do not rely on a centralized runtime or background daemon to enforce sandboxing.
 
 Whether an AppBox uses sandboxing depends on the target system's capabilities:
 
