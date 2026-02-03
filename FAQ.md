@@ -269,7 +269,7 @@ AppBoxes resolve these concerns by changing the model: they are not random binar
 
 This approach preserves the user freedom envisioned by AppImage while restoring a strong, verifiable chain of trust.
 
-With AppBox, we articulate a philosophically coherent position around the AppImage (and now AppBox) trust model, addressing one of the AppImage ecosystem's perceived "ironies":
+With AppBox, we articulate a philosophically coherent position around AppBox trust model, addressing one of the AppImage ecosystem's perceived "ironies":
 
 > _One of the characteristics of the AppImage format is its emphasis on decentralization, as its creator strongly advocates. While this philosophy promotes freedom and flexibility, critics argue that it also weakens the traditional chain of trust, making provenance and maintenance harder to guarantee._
 
