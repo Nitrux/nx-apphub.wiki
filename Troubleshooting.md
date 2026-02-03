@@ -343,4 +343,4 @@ For Fedora:
 >
 > * *No Updates:* NX AppHub CLI is not present on other systems to manage updates. You must manually rebuild and replace the file to update it.
 > * *No Integration:* NX AppHub Daemon is not present, so it can't integrate the file into desktop menus. You must handle desktop integration manually.
-> * *No Support:* AppBoxes adapted for other systems are unmanaged binaries. We do not support using AppImageUpdate or other third-party tools to maintain them.
+> * *No Support:* YAML files adapted for other systems create unmanaged binaries. We do not support using AppImageUpdate or other third-party tools to maintain them.
