@@ -14,7 +14,7 @@ Technically, they are distinct. While AppBoxes share common traits with the AppI
 
 AppBoxes diverge from the traditional AppImage specification in key ways:
 
-* AppBoxes are built using NX AppHub CLI using curated YAML specs from a Git-based repository—the user does not manually assemble them.
+* AppBoxes are built using NX AppHub CLI using curated YAML specs from the NX AppHub Apps repository—the user does not manually assemble them.
 * AppBoxes are built using prebuilt packages (e.g., Debian packages), not from source code. They are assembled by extracting and staging `.deb` packages into an AppDir fetched from trusted, audited sources (Debian, Ubuntu, Devuan, KDE Neon, and Nitrux).
 * AppBoxes do not embed AppImageUpdate metadata—they don't support AppImageUpdate since we do not embed update URLs in the files, and we do not serve or fetch binaries from a web host. Instead, updates are handled explicitly by the CLI because we believe users benefit more from predictable updates through the CLI than from per-file embedded metadata. 
 * AppBoxes are guaranteed to work on Nitrux and are integrated with Nitrux's app lifecycle management—they're tracked and managed consistently via the `nx-apphub-cli` commands.
