@@ -24,7 +24,7 @@ Additionally, session-based integration (e.g., for login managers like SDDM) req
 
 > _Why not just "fix it" with root?_
 >
-> _Because doing so would break the foundation NX AppHub CLI is built on: rootless, user-controlled, immutable application management_.
+Because doing so would break the foundation NX AppHub CLI is built on: _rootless, user-controlled, immutable application management_.
 
 To accommodate this edge case without compromising the system design, NX AppHub CLI introduces a special integration mode, see [YAML Configuration Syntax → 1.2 Integration Configuration](https://github.com/Nitrux/nx-apphub/wiki/YAML-Configuration-Syntax#12-integration-configuration).
 
