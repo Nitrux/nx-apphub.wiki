@@ -2,7 +2,7 @@
 
 This page provides solutions and diagnostic steps for common issues encountered when using NX AppHub CLI. 
 
-Whether you're encountering build failures, missing dependencies in your AppBoxes, or issues with PPA integration, this guide will help you identify and resolve the most common errors. 
+Whether you're encountering build failures, missing dependencies in your custom bundle, or issues with PPA integration, this guide will help you identify and resolve the most common errors. 
 
 For best results, please ensure you're using the latest version of the tool and that your YAML configuration follows the correct schema.
 
@@ -48,7 +48,7 @@ Use tools like `apt search` or `apt-file` in a Distrobox container (see our tuto
 
 ## 3. Runtime Missing Libraries
 
-NX AppHub CLI includes a linter that scans an extracted AppBox directory (like `squashfs-root/)` and:
+NX AppHub CLI includes a linter that scans an extracted AppDir directory (like `squashfs-root/)` and:
 
 * Detects missing shared libraries (i.e., those that would break the app at runtime).
 
@@ -58,7 +58,7 @@ It will:
 * Walk through all ELF binaries and `.so` files
 * Find any libraries reported by `ldd` as `=> not found`
 
-### 3.1 Problem: AppBox launches with missing .so errors
+### 3.1 Problem: Bundle launches with missing .so errors
 
 * Symptom:
 
@@ -99,7 +99,7 @@ nx-apphub-cli build app.yml --appdir-lint squashfs-root/
 
     * If you're building a custom bundle for use outside Nitrux:
         * Use `.deb` packages from a distribution that matches the GNU C Library (glibc) version of your target runtime environment.
-        * Do not use packages compiled for newer distributions (e.g., Debian `sid`) if you plan to run the AppBox on older distributions (e.g., Debian `bookworm`).
+        * Do not use packages compiled for newer distributions (e.g., Debian `sid`) if you plan to run the bundle on older distributions (e.g., Debian `bookworm`).
 
 To check the glibc version on your target system:
 
@@ -115,7 +115,7 @@ readelf -sW /path/to/binary | grep GLIBC_
 
 ## 4. Environment Variables in YAML (Theme, QPA Platform, Qt Paths, etc.)
 
-Some desktop environments (DEs) and toolkits rely heavily on environment variables to detect the session type, load the correct style plugin, or pick up theme configuration. When building an AppBox with NX AppHub CLI, these executables inside may need environment variables that do not automatically match the host system, especially when a sandbox, such as `bwrap`.
+Some desktop environments (DEs) and toolkits rely heavily on environment variables to detect the session type, load the correct style plugin, or pick up theme configuration. When building a bundle with NX AppHub CLI, these executables inside may need environment variables that do not automatically match the host system, especially when a sandbox, such as `bwrap`.
 
 This use case can lead to issues such as:
 
@@ -125,7 +125,7 @@ This use case can lead to issues such as:
 * Wayland/X11 mismatches
 * Icon theme discrepancies despite bundling the icons
 
-This section explains how to set environment variables correctly in your YAML file to ensure AppBox behaves consistently across desktop environments.
+This section explains how to set environment variables correctly in your YAML file to ensure a bundle behaves consistently across desktop environments.
 
 ### 4.1 Setting environment variables inside AppRun
 
@@ -151,7 +151,7 @@ QT_QPA_PLATFORMTHEME=kde
 
 * Cause:
 
-    * If the AppBox does not contain a matching platform theme plugin, the application may fail to style properly.
+    * If the AppDir does not contain a matching platform theme plugin, the application may fail to style properly.
 
 
 * Solution:
@@ -166,9 +166,9 @@ sandbox:
     - QT_QPA_PLATFORMTHEME
 ```
 
-Ensuring the sandboxed AppBox only sees values defined inside `apprunconf`.
+Ensuring the sandboxed AppRun only sees values defined inside `apprunconf`.
 
-### 4.3 Detecting "KDE Session" inside AppBoxes
+### 4.3 Detecting "KDE Session" inside bundles
 
 * Symptom:
 
@@ -183,7 +183,7 @@ XDG_CONFIG_DIRS=/home/user/.config/kdedefaults:/etc/xdg
 
 * Cause:
 
-    * In other sessions (e.g., Hyprland, GNOME, Sway, i3, etc.), these variables do not exist, causing Qt/KF/Maui apps to fall back to a generic style, even if icons and plugins are present in the AppBox.
+    * In other sessions (e.g., Hyprland, GNOME, Sway, i3, etc.), these variables do not exist, causing Qt/KF/Maui apps to fall back to a generic style, even if icons and plugins are present in the AppDir.
 
 * Solution:
 
@@ -270,14 +270,10 @@ mkdir -p ~/Build/nx-apphub && ~/Build/nx-apphub
 
 2. Generate a YAML file, see [1.3 Generating a template YAML](https://github.com/Nitrux/nx-apphub/wiki/YAML-Configuration-Syntax#13-generating-a-template-yaml) and build it, see [1.4 Building and validating a YAML file](https://github.com/Nitrux/nx-apphub/wiki/YAML-Configuration-Syntax#14-building-and-validating-a-yaml-file).
 
-3. Once NX AppHub CLI builds an AppBox, simply run the AppBox within the container.
-    * For finding missing libraries, see [3.1 Problem: AppBox launches with missing .so errors](https://github.com/Nitrux/nx-apphub/wiki/Troubleshooting#31-problem-appbox-launches-with-missing-so-errors).
+3. Once NX AppHub CLI builds a bundle, simply run it.
+    * For finding missing libraries, see [3.1 Problem: bundle launches with missing .so errors](https://github.com/Nitrux/nx-apphub/wiki/Troubleshooting#31-problem-bundle-launches-with-missing-so-errors).
 
-```
-./my-application-1.0.1-x86_64.AppBox
-```
-
-4. Repeat steps 2 and 3 until the AppBox launches in Nitrux.
+4. Repeat steps 2 and 3 until the bundle launches in Nitrux.
 
 > [!TIP]
 > To contribute a functional YAML to the curated apps repository, see [NX AppHub Apps → Contribution Workflow Guidelines](https://github.com/Nitrux/nx-apphub-apps/wiki/Contribution-Workflow-Guidelines).
@@ -314,7 +310,7 @@ mkdir -p ~/Build/nx-apphub && ~/Build/nx-apphub
 [Tab #2] distrobox enter fedora-dbox
 ```
 
-4. Install the required dependencies to run AppBoxes.
+4. Install the required dependencies to run bundles.
     * _♦ Information: Refer to each distribution's package index or search tools to find the correct FUSE packages._
 
 ```
@@ -329,10 +325,6 @@ For Fedora:
 
 6. Once NX AppHub CLI builds a custom bundle, simply run the file within the container.
     * For finding missing libraries, see [3.1 Problem: AppBox launches with missing .so errors](https://github.com/Nitrux/nx-apphub/wiki/Troubleshooting#31-problem-appbox-launches-with-missing-so-errors).
-
-```
-./my-application-1.0.1-x86_64.AppImage
-```
 
 7. Repeat steps 4 and 5 until the custom bundle launches in the container(s).
 
