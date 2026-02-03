@@ -13,7 +13,7 @@ Each application is self-contained and built on demand, giving users full visibi
 
 ## 2. What is NX AppHub CLI?
 
-- **A lightweight application manager** for Nitrux that builds, installs, updates, downgrades, and removes AppBoxes using a Git-based system that fetches application definitions from a curated Git repository using YAML files, ensuring consistency and quality.
+- **A lightweight application builder and manager** for Nitrux that builds, installs, updates, downgrades, and removes AppBoxes using a Git-based system that fetches application definitions from a curated Git repository using YAML files, ensuring consistency and quality.
 
   * These definitions are YAML files, one per app, stored in `~/.local/share/nx-apphub-cli/apps/`.
   * No actual `.deb`, `.AppImage`, or `.AppBox` files are stored in Git.
