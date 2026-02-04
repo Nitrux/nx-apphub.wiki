@@ -331,7 +331,7 @@ For Fedora:
 > [!WARNING]
 > **Portability != Management.**
 >
-> Moving an adapted AppBox to another Linux distribution means leaving the NX AppHub ecosystem.
+> Custom bundles live outside the NX AppHub ecosystem.
 >
 > * *No Updates:* NX AppHub CLI is not present on other systems to manage updates. You must manually rebuild and replace the file to update it.
 > * *No Integration:* NX AppHub Daemon is not present, so it can't integrate the file into desktop menus. You must handle desktop integration manually.
