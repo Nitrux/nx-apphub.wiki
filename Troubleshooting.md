@@ -321,7 +321,7 @@ For Fedora:
     - sudo dnf install fuse fuse3 fuse-libs
 ```
 
-5. Generate a YAML file, see [1.3 Generating a template YAML to build an AppBCox](https://github.com/Nitrux/nx-apphub/wiki/YAML-Configuration-Syntax#13-generating-a-template-yaml) and build it, see [1.4 Building and validating a YAML file](https://github.com/Nitrux/nx-apphub/wiki/YAML-Configuration-Syntax#14-building-and-validating-a-yaml-file).
+5. Generate a YAML file, see [1.3 Generating a template YAML to build an AppBox](https://github.com/Nitrux/nx-apphub/wiki/YAML-Configuration-Syntax#13-generating-a-template-yaml) and build it, see [1.4 Building and validating a YAML file](https://github.com/Nitrux/nx-apphub/wiki/YAML-Configuration-Syntax#14-building-and-validating-a-yaml-file).
 
 6. Once NX AppHub CLI builds a custom bundle, simply run the file within the container.
     * For finding missing libraries, see [3.1 Problem: AppBox launches with missing .so errors](https://github.com/Nitrux/nx-apphub/wiki/Troubleshooting#31-problem-appbox-launches-with-missing-so-errors).
