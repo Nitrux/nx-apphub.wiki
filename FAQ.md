@@ -141,7 +141,7 @@ But we do not:
 - Install `.deb` packages with `dpkg` or APT, or
 - Assume a mutable root filesystem, or
 - Use system-wide dependency resolution, or
-- Treat them as operating system packages.
+- Treat them as system packages.
 
 Instead, we:
 
