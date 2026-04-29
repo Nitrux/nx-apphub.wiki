@@ -1,8 +1,6 @@
 # Introduction
 
-NX AppHub CLI builds the AppBox using YAML files. 
-
-The syntax used by NX AppHub is below; we detail each section and key for easier understanding.
+The syntax used by NX AppHub CLI is below; we detail each section and key for easier understanding.
 
 ## 1. Syntax description
 
