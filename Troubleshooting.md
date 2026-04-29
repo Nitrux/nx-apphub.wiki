@@ -311,7 +311,8 @@ mkdir -p ~/Build/nx-apphub && ~/Build/nx-apphub
 ```
 
 4. Install the required dependencies to run bundles.
-    * _♦ Information: Refer to each distribution's package index or search tools to find the correct FUSE packages._
+> [!NOTE]
+> Refer to each distribution's package index or search tools to find the correct FUSE packages.
 
 ```
 For Arch Linux: 
