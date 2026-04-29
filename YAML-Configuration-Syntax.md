@@ -319,7 +319,7 @@ The `integration` section in the YAML specification defines how the daemon integ
 - `cli`: The application is available only as a command-line alias.
 - `wm`: The application is a window manager. It is not sandboxed and is available only as a command-line alias.
 > [!NOTE]
-> For more information about this use-case, see [1. Trade-offs and design limitations under a rootless model: Desktops in an AppBox?](https://github.com/Nitrux/nx-apphub/wiki/Limitations#1-trade-offs-and-design-limitations-under-a-rootless-model-desktops-in-an-appbox)_
+> For more information about this use-case, see [1. Trade-offs and design limitations under a rootless model: Desktops in an AppBox?](https://github.com/Nitrux/nx-apphub/wiki/Limitations#1-trade-offs-and-design-limitations-under-a-rootless-model-desktops-in-an-appbox)
 
 #### 1.2.1 Example #1 - Integrating a command-line app
 
