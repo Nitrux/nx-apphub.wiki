@@ -75,13 +75,13 @@ Each entry specifies the target Linux distribution, its release codename, archit
 | `distro`  | string | Name of the distribution (`debian`, `debian-snapshot`, `ubuntu`, `ubuntu-ports`, `devuan`, `kde-neon`)   |
 | `snapshot` | string | Required only when `distro: debian-snapshot`. Debian Snapshot timestamp in the format `YYYYMMDDThhmmssZ` (for example, `20260514T142722Z`). |
 | `release` | string | Distribution codename (`oracular`, `sid`, `stable`, `duke`, etc.)   |
-| `arch`    | string | Target architecture (`amd64`, `arm64`, or `riscv64` depending on distro)                   |
+| `arch`    | string | Target architecture (`amd64` or `arm64` depending on distro)                   |
 | `components` | list  | Optional list of APT components like `main`, `universe`, `non-free`, etc. |
 
 > [!NOTE]
 > When using `ubuntu`, the only architecture available is `amd64`. Likewise, when using `ubuntu-ports`, the available architectures are `arm64`.
 >
-> Use `snapshot` only with `distro: debian-snapshot`. Do not define `snapshot` for any other distro entry.
+> Use `snapshot` only with `debian-snapshot`. Do not define `snapshot` for any other distro entry.
 
 NX AppHub CLI supports specifying a single or multiple repositories in this section.
 
