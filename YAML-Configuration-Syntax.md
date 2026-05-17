@@ -43,6 +43,9 @@ YAML structure (high-level)
 
 The `buildinfo` section defines metadata and configuration for building the AppBox, which includes the application name, version, executable path, repositories, dependencies, and other relevant settings.
 
+> [!NOTE]
+> This syntax page documents what `nx-apphub-cli` can build in general (including custom bundles). Whether a bundle qualifies as an AppBox in the curated ecosystem follows the canonical policy in [FAQ → 1. Why are the files called AppBoxes?](https://github.com/Nitrux/nx-apphub/wiki/FAQ#1-why-are-the-files-called-appboxes).
+
 ### 1.1.1 Supported keys for `buildinfo`
 
 | Key          | Type           | Description                                                                                   |
@@ -124,6 +127,9 @@ To use a PPA, define it in the `ppas` section of `distrorepo`, and assign it an 
 
 > [!NOTE]
 > PPAs are only supported when `distro: ubuntu` is specified.
+
+> [!IMPORTANT]
+> PPAs are for custom/local builds. Curated YAML definitions in [NX AppHub Apps](https://github.com/Nitrux/nx-apphub-apps) must not use PPAs if they are intended to be considered AppBoxes.
 
 #### 1.1.2.5 Example #3 - Base repository and PPA repository
 

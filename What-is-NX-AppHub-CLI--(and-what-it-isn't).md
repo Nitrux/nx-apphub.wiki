@@ -4,6 +4,8 @@ NX AppHub CLI is a lightweight command-line tool for managing and building appli
 
 Each application is self-contained and built on demand, giving users full visibility and control over what's inside. NX AppHub CLI also supports manual builds to define and install your applications, not just those curated in the official repository.
 
+For terminology consistency across the wikis, "AppBox" refers to curated, policy-compliant bundles as defined in [NX AppHub FAQ → 1. Why are the files called AppBoxes?](https://github.com/Nitrux/nx-apphub/wiki/FAQ#1-why-are-the-files-called-appboxes). Manual/custom builds are supported, but they are not considered AppBoxes unless they satisfy that definition.
+
 ## 1. Key Features
 
 * Build and manage AppBoxes (Nitrux-native application bundles) locally using curated YAML definitions from [NX AppHub Apps](https://github.com/Nitrux/nx-apphub-apps), or build custom bundles from user-provided specifications; no containers, runtimes, or compiling required.

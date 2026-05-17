@@ -258,7 +258,7 @@ apprunconf:
 
 ## 6. Testing Process
 
-To include a YAML file in the curated central Git-based repository [NX AppHub Apps](https://github.com/Nitrux/nx-apphub-apps), it's a top priority that the resulting bundle works in Nitrux so that once installed through `nx-apphub-cli`, we can consider it an AppBox.
+To include a YAML file in the curated central Git-based repository [NX AppHub Apps](https://github.com/Nitrux/nx-apphub-apps), the resulting bundle must work in Nitrux and comply with the canonical AppBox policy (curated YAML source, Nitrux baseline alignment, trusted repository policy, and curated runtime/sandbox rules); see [FAQ → 1. Why are the files called AppBoxes?](https://github.com/Nitrux/nx-apphub/wiki/FAQ#1-why-are-the-files-called-appboxes).
 
 Testing that a YAML produces a functional bundle for Nitrux is easily achieved in a few steps.
 

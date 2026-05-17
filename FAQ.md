@@ -4,22 +4,29 @@ This FAQ covers naming, usage quirks, and common points of confusion.
 
 ## 1. Why are the files called AppBoxes?
 
-We use the "AppBox" term to differentiate files built using NX AppHub CLI and the curated YAML specifications from the Git-based repository ([NX AppHub Apps](https://github.com/Nitrux/nx-apphub-apps)) from AppImages built locally or downloaded from other sources.
+We use "AppBox" as a policy label, not as a generic synonym for "any AppImage-like file."
 
-Any bundle manually built, i.e., from a YAML file that isn't available in ([NX AppHub Apps](https://github.com/Nitrux/nx-apphub-apps)), downloaded from elsewhere, or renamed, isn't considered an AppBox and won't be managed the same way by the CLI.
+In this ecosystem, AppBox means a managed, curated bundle. Manually built files, renamed third-party AppImages, or bundles outside the curated policy are not treated as AppBoxes.
+
+Operationally, in the NX AppHub ecosystem, a file is considered an **AppBox** only when all of the following are true:
+
+* It is built from a curated YAML definition in [NX AppHub Apps](https://github.com/Nitrux/nx-apphub-apps).
+* That YAML targets the same Nitrux packaging baseline (including the Debian/repository snapshot policy used for Nitrux builds), rather than an arbitrary downgrade baseline for cross-distro universality.
+* It uses trusted distribution repositories allowed by project policy (no third-party PPAs in curated definitions).
+* It follows the AppBox runtime/sandbox policy documented for curated submissions.
+
+This operational checklist is the canonical AppBox definition used across NX AppHub documentation.
 
 ## 2. Are AppBoxes the same as AppImages?
 
-Technically, they are distinct. While AppBoxes share common traits with the AppImage format, such as an AppDir structure and an AppRun execution entry point, they follow different structural rules.
+Not exactly.
 
-AppBoxes diverge from the traditional AppImage specification in key ways:
+AppBoxes use the AppImage format as a delivery container (AppDir + AppRun), but they follow a different operating model from traditional AppImage distribution:
 
-* AppBoxes are built using NX AppHub CLI using curated YAML specs from the NX AppHub Apps repository—the user does not manually assemble them.
-* AppBoxes are built using prebuilt packages (e.g., Debian packages), not from source code. They are assembled by extracting and staging `.deb` packages into an AppDir fetched from trusted, audited sources (Debian, Ubuntu, Devuan, KDE Neon, and Nitrux).
-* AppBoxes do not embed AppImageUpdate metadata—they don't support AppImageUpdate since we do not embed update URLs in the files, and we do not serve or fetch binaries from a web host. Instead, updates are handled explicitly by the CLI because we believe users benefit more from predictable updates through the CLI than from per-file embedded metadata. 
-* AppBoxes are guaranteed to work on Nitrux and are integrated with Nitrux's app lifecycle management—they're tracked and managed consistently via the `nx-apphub-cli` commands.
-* AppBoxes define a sandbox by default; depending on their type, they can use either Firejail, Firejail+AppArmor, or Bubblewrap.
-* AppBoxes use a FUSE 3 runtime (`go` or `uruntime`) in their YAML definitions.
+* Build model: assembled locally from curated YAML + trusted distro packages, not downloaded as opaque prebuilt binaries.
+* Update model: managed through `nx-apphub-cli` metadata/workflow, not AppImageUpdate embedded metadata.
+* Lifecycle model: treated as managed application artifacts in the NX AppHub ecosystem (install/update/remove/integration), not ad hoc standalone files.
+* Target model: optimized for the Nitrux baseline and policy goals, not for universal lowest-common-denominator portability.
 
 ## 3. Do AppBoxes follow the official AppImage specification?
 

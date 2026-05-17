@@ -8,7 +8,7 @@ While it's technically possible to package standalone window managers (like Blac
 
 Still, they are now better defined rather than categorically excluded.
 
-AppBoxes as defined in [FAQ → 2. Are AppBoxes the same as AppImages?](https://github.com/Nitrux/nx-apphub/wiki/FAQ#2-are-appboxes-the-same-as-appimages) are built around these principles:
+AppBoxes as defined in [FAQ → 1. Why are the files called AppBoxes?](https://github.com/Nitrux/nx-apphub/wiki/FAQ#1-why-are-the-files-called-appboxes) are built around these principles:
 
 - **Rootless operation**: AppBoxes are built and managed entirely in user space without requiring elevated privileges at any stage—installation, update, or removal.
 - **Immutable system integrity**: AppBoxes never write to or depend on modifying the base system. They respect the read-only nature of Nitrux's root filesystem and avoid tampering with system directories like `/usr `or `/etc`.
