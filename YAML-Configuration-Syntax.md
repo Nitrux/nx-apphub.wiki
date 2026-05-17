@@ -80,6 +80,7 @@ Each entry specifies the target Linux distribution, its release codename, archit
 
 > [!NOTE]
 > When using `ubuntu`, the only architecture available is `amd64`. Likewise, when using `ubuntu-ports`, the available architectures are `arm64`.
+>
 > Use `snapshot` only with `distro: debian-snapshot`. Do not define `snapshot` for any other distro entry.
 
 NX AppHub CLI supports specifying a single or multiple repositories in this section.
