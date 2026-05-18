@@ -44,7 +44,7 @@ YAML structure (high-level)
 The `buildinfo` section defines metadata and configuration for building the AppBox, which includes the application name, version, executable path, repositories, dependencies, and other relevant settings.
 
 > [!NOTE]
-> This syntax page documents what `nx-apphub-cli` can build in general (including custom bundles). Whether a bundle qualifies as an AppBox in the curated ecosystem follows the canonical policy in [FAQ → 1. Why are the files called AppBoxes?](https://github.com/Nitrux/nx-apphub/wiki/FAQ#1-why-are-the-files-called-appboxes).
+> This syntax page documents what `nx-apphub-cli` can build in general (including custom bundles). Whether a bundle qualifies as an AppBox in the curated ecosystem follows the canonical policy in [FAQ → 1. Why are the files called AppBoxes?](FAQ#1-why-are-the-files-called-appboxes).
 
 ### 1.1.1 Supported keys for `buildinfo`
 
@@ -220,7 +220,7 @@ The `sandbox` section in the application specification YAML defines how the syst
 | `type`           | string          | Required. Must be `none`, `bwrap`, or `firejail`. |
 
 
-When generating a YAML template, as noted in [1.3 Generating a template YAML](https://github.com/Nitrux/nx-apphub/wiki/YAML-Configuration-Syntax#13-generating-a-template-yaml), the default value for this section is `none`.
+When generating a YAML template, as noted in [1.3 Generating a template YAML](YAML-Configuration-Syntax#13-generating-a-template-yaml), the default value for this section is `none`.
 
 ```
 sandbox:
@@ -341,7 +341,7 @@ The `integration` section in the YAML specification defines how the daemon integ
 - `cli`: The application is available only as a command-line alias.
 - `wm`: The application is a window manager. It is not sandboxed and is available only as a command-line alias.
 > [!NOTE]
-> For more information about this use-case, see [1. Trade-offs and design limitations under a rootless model: Desktops in an AppBox?](https://github.com/Nitrux/nx-apphub/wiki/Limitations#1-trade-offs-and-design-limitations-under-a-rootless-model-desktops-in-an-appbox)
+> For more information about this use-case, see [1. Trade-offs and design limitations under a rootless model: Desktops in an AppBox?](Limitations#1-trade-offs-and-design-limitations-under-a-rootless-model-desktops-in-an-appbox)
 
 #### 1.2.1 Example #1 - Integrating a command-line app
 

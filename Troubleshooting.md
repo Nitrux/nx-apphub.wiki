@@ -258,7 +258,7 @@ apprunconf:
 
 ## 6. Testing Process
 
-To include a YAML file in the curated central Git-based repository [NX AppHub Apps](https://github.com/Nitrux/nx-apphub-apps), the resulting bundle must work in Nitrux and comply with the canonical AppBox policy (curated YAML source, Nitrux baseline alignment, trusted repository policy, and curated runtime/sandbox rules); see [FAQ → 1. Why are the files called AppBoxes?](https://github.com/Nitrux/nx-apphub/wiki/FAQ#1-why-are-the-files-called-appboxes).
+To include a YAML file in the curated central Git-based repository [NX AppHub Apps](https://github.com/Nitrux/nx-apphub-apps), the resulting bundle must work in Nitrux and comply with the canonical AppBox policy (curated YAML source, Nitrux baseline alignment, trusted repository policy, and curated runtime/sandbox rules); see [FAQ → 1. Why are the files called AppBoxes?](FAQ#1-why-are-the-files-called-appboxes).
 
 Testing that a YAML produces a functional bundle for Nitrux is easily achieved in a few steps.
 
@@ -268,10 +268,10 @@ Testing that a YAML produces a functional bundle for Nitrux is easily achieved i
 mkdir -p ~/Build/nx-apphub && ~/Build/nx-apphub
 ```
 
-2. Generate a YAML file, see [1.3 Generating a template YAML](https://github.com/Nitrux/nx-apphub/wiki/YAML-Configuration-Syntax#13-generating-a-template-yaml) and build it, see [1.4 Building and validating a YAML file](https://github.com/Nitrux/nx-apphub/wiki/YAML-Configuration-Syntax#14-building-and-validating-a-yaml-file).
+2. Generate a YAML file, see [1.3 Generating a template YAML](YAML-Configuration-Syntax#13-generating-a-template-yaml) and build it, see [1.4 Building and validating a YAML file](YAML-Configuration-Syntax#14-building-and-validating-a-yaml-file).
 
 3. Once NX AppHub CLI builds a bundle, simply run it.
-    * For finding missing libraries, see [3.1 Problem: bundle launches with missing .so errors](https://github.com/Nitrux/nx-apphub/wiki/Troubleshooting#31-problem-bundle-launches-with-missing-so-errors).
+    * For finding missing libraries, see [3.1 Problem: bundle launches with missing .so errors](Troubleshooting#31-problem-bundle-launches-with-missing-so-errors).
 
 4. Repeat steps 2 and 3 until the bundle launches in Nitrux.
 
@@ -280,7 +280,7 @@ mkdir -p ~/Build/nx-apphub && ~/Build/nx-apphub
 
 ### 6.1 Ensuring AppDir Portability
 
-While we don't guarantee that the YAML definitions fetched by NX AppHub CLI from [NX AppHub Apps](https://github.com/Nitrux/nx-apphub-apps) will work in other Linux distributions, as noted in [4. Do AppBoxes work on other Linux distributions?](https://github.com/Nitrux/nx-apphub/wiki/FAQ#4-do-appboxes-work-on-other-linux-distributions). We recognize that some users reasonably expect their custom bundles to work across Linux distributions.
+While we don't guarantee that the YAML definitions fetched by NX AppHub CLI from [NX AppHub Apps](https://github.com/Nitrux/nx-apphub-apps) will work in other Linux distributions, as noted in [4. Do AppBoxes work on other Linux distributions?](FAQ#4-do-appboxes-work-on-other-linux-distributions). We recognize that some users reasonably expect their custom bundles to work across Linux distributions.
 
 Since NX AppHub CLI allows users to define their own YAML files, users are free to test and adapt their builds for broader portability, but doing so is optional and outside the core goals of this project.
 
@@ -322,10 +322,10 @@ For Fedora:
     - sudo dnf install fuse fuse3 fuse-libs
 ```
 
-5. Generate a YAML file, see [1.3 Generating a template YAML to build an AppBox](https://github.com/Nitrux/nx-apphub/wiki/YAML-Configuration-Syntax#13-generating-a-template-yaml) and build it, see [1.4 Building and validating a YAML file](https://github.com/Nitrux/nx-apphub/wiki/YAML-Configuration-Syntax#14-building-and-validating-a-yaml-file).
+5. Generate a YAML file, see [1.3 Generating a template YAML to build an AppBox](YAML-Configuration-Syntax#13-generating-a-template-yaml) and build it, see [1.4 Building and validating a YAML file](YAML-Configuration-Syntax#14-building-and-validating-a-yaml-file).
 
 6. Once NX AppHub CLI builds a custom bundle, simply run the file within the container.
-    * For finding missing libraries, see [3.1 Problem: AppBox launches with missing .so errors](https://github.com/Nitrux/nx-apphub/wiki/Troubleshooting#31-problem-appbox-launches-with-missing-so-errors).
+    * For finding missing libraries, see [3.1 Problem: AppBox launches with missing .so errors](Troubleshooting#31-problem-bundle-launches-with-missing-so-errors).
 
 7. Repeat steps 4 and 5 until the custom bundle launches in the container(s).
 

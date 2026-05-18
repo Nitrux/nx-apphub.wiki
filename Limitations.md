@@ -8,7 +8,7 @@ While it's technically possible to package standalone window managers (like Blac
 
 Still, they are now better defined rather than categorically excluded.
 
-AppBoxes as defined in [FAQ → 1. Why are the files called AppBoxes?](https://github.com/Nitrux/nx-apphub/wiki/FAQ#1-why-are-the-files-called-appboxes) are built around these principles:
+AppBoxes as defined in [FAQ → 1. Why are the files called AppBoxes?](FAQ#1-why-are-the-files-called-appboxes) are built around these principles:
 
 - **Rootless operation**: AppBoxes are built and managed entirely in user space without requiring elevated privileges at any stage—installation, update, or removal.
 - **Immutable system integrity**: AppBoxes never write to or depend on modifying the base system. They respect the read-only nature of Nitrux's root filesystem and avoid tampering with system directories like `/usr `or `/etc`.
@@ -26,7 +26,7 @@ Additionally, session-based integration (e.g., for login managers like SDDM) req
 >
 Because doing so would break the foundation NX AppHub CLI is built on: _rootless, user-controlled, immutable application management_.
 
-To accommodate this edge case without compromising the system design, NX AppHub CLI introduces a special integration mode, see [YAML Configuration Syntax → 1.2 Integration Configuration](https://github.com/Nitrux/nx-apphub/wiki/YAML-Configuration-Syntax#12-integration-configuration).
+To accommodate this edge case without compromising the system design, NX AppHub CLI introduces a special integration mode, see [YAML Configuration Syntax → 1.2 Integration Configuration](YAML-Configuration-Syntax#12-integration-configuration).
 
 However, **users must manually install the session launcher** into the appropriate system directory if they want their login manager to detect the standalone window manager or desktop environment session, for example, using these templates and placing them in either `/usr/share/xsessions` or `/usr/share/wayland-sessions`:
 
