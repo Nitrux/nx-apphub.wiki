@@ -32,6 +32,8 @@
                         * [1.1.4.2.1 Example #2 - Sandbox configuration using Firejail](YAML-Configuration-Syntax#11421-example-2---sandbox-configuration-using-firejail)
             * [1.2 Integration Configuration](YAML-Configuration-Syntax#12-integration-configuration)
                 * [1.2.1 Example #1 - Integrating a command-line app](YAML-Configuration-Syntax#121-example-1---integrating-a-command-line-app)
+                * [1.2.2 Example #2 - Explicit GUI launcher selection](YAML-Configuration-Syntax#122-example-2---explicit-gui-launcher-selection)
+                * [1.2.3 Example #3 - Keep automatic launcher selection](YAML-Configuration-Syntax#123-example-3---keep-automatic-launcher-selection)
             * [1.3 Generating a template YAML](YAML-Configuration-Syntax#13-generating-a-template-yaml)
                 * [1.3.1 Example #1 - Basic syntax to generate template YAML](YAML-Configuration-Syntax#131-example-1---basic-syntax-to-generate-template-yaml)
             * [1.4 Building and validating a YAML file](YAML-Configuration-Syntax#14-building-and-validating-a-yaml-file)

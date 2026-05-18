@@ -32,9 +32,8 @@ YAML structure (high-level)
 │   ├── ro_binds
 │   └── ...
 └── integration
-    ├── gui
-    └── cli
-    └── wm
+    ├── type
+    └── launcher
 ```
 
 ## 1.1 Core Package Information
@@ -323,7 +322,7 @@ sandbox:
 
 ### 1.2 Integration Configuration
 
-The `integration` section in the YAML specification defines how the daemon integrates applications into the system. This section determines whether the daemon adds an Appbox to the app launcher or only as shell aliases.
+The `integration` section in the YAML specification defines how `nx-apphub-cli` prepares integration metadata during build, and therefore how the daemon integrates applications into the system.
 
 > [!WARNING]
 > When using `integration.type` with the value `wm`, `sandbox.type` must be set to none.
@@ -335,11 +334,21 @@ The `integration` section in the YAML specification defines how the daemon integ
 | Key     | Type    | Description                                       |
 |---------|---------|---------------------------------------------------|
 | `type`  | string  | Required. Valid values are `gui`, `cli`, or `wm`. |
+| `launcher` | string | Optional. Explicit `.desktop` launcher file name to use. Leave empty (`""`) or omit to keep automatic selection. |
 
 
 - `gui`: The application appears in application menus.
 - `cli`: The application is available only as a command-line alias.
 - `wm`: The application is a window manager. It is not sandboxed and is available only as a command-line alias.
+
+When `integration.launcher` is set:
+
+- For `gui`/`cli`, the file must exist in `$APPDIR/usr/share/applications`.
+- For `wm`, the file must exist in either `$APPDIR/usr/share/wayland-sessions` or `$APPDIR/usr/share/xsessions`.
+- The value must be a file name (for example, `org.kde.plasmashell.desktop`), not a path.
+
+If the specified launcher is not found or invalid, the build fails with an error.
+
 > [!NOTE]
 > For more information about this use-case, see [1. Trade-offs and design limitations under a rootless model: Desktops in an AppBox?](Limitations#1-trade-offs-and-design-limitations-under-a-rootless-model-desktops-in-an-appbox)
 
@@ -348,6 +357,22 @@ The `integration` section in the YAML specification defines how the daemon integ
 ```
 integration:
   type: cli
+```
+
+#### 1.2.2 Example #2 - Explicit GUI launcher selection
+
+```
+integration:
+  type: gui
+  launcher: "org.kde.plasmashell.desktop"
+```
+
+#### 1.2.3 Example #3 - Keep automatic launcher selection
+
+```
+integration:
+  type: gui
+  launcher: ""
 ```
 
 ### 1.3 Generating a template YAML
