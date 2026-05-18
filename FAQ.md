@@ -208,30 +208,31 @@ Following the intended workflow: building an AppDir from distribution packages e
 
 ## 14. Do AppBoxes support sandboxing?
 
-Yes. When creating a YAML for an AppBox, the user can sandbox the application by default—not at runtime, but at build time, using the configuration specified in the YAML definition; this is a key distinction from traditional AppImages:
+Yes. When creating a YAML for an AppBox, users can optionally sandbox the application by declaring a sandbox policy in the YAML definition.
 
-- AppImages do not use sandboxing by default since they typically rely on tools like `appimaged` to sandbox them during integration, i.e., creating a custom `.desktop` launcher that runs the AppImage using Firejail with a generic AppImage profile.
+- AppImages do not include an inherent sandbox policy by default; sandboxing is usually added externally (for example, by running them via Firejail or Bubblewrap).
 
-- AppBoxes, by contrast, declare a sandbox policy (e.g., Firejail or Bubblewrap) during the build process. When launched, the resulting AppBox runs in that sandbox, so the application payload is executed directly within it.
+- AppBoxes, by contrast, declare a sandbox policy (e.g., Firejail or Bubblewrap) during the build process. When launched, the resulting AppBox runs in that configured sandbox mode.
 
 Which means sandboxing is declarative, but with one major difference:
 
 > [!NOTE]
 > AppBoxes do not rely on a centralized runtime or background daemon to enforce sandboxing.
 
-Whether an AppBox uses sandboxing depends on the target system's capabilities:
+Whether an AppBox uses sandboxing depends on the YAML definition and target system capabilities:
 
-- On **Nitrux**, AppBoxes run sandboxed by default using either:
-  - `Firejail` (with or without additional AppArmor profiles) for CLI AppBoxes
-  - `Bubblewrap` (with declarative binds and permissions) for GUI AppBoxes
-- On **other distributions**, custom bundles use sandboxing **if** those tools are available in the system path.
+- Sandbox selection is declarative via `sandbox.type` (`none`, `bwrap`, or `firejail`).
+- `firejail` is supported only with `integration.type: cli`.
+- `bwrap` can be used with `integration.type: cli` and `integration.type: gui`.
+- `integration.type: wm` must use `sandbox.type: none`.
+- On **other distributions**, custom bundles use sandboxing **if** the selected sandbox tool is available in the system path.
 
 To enable sandboxing, define a `sandbox:` section in the YAML file; see [1.1.4 Sandbox Configuration](YAML-Configuration-Syntax#114-sandbox-configuration) for more details.
 
 > _While defining `sandbox.type` in the YAML file is optional for personal use, **submissions to the curated apps repository must include sandbox support.**_
 
 > [!IMPORTANT]
-> Window managers are the only exception to AppBoxes using a sandbox by default due to their deeper integration with display servers and D-Bus.
+> Window manager entries are a special case and should use `sandbox.type: none` due to deeper integration with display servers and D-Bus.
 
 ## 15. Why NX AppHub CLI is not a general AppImage manager
 

@@ -14,7 +14,7 @@ AppBoxes as defined in [FAQ → 1. Why are the files called AppBoxes?](FAQ#1-why
 - **Immutable system integrity**: AppBoxes never write to or depend on modifying the base system. They respect the read-only nature of Nitrux's root filesystem and avoid tampering with system directories like `/usr `or `/etc`.
 - **Predictable lifecycle**: Every AppBox is registered, tracked, and updated via the NX AppHub CLI, which ensures consistent management and avoids the fragmentation of ad hoc AppImage deployments.
 - **Built from curated packages**: AppBoxes are constructed from trusted prebuilt `.deb` packages using a formal YAML specification, not improvised staging or source builds.
-- **Isolated execution**: AppBoxes are default sandboxed to limit their access to system resources.
+- **Isolated execution**: AppBoxes support declarative sandboxing to limit access to system resources when configured in YAML.
 
 While AppBoxes' design philosophy supports a wide range of user-level software, one category poses a unique challenge: window managers and desktop environments.
 

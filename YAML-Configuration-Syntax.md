@@ -52,7 +52,6 @@ The `buildinfo` section defines metadata and configuration for building the AppB
 | `name`       | string          | Name of the application.                                                                      |
 | `version`    | string          | Version of the package.                                                                        |
 | `binarypath` | string          | Path to the application binary inside the Debian package (e.g., `/usr/bin/nano`).              |
-| `desktoppath`| string          | Path to the `.desktop` file inside the Debian package (optional, used if needed).              |
 | `distrorepo` | list or object  | Either a flat list of repositories or an object with `base` and optional `ppas` sections.      |
 | `deps`       | list            | List of Debian package dependencies (as strings or as objects with `name` and `repo` fields). |
 | `runtime`    | string          | Runtime to use when packaging: `classic` (FUSE 2/SquashFS), `go` (FUSE 3/SquashFS), or `uruntime` (FUSE 3/DwarFS). |
@@ -291,7 +290,11 @@ sandbox:
 
 #### 1.1.4.2 Firejail
 
-When set to `firejail`, the application is launched with Firejail using the default sandboxing profile. However,  **only CLI apps use Firejail sandboxing**. 
+When set to `firejail`, the application is launched with Firejail using the default sandboxing profile.
+
+> [!IMPORTANT]
+> Firejail sandboxing is supported only for `integration.type: cli`.  
+> `integration.type: gui` and `integration.type: wm` must not use `sandbox.type: firejail`.
 
 > [!WARNING]
 > Firejail is a SUID binary; while it provides powerful sandboxing capabilities, it can lead to privilege escalation if exploited. Firejail is not inherently bad, but it's a powerful, sharp tool that cuts both ways; anything that uses SUID root is inherently dangerous.
@@ -338,8 +341,8 @@ The `integration` section in the YAML specification defines how `nx-apphub-cli` 
 
 
 - `gui`: The application appears in application menus.
-- `cli`: The application is available only as a command-line alias.
-- `wm`: The application is a window manager. It is not sandboxed and is available only as a command-line alias.
+- `cli`: The application is hidden from application menus (`NoDisplay=true`) and is exposed as a command-line alias by the daemon.
+- `wm`: The application is a window manager. It is not sandboxed and uses a session launcher; it is also hidden from regular application menus.
 
 When `integration.launcher` is set:
 
