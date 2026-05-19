@@ -27,6 +27,7 @@ AppBoxes use the AppImage format as a delivery container (AppDir + AppRun), but 
 * Update model: managed through `nx-apphub-cli` metadata/workflow, not AppImageUpdate embedded metadata.
 * Lifecycle model: treated as managed application artifacts in the NX AppHub ecosystem (install/update/remove/integration), not ad hoc standalone files.
 * Target model: optimized for the Nitrux baseline and policy goals, not for universal lowest-common-denominator portability.
+  - Curated YAML entries declare `buildinfo.os-target`, and `nx-apphub-cli` refuses install/update when host `VERSION_ID` does not match.
 
 ## 3. Do AppBoxes follow the official AppImage specification?
 
@@ -44,7 +45,7 @@ Our goal in Nitrux is reliability and integration, not adherence to cross-distro
 
 Not necessarily. While AppBoxes use the portable AppImage format, the binary packages rely on Nitrux system libraries (including modern glibc). They are not guaranteed or intended to run on other distributions, particularly those with older base systems. 
 
-The YAML files in the curated apps repository generate AppBoxes; files specifically designed and guaranteed to be functional in Nitrux.
+The YAML files in the curated apps repository generate AppBoxes; files specifically designed and guaranteed to be functional in Nitrux. Curated entries also declare a target Nitrux version, and the CLI blocks installation when the host version does not match that target.
 
 However, nothing about NX AppHub CLI "locks" them to Nitrux and prevents them from working elsewhere, except for old Linux distributions or distributions not using the GNU C Library; see [3. Do AppBoxes follow the official AppImage specification?](FAQ#3-do-appboxes-follow-the-official-appimage-specification) and [18. Does NX AppHub CLI handle C library compatibility?](FAQ#18-does-nx-apphub-cli-handle-c-library-compatibility). 
 
@@ -200,7 +201,7 @@ NX AppHub CLI uses YAML definitions to stage `.deb` packages into an AppDir. The
 
 ----
 
-While NX AppHub CLI supports running commands through `apprunconf.prebuild_commands`, this feature is intended for configuration steps, not for downloading standalone binaries.
+While NX AppHub CLI supports running commands through `apprunconf.prebuild-commands`, this feature is intended for configuration steps, not for downloading standalone binaries.
 
 Attempting to build an AppImage by downloading a portable binary unnecessarily complicates the process, requiring manual staging of missing files and libraries, environment adjustments, and integrations that NX AppHub CLI normally handles automatically.
 

@@ -27,6 +27,21 @@ Use tools like `apt search` or `apt-file` in a Distrobox container (see our tuto
 - [Ubuntu Packages Search](https://packages.ubuntu.com/)
 - [Devuan Package Information](https://pkginfo.devuan.org/)
 
+### 1.2 Error: `<app>` targets Nitrux `<A>`, but host is Nitrux `<B>`. Refusing installation.
+
+* Cause:
+    * The curated YAML declares `buildinfo.os-target` and it does not match the host Nitrux `VERSION_ID`.
+
+* Fix:
+    * Update Nitrux to the target release used by that app entry, or
+    * Use a YAML that targets your current Nitrux version.
+
+To inspect your host version:
+
+```
+grep '^VERSION_ID=' /etc/os-release
+```
+
 
 ## 2. PPA Issues
 
@@ -161,7 +176,7 @@ QT_QPA_PLATFORMTHEME=kde
 ```
 sandbox:
   type: bwrap
-  bwrap_unset-env:
+  bwrap-unset-env:
     - DISPLAY
     - QT_QPA_PLATFORMTHEME
 ```

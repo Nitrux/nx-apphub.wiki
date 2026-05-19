@@ -12,6 +12,7 @@ YAML structure (high-level)
 │   ├── name
 │   ├── version
 │   ├── binarypath
+│   ├── os-target
 │   ├── distrorepo
 │   │   ├── base
 │   │   └── ppas
@@ -22,14 +23,14 @@ YAML structure (high-level)
 │   ├── setpath
 │   ├── setlibpath
 │   ├── envvars
-│   ├── extra_rpaths
-│   └── prebuild_commands
+│   ├── extra-rpaths
+│   └── prebuild-commands
 ├── sandbox
 │   ├── type
 │   ├── name
-│   ├── aa_profile
+│   ├── aa-profile
 │   ├── binds
-│   ├── ro_binds
+│   ├── ro-bind
 │   └── ...
 └── integration
     ├── type
@@ -52,9 +53,13 @@ The `buildinfo` section defines metadata and configuration for building the AppB
 | `name`       | string          | Name of the application.                                                                      |
 | `version`    | string          | Version of the package.                                                                        |
 | `binarypath` | string          | Path to the application binary inside the Debian package (e.g., `/usr/bin/nano`).              |
+| `os-target` | string       | Target Nitrux `VERSION_ID` for curated AppBoxes (for example, `6.1.0`). Install is refused when host and target do not match. |
 | `distrorepo` | list or object  | Either a flat list of repositories or an object with `base` and optional `ppas` sections.      |
 | `deps`       | list            | List of Debian package dependencies (as strings or as objects with `name` and `repo` fields). |
 | `runtime`    | string          | Runtime to use when packaging: `classic` (FUSE 2/SquashFS), `go` (FUSE 3/SquashFS), or `uruntime` (FUSE 3/DwarFS). |
+
+> [!IMPORTANT]
+> For curated entries in `nx-apphub-apps`, `buildinfo.os-target` is required and must match the host Nitrux `VERSION_ID` during `install` and `update`.
 
 ### 1.1.2 Repository Information
 
@@ -90,6 +95,7 @@ NX AppHub CLI supports specifying a single or multiple repositories in this sect
   - distro: debian
     release: unstable
     arch: amd64
+  os-target: 6.1.0
   deps:
     - libexample1
     - libexample2
@@ -181,11 +187,11 @@ It controls the execution path, environment variables, binary and library paths,
 | `setlibpath` | string | Set LD_LIBRARY_PATH for shared libraries.                                       |
 | `exec`       | string | Path to the executable inside the AppBox.                                     |
 | `envvars`    | object | Key-value pairs of additional environment variables to set inside the AppBox. |
-| `extra_rpaths` | string \| list | Add extra RPATH entries to ELF binaries (only for the executable in `binarypath`). |
-| `prebuild_commands`    | list | Shell commands to execute during the build process after extracting dependencies but before packaging. Useful for symlinks, cleanup, or pre-configuration. |
+| `extra-rpaths` | string \| list | Add extra RPATH entries to ELF binaries (only for the executable in `binarypath`). |
+| `prebuild-commands`    | list | Shell commands to execute during the build process after extracting dependencies but before packaging. Useful for symlinks, cleanup, or pre-configuration. |
 
 - The key `envvars` supports adding extra paths for `LD_LIBRARY_PATH`; the paths defined in the YAML will *not overwrite* the default paths set by NX AppHub CLI in the AppRun.
-- The key `extra_rpaths` appends the `RPATH` paths defined in the YAML to the defaults set by NX AppHub CLI; the paths are relative to the path of `binarypath` (`$ORIGIN`).
+- The key `extra-rpaths` appends the `RPATH` paths defined in the YAML to the defaults set by NX AppHub CLI; the paths are relative to the path of `binarypath` (`$ORIGIN`).
   - For example, if an application requires `libblas.so.3` which is in the directory `/usr/lib/x86_64-linux-gnu/blas/`:
     - `$ORIGIN` = `AppDir/usr/bin` (binary location)
     - `$ORIGIN/../..` = `AppDir`
@@ -201,10 +207,10 @@ apprunconf:
   exec: "/usr/bin/inkscape"
   envvars:
     ENV_VAR: "VALUE"
-  extra_rpaths:
+  extra-rpaths:
     - "$ORIGIN/../lib/custom"
     - "$ORIGIN/../../plugins"
-  prebuild_commands:
+  prebuild-commands:
     - "touch $APPDIR/hello_world.md"
 ```
 
@@ -254,14 +260,14 @@ Mounting host directories such as `/usr` or `/lib64` within the sandbox may over
 | `new-session`     | boolean               | Start in a new login session.                                              |
 | `cap-drop-all`    | boolean               | Drop all Linux capabilities.                                               |
 | `die-with-parent` | boolean               | Terminate the app if its parent dies.                                      |
-| `clearenv`        | boolean               | Clear all environment variables before applying `bwrap_env`.               |
+| `clearenv`        | boolean               | Clear all environment variables before applying `bwrap-env`.               |
 | `hostname`        | string                | Set hostname inside the sandbox.                                           |
 | `chdir`           | string                | Change to this directory before launching the binary.                      |
 | `file-label`      | string                | SELinux file label (advanced).                                             |
 | `exec-label`      | string                | SELinux execution label (advanced).                                        |
 | `seccomp`         | integer               | FD for loading a seccomp profile (advanced, uncommon).                     |
-| `bwrap_env`       | list of key-value dicts | Environment variables, e.g., `- HOME: "$HOME"`.                          |
-| `bwrap_unset-env` | list of strings       | List of environment variables to unset.                                    |
+| `bwrap-env`       | list of key-value dicts | Environment variables, e.g., `- HOME: "$HOME"`.                          |
+| `bwrap-unset-env` | list of strings       | List of environment variables to unset.                                    |
 | `cap-drop`        | list of strings       | Drop specific Linux capabilities (e.g., `CAP_SYS_ADMIN`).                  |
 | `bind`            | list of strings       | Bind-mount (e.g., `/src:/dst`).                                            |
 | `ro-bind`         | list of strings       | Read-only bind-mount (e.g., `/src:/dst`).                                  |
@@ -281,10 +287,10 @@ sandbox:
   ro-bind:
     - "$APPDIR:$APPDIR"
     - /lib:/lib
-  bwrap_env:
+  bwrap-env:
     - HOME: "$HOME"
     - LANG: "en_US.UTF-8"
-  bwrap_unset-env:
+  bwrap-unset-env:
     - DISPLAY
 ```
 
@@ -302,9 +308,9 @@ When set to `firejail`, the application is launched with Firejail using the defa
 > [!NOTE]
 > Nitrux 5.0.0 and newer, apply an AppArmor profile to Firejail itself to limit what Firejail is allowed to do, even when it runs as a SUID root binary, which does mitigate the risk of privilege escalation from a Firejail vulnerability.
 
-To enhance security when using Firejail to sandbox the executable inside the AppDir, you can optionally specify an AppArmor profile using the `aa_profile` key. This profile must match the executable name within the AppDir, or set to `none` to disable AppArmor integration with Firejail.
+To enhance security when using Firejail to sandbox the executable inside the AppDir, you can optionally specify an AppArmor profile using the `aa-profile` key. This profile must match the executable name within the AppDir, or set to `none` to disable AppArmor integration with Firejail.
 
-If `aa_profile` is omitted, it defaults to `none`.
+If `aa-profile` is omitted, it defaults to `none`.
 
 > [!NOTE]
 > Firejail's integration with AppArmor is separate from the AppArmor profile applied by Nitrux to Firejail. In other words: AppArmor profile on Firejail itself → Firejail launches the actual executable inside the AppImage/AppBox → Optional AppArmor profile applied to the executable inside the sandbox.
@@ -312,7 +318,7 @@ If `aa_profile` is omitted, it defaults to `none`.
 | Key          | Type   | Description                                                                                   |
 |--------------|--------|-----------------------------------------------------------------------------------------------|
 | `name` | string | **Required for Firejail**: Assign a name to the per app Firejail profile. |
-| `aa_profile` | string |**Optional for Firejail**: AppArmor profile to use with Firejail. Set to `none` for no AppArmor integration with Firejail, or use the name of a valid AppArmor profile matching the internal executable. |
+| `aa-profile` | string |**Optional for Firejail**: AppArmor profile to use with Firejail. Set to `none` for no AppArmor integration with Firejail, or use the name of a valid AppArmor profile matching the internal executable. |
 
 #### 1.1.4.2.1 Example #2 - Sandbox configuration using Firejail
 
@@ -320,7 +326,7 @@ If `aa_profile` is omitted, it defaults to `none`.
 sandbox:
   type: firejail
   name: inkscape
-  aa_profile: inkscape
+  aa-profile: inkscape
 ```
 
 ### 1.2 Integration Configuration
