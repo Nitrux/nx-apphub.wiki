@@ -75,7 +75,7 @@ Each entry specifies the target Linux distribution, its release codename, archit
 
 | Key       | Type   | Description                                            |
 |------------|--------|--------------------------------------------------------|
-| `distro`  | string | Name of the distribution (`debian`, `debian-snapshot`, `ubuntu`, `ubuntu-ports`, `devuan`, `kde-neon`)   |
+| `distro`  | string | Name of the distribution (`debian`, `debian-snapshot`, `nitrux`, `ubuntu`, `ubuntu-ports`, `devuan`, `kde-neon`)   |
 | `snapshot` | string | Required only when `distro: debian-snapshot`. Debian Snapshot timestamp in the format `YYYYMMDDThhmmssZ` (for example, `20260514T142722Z`). |
 | `release` | string | Distribution codename (`oracular`, `sid`, `stable`, `duke`, etc.)   |
 | `arch`    | string | Target architecture (`amd64` or `arm64` depending on distro)                   |
