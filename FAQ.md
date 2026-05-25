@@ -126,7 +126,7 @@ It's up to the user to further test the resulting file in other Linux distributi
 
 Nonetheless, the YAML files in [NX AppHub Apps](https://github.com/Nitrux/nx-apphub-apps) prioritize Nitrux and produce an AppBox.
 
-**In short: All AppBoxes are AppImages. Still, strictly speaking, a bundle built with the NX AppHub CLI is considered an "AppBox" only if it targets the Nitrux stack and is in the NX AppHub Apps repository.**
+**In short: every AppBox is an AppImage-format bundle, but not every AppImage-format bundle built with nx-apphub-cli is an AppBox. In this documentation, we reserve “AppBox” for bundles that target the Nitrux stack and come from curated YAML definitions in the NX AppHub Apps repository.**
 
 ## 10. Aren't AppBoxes just Debian packages repackaged as "AppImages"?
 
