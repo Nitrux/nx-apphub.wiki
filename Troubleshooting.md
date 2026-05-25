@@ -315,7 +315,7 @@ distrobox create -n fedora-dbox -i registry.fedoraproject.org/fedora-toolbox:lat
 2. Create a work directory, i.e., `~/Build/nx-apphub` and switch to it.
 
 ```
-mkdir -p ~/Build/nx-apphub && ~/Build/nx-apphub
+mkdir -p ~/Build/nx-apphub && cd ~/Build/nx-apphub
 ```
 
 3. On separate tabs, enter each container.

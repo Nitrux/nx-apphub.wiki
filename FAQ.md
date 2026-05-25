@@ -45,7 +45,7 @@ Our goal in Nitrux is reliability and integration, not adherence to cross-distro
 
 Not necessarily. While AppBoxes use the portable AppImage format, the binary packages rely on Nitrux system libraries (including modern glibc). They are not guaranteed or intended to run on other distributions, particularly those with older base systems. 
 
-The YAML files in the curated apps repository generate AppBoxes; files specifically designed and guaranteed to be functional in Nitrux. Curated entries also declare a target Nitrux version, and the CLI blocks installation when the host version does not match that target.
+The YAML files in the curated apps repository generate AppBoxes; files specifically designed and tested for Nitrux. Curated entries also declare a target Nitrux version, and the CLI blocks installation when the host version does not match that target.
 
 However, nothing about NX AppHub CLI "locks" them to Nitrux and prevents them from working elsewhere, except for old Linux distributions or distributions not using the GNU C Library; see [3. Do AppBoxes follow the official AppImage specification?](FAQ#3-do-appboxes-follow-the-official-appimage-specification) and [18. Does NX AppHub CLI handle C library compatibility?](FAQ#18-does-nx-apphub-cli-handle-c-library-compatibility). 
 
@@ -57,7 +57,7 @@ The goal is reliability and integration within Nitrux, not portability as a univ
 
 Potentially. Ensuring portability requires additional testing steps using other target Linux distributions; see [6.1 Ensuring AppDir Portability](Troubleshooting#61-ensuring-appdir-portability). 
 
-However, _custom application bundles_ are not, by definition, AppBoxes. For NX AppHub CLI to manage a bundle, contribute it to the NX AppHub Apps repository (note that contributions must target the Nitrux stack, not older distributions); see [NX AppHub Apps → Contribution Workflow Guidelines](https://github.com/Nitrux/nx-apphub-apps/wiki/Contribution-Workflow-Guidelines).
+However, _custom application bundles_ are not, by definition, AppBoxes. For NX AppHub CLI to manage an app, contribute its YAML to the NX AppHub Apps repository (note that contributions must target the Nitrux stack, not older distributions); see [NX AppHub Apps → Contribution Workflow Guidelines](https://github.com/Nitrux/nx-apphub-apps/wiki/Contribution-Workflow-Guidelines).
 
 ----
 
@@ -70,7 +70,7 @@ From the perspective of the traditional "Universal AppImage" philosophy, which p
 However, we designed AppBoxes with a different priority: Nitrux.
 
 * **Universal AppImages**: Prioritizes portability over efficiency. It bundles redundant libraries to ensure it runs on the oldest possible Linux base.
-* **AppBoxes**: Prioritizes efficiency over portability. It bundles only what is uniquely required, relying on the guaranteed Nitrux library stack to stay small, fast, and secure.
+* **AppBoxes**: Prioritizes efficiency over portability. It bundles only what is uniquely required, relying on the targeted Nitrux library stack to stay small, fast, and secure.
 
 > [!IMPORTANT]
 > An AppBox failing to run on other Linux distributions isn't a defect; it is a consequence of its specialized design.
