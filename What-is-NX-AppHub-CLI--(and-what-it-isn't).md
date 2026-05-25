@@ -22,7 +22,7 @@ For terminology consistency across the wikis, "AppBox" refers to curated, policy
 
 - **A fully automated builder** that handles the entire process—from fetching Debian packages via metadata defined in YAML files to assembling complete application bundles locally, without requiring manual intervention.
 
-- **A simple, flexible tool that prioritizes ease of use over complexity**. Simple lifecycle and management features (install/update/remove, automated rollbacks/backups) for AppBoxes. And also the flexibility of creating custom local bundles.
+- **A simple, flexible tool that prioritizes ease of use over complexity**. It provides lifecycle and management features for AppBoxes (install/update/remove, automated rollbacks/backups) while also allowing custom local bundle builds.
 
 ## 3. What isn't NX AppHub CLI?
 
