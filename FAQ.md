@@ -21,7 +21,7 @@ This operational checklist is the canonical AppBox definition used across NX App
 
 Not exactly.
 
-AppBoxes use the AppImage format as a delivery container (AppDir + AppRun), but they follow a different operating model from traditional AppImage distribution:
+AppBoxes use the AppImage format as a format/container (runtime + filesystem/AppDir model). However, they intentionally do not follow the upstream portability-oriented best-practice profile (old-base build target, cross-distro universality, etc.).
 
 * Build model: assembled locally from curated YAML + trusted distro packages, not downloaded as opaque prebuilt binaries.
 * Update model: managed through `nx-apphub-cli` metadata/workflow, not AppImageUpdate embedded metadata.
@@ -31,7 +31,7 @@ AppBoxes use the AppImage format as a delivery container (AppDir + AppRun), but 
 
 ## 3. Do AppBoxes follow the official AppImage specification?
 
-Not entirely. An AppBox does not aim to follow the AppImage specification—rather, it uses the AppImage format as a delivery mechanism for applications, with functionality in Nitrux as the top priority; this reflects an important philosophical distinction.
+Not entirely. An AppBox does not aim to follow the AppImage specification—rather, AppBoxes use the AppImage format/container (runtime + filesystem/AppDir model), with functionality in Nitrux as the top priority; this reflects an important philosophical distinction.
 
 While we respect the format, we don't adopt the [AppImage project's best practices](https://docs.appimage.org/reference/best-practices.html) as strict requirements. Instead, we take a pragmatic approach: ensuring that AppBoxes work in Nitrux and treating AppImage as a self-contained format, not a universal compatibility guarantee.
 
@@ -249,17 +249,17 @@ For example, to clarify how this differs from other general-purpose tools such a
 
 | **Feature**                 | **NX AppHub CLI**                                                                                | **Zap**                                                                                      | **AM / AppMan**                                                                                       |
 |-----------------------------|--------------------------------------------------------------------------------------------------|----------------------------------------------------------------------------------------------|-------------------------------------------------------------------------------------------------------|
-| **Purpose**                 | Build and manage curated AppBoxes (Nitrux-scoped AppImage-format bundles)                       | Manage AppImages                                                                             | Manage AppImages and portable binaries (e.g., tarballs, static builds)                                |
+| **Purpose**                 | Build and manage curated AppBoxes (Nitrux-scoped AppImage-format bundles)                        | Manage AppImages                                                                             | Manage AppImages and portable binaries (e.g., tarballs, static builds)                                |
 | **Application Source**      | YAML-defined builds from [NX AppHub Apps](https://github.com/Nitrux/nx-apphub-apps)              | AppImages from [AppImage Catalog](https://appimage.github.io/) and [AppImage catalog v2](https://g.srev.in/get-appimage), direct-link URLs or GitHub Releases artifacts, and local files | Shell scripts from [AM database](https://portable-linux-apps.github.io/apps) fetching upstream or third-party AppImages or portable binaries |
 | **AppImage Strategy**       | Locally built from staged `.deb` packages                                                        | Downloaded as-is from upstream developers or GitHub Releases artifacts or local files        | Downloaded as-is from upstream developers or GitHub Releases artifacts                                |
-| **Package Philosophy**      | AppImages as a declarative, reproducible delivery mechanism for applications in Nitrux             | AppImages as convenient binaries for any Linux distribution                         | AppImages and portable binaries as convenient binaries for any Linux distribution            |
+| **Package Philosophy**      | AppBoxes: Nitrux-targeted, policy-curated, and managed via NX AppHub                             | Prebuilt upstream AppImages (typically broad-compatibility oriented) as convenient binaries for any Linux distribution                        | Prebuilt upstream AppImages (typically broad-compatibility oriented) and portable binaries as convenient binaries for any Linux distribution            |
 | **Installation Model**      | Standardized local user installation path; Desktop integration via [NX AppHub Daemon](https://github.com/Nitrux/nx-apphubd) | Customizable local user installation path; built-in integration method via internal logic in `zap` | Customizable local user installation path or system-wide installation path; may invoke `sudo`; Desktop integration via internal logic in AM/AppMan |
 | **Build Reproducibility**   | Fully rebuildable AppBoxes via YAML spec; AppDir linter, YAML template, and metadata generation capabilities | None built-in; uses prebuilt AppImages                                           | None built-in; uses prebuilt AppImages and portable binaries                                         |
 | **Sandboxing**              | Declarative: Firejail (+ optional AppArmor) or Bubblewrap, defined per build; Optional for personal use but required for [NX AppHub Apps](https://github.com/Nitrux/nx-apphub-apps)             | None built-in                                                                                         | Optional: via [aisap](https://github.com/mgord9518/aisap) (Bubblewrap profiles) for AppImages         |
 | **Update Mechanism**        | CLI-managed updates (no AppImageUpdate metadata required) using YAML definitions; Local backups are created during the update process | AppImageUpdate metadata compatible via `zapd`; AppImages are downloaded from the available source in its internal database and replaced; No local backups are created during the update process | Script-driven via an AM/AppMan self-generated script called AM-Updater, uses AppImageUpdate or downloaded from the specified source in their install scripts and replaced; Local backups are created during the update process |
 | **Rollback Mechanism**      | CLI-managed downgrades (local backups); Local backups are restored during the downgrade process  | None built-in                                                                                | The user has to manually download the versioned AppImage from the specified source in their install scripts |
 | **System Scope**            | Nitrux-first; Support for other Linux distributions is not a priority                            | Any Linux distribution                                                                       | Any Linux distribution                                                                                |
-| **File Layout Consistency** | Standardized AppDir structure following the [Filesystem Hierarchy Standard (FHS)](https://en.wikipedia.org/wiki/Filesystem_Hierarchy_Standard) | Varies due to heterogeneous sources            | Varies due to heterogeneous sources                                                                   |
+| **File Layout Consistency** | Standardized AppDir layout, with FHS-aligned payload paths inherited from Debian packages        | Can vary due to heterogeneous sources            | Can vary due to heterogeneous sources                                                                   |
 | **Extensibility**           | Users can contribute YAML specs to [NX AppHub Apps](https://github.com/Nitrux/nx-apphub-apps) or define local builds | Users can add local AppImages files manually via `zap`                   | Users can add install scripts to [AM database](https://portable-linux-apps.github.io/apps) or replace it with a custom repository |
 | **Design Focus**            | Minimal, purpose-built CLI tool to build and manage self-contained, sandboxed application files in Nitrux | Command-line package management interface and desktop integration functionality for AppImages | Command-line package management interface and desktop integration functionality for AppImages and portable binaries |
 
@@ -267,7 +267,7 @@ For example, to clarify how this differs from other general-purpose tools such a
 
 NX AppHub CLI is part of a broader, modular system **vertically integrated with the Nitrux workflow**. Its role is specific: to **build and manage AppBoxes**.
 
-By contrast, utilities such as AM/AppMan and Zap are general-purpose tools that aggregate and manage executables, including AppImages and other portable formats (e.g., tarballs, static or bundled binaries), sourced rom upstream repositories or third-party GitHub repositories, primarily providing a package-management layer for these files.
+By contrast, utilities such as AM/AppMan and Zap are general-purpose tools that aggregate and manage executables, including AppImages and other portable formats (e.g., tarballs, static or bundled binaries), sourced from upstream repositories or third-party GitHub repositories, primarily providing a package-management layer for these files.
 
 **TL;DR**
 
