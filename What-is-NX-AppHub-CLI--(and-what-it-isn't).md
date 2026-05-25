@@ -8,7 +8,7 @@ For terminology consistency across the wikis, "AppBox" refers to curated, policy
 
 ## 1. Key Features
 
-* Build and manage AppBoxes (Nitrux-native application bundles) locally using curated YAML definitions from [NX AppHub Apps](https://github.com/Nitrux/nx-apphub-apps), or build custom bundles from user-provided specifications; no containers, runtimes, or compiling required.
+* Build and manage curated AppBoxes (Nitrux-native application bundles) locally using curated YAML definitions from [NX AppHub Apps](https://github.com/Nitrux/nx-apphub-apps), and build custom bundles from user-provided specifications; no containers, runtimes, or compiling required.
 * No root needed—installs apps in your user directory without touching the base system.
 * Optional integrity checks to detect missing shared libraries in AppBoxes.
 * Cleans up after itself to keep your system tidy.

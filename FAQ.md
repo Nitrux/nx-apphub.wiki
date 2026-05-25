@@ -126,7 +126,7 @@ It's up to the user to further test the resulting file in other Linux distributi
 
 Nonetheless, the YAML files in [NX AppHub Apps](https://github.com/Nitrux/nx-apphub-apps) prioritize Nitrux and produce an AppBox.
 
-**In short: every AppBox is an AppImage-format bundle, but not every AppImage-format bundle built with nx-apphub-cli is an AppBox. In this documentation, we reserve “AppBox” for bundles that target the Nitrux stack and come from curated YAML definitions in the NX AppHub Apps repository.**
+**In short: every AppBox is an AppImage-format bundle, but not every AppImage-format bundle built with NX AppHub CLI is an AppBox. In this documentation, we reserve “AppBox” for bundles that target the Nitrux stack and come from curated YAML definitions in the NX AppHub Apps repository.**
 
 ## 10. Aren't AppBoxes just Debian packages repackaged as "AppImages"?
 
@@ -249,7 +249,7 @@ For example, to clarify how this differs from other general-purpose tools such a
 
 | **Feature**                 | **NX AppHub CLI**                                                                                | **Zap**                                                                                      | **AM / AppMan**                                                                                       |
 |-----------------------------|--------------------------------------------------------------------------------------------------|----------------------------------------------------------------------------------------------|-------------------------------------------------------------------------------------------------------|
-| **Purpose**                 | Build and manage AppBoxes (Nitrux-first AppImages)                                               | Manage AppImages                                                                             | Manage AppImages and portable binaries (e.g., tarballs, static builds)                                |
+| **Purpose**                 | Build and manage curated AppBoxes (Nitrux-scoped AppImage-format bundles)                       | Manage AppImages                                                                             | Manage AppImages and portable binaries (e.g., tarballs, static builds)                                |
 | **Application Source**      | YAML-defined builds from [NX AppHub Apps](https://github.com/Nitrux/nx-apphub-apps)              | AppImages from [AppImage Catalog](https://appimage.github.io/) and [AppImage catalog v2](https://g.srev.in/get-appimage), direct-link URLs or GitHub Releases artifacts, and local files | Shell scripts from [AM database](https://portable-linux-apps.github.io/apps) fetching upstream or third-party AppImages or portable binaries |
 | **AppImage Strategy**       | Locally built from staged `.deb` packages                                                        | Downloaded as-is from upstream developers or GitHub Releases artifacts or local files        | Downloaded as-is from upstream developers or GitHub Releases artifacts                                |
 | **Package Philosophy**      | AppImages as a declarative, reproducible delivery mechanism for applications in Nitrux             | AppImages as convenient binaries for any Linux distribution                         | AppImages and portable binaries as convenient binaries for any Linux distribution            |
