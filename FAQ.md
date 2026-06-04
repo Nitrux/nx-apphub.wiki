@@ -114,7 +114,7 @@ Including:
 
 ## 8. Can I use NX AppHub CLI on other Linux distributions?
 
-You can try—but it's not guaranteed to work elsewhere. Support and compatibility are only guaranteed on Nitrux, as indicated in [3. What isn't NX AppHub CLI?](What-is-NX-AppHub-CLI--(and-what-it-isn't)#3-what-isnt-nx-apphub-cli). We don't aim for NX AppHub CLI to be a cross-distro utility.
+You can try—but it's not guaranteed to work elsewhere. Support and compatibility are only guaranteed on Nitrux, as indicated in [3. What isn't NX AppHub CLI?](What-is-NX-AppHub-CLI-(and-what-it-isn't)#3-what-isnt-nx-apphub-cli). We don't aim for NX AppHub CLI to be a cross-distro utility.
 
 ## 9. Does NX AppHub CLI only generate YAML files that create AppBoxes?
 
