@@ -19,7 +19,7 @@ This operational checklist is the canonical AppBox definition used across NX App
 
 ## 2. Are AppBoxes the same as AppImages?
 
-Not exactly. An AppBox is an architectural policy that dictates how a package interacts with a specific, immutable host system, i.e, as an extension of the Nitrux root filesystem.
+Not exactly. An AppBox is an architectural policy that dictates how an application component interacts with a specific, immutable host system, i.e, as an extension of the Nitrux root filesystem.
 
 AppBoxes use the AppImage format as a format/container (runtime + filesystem/AppDir model). However, they intentionally do not follow the upstream portability-oriented best-practice profile (old-base build target, cross-distro universality, etc.).
 
