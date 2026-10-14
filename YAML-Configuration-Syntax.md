@@ -76,7 +76,7 @@ Each entry specifies the target Linux distribution, its release codename, archit
 | Key       | Type   | Description                                            |
 |------------|--------|--------------------------------------------------------|
 | `distro`  | string | Name of the distribution (`debian`, `debian-snapshot`, `nitrux`, `ubuntu`, `ubuntu-ports`, `devuan`, `kde-neon`)   |
-| `snapshot` | string | Required only when `distro: debian-snapshot`. Debian Snapshot timestamp in the format `YYYYMMDDThhmmssZ` (for example, `20260725T202958Z`). |
+| `snapshot` | string | Required only when `distro: debian-snapshot`. Debian Snapshot timestamp in the format `YYYYMMDDThhmmssZ` (for example, `20261013T082854Z`). |
 | `release` | string | Distribution codename (`oracular`, `sid`, `stable`, `duke`, etc.)   |
 | `arch`    | string | Target architecture (`amd64` or `arm64` depending on distro)                   |
 | `components` | list  | Optional list of APT components like `main`, `universe`, `non-free`, etc. |
@@ -123,7 +123,7 @@ NX AppHub CLI supports specifying a single or multiple repositories in this sect
 ```
   distrorepo:
   - distro: debian-snapshot
-    snapshot: 20260725T202958Z
+    snapshot: 20261013T082854Z
     release: duke
     arch: arm64
   deps:
