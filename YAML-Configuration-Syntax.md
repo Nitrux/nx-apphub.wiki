@@ -2,6 +2,9 @@
 
 The syntax used by NX AppHub CLI is below; we detail each section and key for easier understanding.
 
+> [!NOTE]
+> This syntax page documents what `nx-apphub-cli` can build in general (including custom bundles). Whether a bundle qualifies as an AppBox in the curated ecosystem follows the canonical policy in [FAQ → 1. Why are the files called AppBoxes?](FAQ#1-why-are-the-files-called-appboxes).
+
 ## 1. Syntax description
 
 ```
@@ -42,9 +45,6 @@ YAML structure (high-level)
 🔹`buildinfo`
 
 The `buildinfo` section defines metadata and configuration for building the AppBox, which includes the application name, version, executable path, repositories, dependencies, and other relevant settings.
-
-> [!NOTE]
-> This syntax page documents what `nx-apphub-cli` can build in general (including custom bundles). Whether a bundle qualifies as an AppBox in the curated ecosystem follows the canonical policy in [FAQ → 1. Why are the files called AppBoxes?](FAQ#1-why-are-the-files-called-appboxes).
 
 ### 1.1.1 Supported keys for `buildinfo`
 
